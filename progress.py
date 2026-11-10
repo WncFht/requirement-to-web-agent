@@ -195,8 +195,10 @@ class BashProgress:
 
     def _spill(self, number: int, out: str) -> str:
         """Write the full output to a spill file; return a head/tail excerpt with the path."""
-        spill_dir = (self.calllog_dir / "spills") if self.calllog_dir else Path(
-            "/tmp/arc-spills"
+        spill_dir = (
+            (self.calllog_dir / "spills")
+            if self.calllog_dir
+            else Path("/tmp/arc-spills")
         )
         spill_dir.mkdir(parents=True, exist_ok=True)
         path = spill_dir / f"exec-{number}.log"

@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
 from progress import (
     BashProgress,
     ModelProgress,
@@ -348,7 +349,10 @@ class SubmissionVerification:
         self._verifying = True
         try:
             if timeout <= 0:
-                result = {"returncode": -1, "output": "The run time budget is exhausted."}
+                result = {
+                    "returncode": -1,
+                    "output": "The run time budget is exhausted.",
+                }
             else:
                 result = self.execute(
                     {"command": "npm run verify"}, cwd=self.config.cwd, timeout=timeout
@@ -364,7 +368,8 @@ class SubmissionVerification:
             output.update(
                 returncode=1,
                 output="Submission blocked: npm run verify failed or timed out. "
-                "Fix the checks and application, then retry submission.\n" + result.get("output", ""),
+                "Fix the checks and application, then retry submission.\n"
+                + result.get("output", ""),
             )
             return
         return super()._check_finished(output)
