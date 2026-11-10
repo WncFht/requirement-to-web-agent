@@ -1,0 +1,13 @@
+--- original/frontend/src/components.tsx
++++ diagnostic/frontend/src/components.tsx
+@@ -87,8 +87,8 @@
+                     <strong>{user.nickname || 'Dear Guest'}</strong>
+                     <span>{maskMobile(user.mobile)} {user.mobile ? '· Diamond member' : ''}</span>
+                   </div>
+-                  <button role="menuitem" type="button" onClick={() => go('/orders')}>Orders</button>
+-                  <button role="menuitem" type="button" onClick={() => go('/profile')}>Personal center</button>
++                  <a href="/orders" onClick={event => { event.preventDefault(); go('/orders'); }}>Orders</a>
++                  <a href="/profile" onClick={event => { event.preventDefault(); go('/profile'); }}>Personal center</a>
+                   <button role="menuitem" type="button" onClick={() => {
+                     setAccountOpen(false);
+                     updateState(draft => ({ ...draft, sessionUserId: null }));

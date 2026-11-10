@@ -1,0 +1,775 @@
+
+Running 48 tests using 1 worker
+
+(node:8848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:8848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/48] tests/REQ-4.1.spec.ts:7:1 › REQ-4.1: Open orders from account menu
+[2/48] tests/REQ-4.2.spec.ts:7:1 › REQ-4.2: Filter pending payment
+[3/48] tests/REQ-4.2.spec.ts:18:1 › REQ-4.2: Filter not traveled
+[4/48] tests/REQ-4.2.spec.ts:28:1 › REQ-4.2: Filter pending review
+[5/48] tests/REQ-4.2.spec.ts:38:1 › REQ-4.2: Show all account orders
+  1) tests/REQ-4.2.spec.ts:38:1 › REQ-4.2: Show all account orders ─────────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-4.2.spec.ts:44:4
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-4.2-REQ-4-2-Show-all-account-orders/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-4.2-REQ-4-2-Show-all-account-orders/error-context.md
+
+
+(node:8980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:8980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/48] tests/REQ-4.3.spec.ts:7:1 › REQ-4.3: Find exact order number
+  2) tests/REQ-4.3.spec.ts:7:1 › REQ-4.3: Find exact order number ──────────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-4.3.spec.ts:13:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-4.3-REQ-4-3-Find-exact-order-number/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-4.3-REQ-4-3-Find-exact-order-number/error-context.md
+
+
+(node:9091) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9091) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[7/48] tests/REQ-4.4.spec.ts:7:1 › REQ-4.4: Inspect unpaid itinerary and payment countdown
+  3) tests/REQ-4.4.spec.ts:7:1 › REQ-4.4: Inspect unpaid itinerary and payment countdown ───────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-4.4.spec.ts:13:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-4.4-REQ-4-4-Inspect-un-2e10e-erary-and-payment-countdown/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-4.4-REQ-4-4-Inspect-un-2e10e-erary-and-payment-countdown/error-context.md
+
+
+(node:9184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[8/48] tests/REQ-4.4.spec.ts:27:1 › REQ-4.4: Read refund and change conditions
+  4) tests/REQ-4.4.spec.ts:27:1 › REQ-4.4: Read refund and change conditions ───────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-4.4.spec.ts:32:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-4.4-REQ-4-4-Read-refund-and-change-conditions/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-4.4-REQ-4-4-Read-refund-and-change-conditions/error-context.md
+
+
+(node:9257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[9/48] tests/REQ-4.5.spec.ts:7:1 › REQ-4.5: Confirm unpaid order cancellation
+[10/48] tests/REQ-4.6.spec.ts:7:1 › REQ-4.6: Keep an unpaid order when cancellation is declined
+[11/48] tests/REQ-4.7.spec.ts:7:1 › REQ-4.7: Keep order lists scoped to the current account
+[12/48] tests/REQ-5.1.spec.ts:7:1 › REQ-5.1: Open personal center
+[13/48] tests/REQ-5.1.spec.ts:17:1 › REQ-5.1: Expand and collapse reusable information navigation
+[14/48] tests/REQ-5.10.spec.ts:7:1 › REQ-5.10: Delete one traveler after confirmation
+[15/48] tests/REQ-5.10.spec.ts:26:1 › REQ-5.10: Delete only selected traveler records
+[16/48] tests/REQ-5.11.spec.ts:7:1 › REQ-5.11: Delete one address after confirmation
+[17/48] tests/REQ-5.11.spec.ts:26:1 › REQ-5.11: Delete only selected address records
+[18/48] tests/REQ-5.12.spec.ts:7:1 › REQ-5.12: Delete one contact after confirmation
+[19/48] tests/REQ-5.12.spec.ts:26:1 › REQ-5.12: Delete only selected contact records
+[20/48] tests/REQ-5.13.spec.ts:7:1 › REQ-5.13: Delete one invoice title after confirmation
+[21/48] tests/REQ-5.13.spec.ts:26:1 › REQ-5.13: Delete only selected invoice title records
+[22/48] tests/REQ-5.14.spec.ts:7:1 › REQ-5.14: Edit a saved traveler name
+[23/48] tests/REQ-5.15.spec.ts:7:1 › REQ-5.15: Inspect a saved mailing address detail
+  5) tests/REQ-5.15.spec.ts:7:1 › REQ-5.15: Inspect a saved mailing address detail ─────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Address details', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Address details', exact: true }) resolved to 2 elements:
+        1) <h1>Address details</h1> aka locator('h1').filter({ hasText: 'Address details' })
+        2) <h2>Address details</h2> aka getByLabel('Address details').getByRole('heading', { name: 'Address details' })
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Address details', exact: true })
+
+
+       at helpers.ts:23
+
+      21 |   .or(s.getByRole('row', { name: /^Record / })).or(s.getByRole('group', { name: /^Record / }));
+      22 | export const flight = (page: Page, number: string) => region(page, 'Flight list').getByRole('listitem', { name: `Flight ${number}`, exact: true });
+    > 23 | export const visible = async (l: Locator) => { await expect(l).toBeVisible(); };
+         |                                                                ^
+      24 | export const heading = async (page: Page, name: string) => visible(page.getByRole('heading', { name, exact: true }));
+      25 | export const textVisible = async (s: Scope, text: string) => {
+      26 |   // Text may repeat within a record (for example route city and bus stop).
+        at visible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:23:64)
+        at heading (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:24:60)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.15.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.15-REQ-5-15-Inspect-a-saved-mailing-address-detail/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.15-REQ-5-15-Inspect-a-saved-mailing-address-detail/error-context.md
+
+
+(node:9385) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9385) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[24/48] tests/REQ-5.16.spec.ts:7:1 › REQ-5.16: Find a traveler created in the current session
+[25/48] tests/REQ-5.17.spec.ts:7:1 › REQ-5.17: Exclude nonmatching notification contacts
+[26/48] tests/REQ-5.18.spec.ts:7:1 › REQ-5.18: Exclude nonmatching invoice titles
+[27/48] tests/REQ-5.19.spec.ts:7:1 › REQ-5.19: Keep a traveler when deletion is declined
+[28/48] tests/REQ-5.2.spec.ts:7:1 › REQ-5.2: Find matching traveler
+[29/48] tests/REQ-5.2.spec.ts:16:1 › REQ-5.2: Show traveler search empty state
+[30/48] tests/REQ-5.3.spec.ts:7:1 › REQ-5.3: Save traveler and retain masked identity
+[31/48] tests/REQ-5.3.spec.ts:18:1 › REQ-5.3: Reject traveler without full name
+[32/48] tests/REQ-5.4.spec.ts:7:1 › REQ-5.4: Read recipient and delivery location
+  6) tests/REQ-5.4.spec.ts:7:1 › REQ-5.4: Read recipient and delivery location ─────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.4.spec.ts:11:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.4-REQ-5-4-Read-recipient-and-delivery-location/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.4-REQ-5-4-Read-recipient-and-delivery-location/error-context.md
+
+
+(node:9504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[33/48] tests/REQ-5.5.spec.ts:7:1 › REQ-5.5: Save recipient delivery address
+  7) tests/REQ-5.5.spec.ts:7:1 › REQ-5.5: Save recipient delivery address ──────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.5.spec.ts:13:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.5-REQ-5-5-Save-recipient-delivery-address/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.5-REQ-5-5-Save-recipient-delivery-address/error-context.md
+
+
+(node:9635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[34/48] tests/REQ-5.6.spec.ts:7:1 › REQ-5.6: Search a saved contact by name
+[35/48] tests/REQ-5.7.spec.ts:7:1 › REQ-5.7: Save contact with default designation
+  8) tests/REQ-5.7.spec.ts:7:1 › REQ-5.7: Save contact with default designation ────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.7.spec.ts:13:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.7-REQ-5-7-Save-contact-with-default-designation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.7-REQ-5-7-Save-contact-with-default-designation/error-context.md
+
+
+(node:9746) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9746) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[36/48] tests/REQ-5.8.spec.ts:7:1 › REQ-5.8: Find company title by keyword
+  9) tests/REQ-5.8.spec.ts:7:1 › REQ-5.8: Find company title by keyword ────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.8.spec.ts:13:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.8-REQ-5-8-Find-company-title-by-keyword/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.8-REQ-5-8-Find-company-title-by-keyword/error-context.md
+
+
+(node:9811) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9811) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[37/48] tests/REQ-5.9.spec.ts:7:1 › REQ-5.9: Save company title and taxpayer identity
+  10) tests/REQ-5.9.spec.ts:7:1 › REQ-5.9: Save company title and taxpayer identity ────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at helpers.ts:29
+
+      27 |   // Presence is scoped to the semantic region and only visible copies count.
+      28 |   const matches = s.getByText(text, { exact: true }).filter({ visible: true });
+    > 29 |   await expect.poll(() => matches.count()).toBeGreaterThan(0);
+         |   ^
+      30 |   for (const match of await matches.all()) await expect(match).toBeVisible();
+      31 | };
+      32 | export const alertText = async (s: Scope, text: string) => { await expect(s.getByRole('alert').filter({ hasText: text })).toBeVisible(); };
+        at textVisible (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:29:3)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-5.9.spec.ts:13:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-5.9-REQ-5-9-Save-company-title-and-taxpayer-identity/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-5.9-REQ-5-9-Save-company-title-and-taxpayer-identity/error-context.md
+
+
+(node:9910) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9910) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[38/48] tests/REQ-5.9.spec.ts:18:1 › REQ-5.9: Reveal special VAT fields
+[39/48] tests/REQ-5.9.spec.ts:26:1 › REQ-5.9: Require company taxpayer ID
+[40/48] tests/REQ-6.1.spec.ts:7:1 › REQ-6.1: Read personal information with masking
+  11) tests/REQ-6.1.spec.ts:7:1 › REQ-6.1: Read personal information with masking ──────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'My information', exact: true }).or(getByRole('link', { name: 'My information', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">My information</a> aka getByRole('link', { name: 'My information' })
+        2) <button type="button" class="primary">My information</button> aka getByRole('button', { name: 'My information' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'My information', exact: true }).or(getByRole('link', { name: 'My information', exact: true }))
+
+
+       8 |   await openHome(page);
+       9 |   await openPersonal(page, 'profile_read');
+    > 10 |   await action(page, 'My information').click();
+         |                                        ^
+      11 |   for (const value of ['138****0013', 'c***@example.com', 'Profile Reader', 'Li Ming', 'Male', '1990-01-01']) await textVisible(page, value);
+      12 | });
+      13 |
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.1.spec.ts:10:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.1-REQ-6-1-Read-personal-information-with-masking/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.1-REQ-6-1-Read-personal-information-with-masking/error-context.md
+
+
+(node:9937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[41/48] tests/REQ-6.2.spec.ts:7:1 › REQ-6.2: Persist edited profile fields
+  12) tests/REQ-6.2.spec.ts:7:1 › REQ-6.2: Persist edited profile fields ───────────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'My information', exact: true }).or(getByRole('link', { name: 'My information', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">My information</a> aka getByRole('link', { name: 'My information' })
+        2) <button type="button" class="primary">My information</button> aka getByRole('button', { name: 'My information' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'My information', exact: true }).or(getByRole('link', { name: 'My information', exact: true }))
+
+
+       8 |   await openHome(page);
+       9 |   await openPersonal(page, 'profile_edit');
+    > 10 |   await action(page, 'My information').click();
+         |                                        ^
+      11 |   await button(page, 'Edit').click();
+      12 |   await field(page, 'Nickname').fill('Profile Editor');
+      13 |   await field(page, 'Real name').fill('Wang Lin');
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.2.spec.ts:10:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.2-REQ-6-2-Persist-edited-profile-fields/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.2-REQ-6-2-Persist-edited-profile-fields/error-context.md
+
+
+(node:9946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[42/48] tests/REQ-6.3.spec.ts:7:1 › REQ-6.3: Inspect security settings and reminder
+  13) tests/REQ-6.3.spec.ts:7:1 › REQ-6.3: Inspect security settings and reminder ──────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.3.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.3-REQ-6-3-Inspect-security-settings-and-reminder/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.3-REQ-6-3-Inspect-security-settings-and-reminder/error-context.md
+
+
+(node:9953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[43/48] tests/REQ-6.4.spec.ts:7:1 › REQ-6.4: Replace password and require reauthentication
+  14) tests/REQ-6.4.spec.ts:7:1 › REQ-6.4: Replace password and require reauthentication ───────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.4.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.4-REQ-6-4-Replace-pa-8ccba-nd-require-reauthentication/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.4-REQ-6-4-Replace-pa-8ccba-nd-require-reauthentication/error-context.md
+
+
+(node:9963) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9963) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[44/48] tests/REQ-6.5.spec.ts:7:1 › REQ-6.5: Advance to new-phone verification
+  15) tests/REQ-6.5.spec.ts:7:1 › REQ-6.5: Advance to new-phone verification ───────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.5.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.5-REQ-6-5-Advance-to-new-phone-verification/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.5-REQ-6-5-Advance-to-new-phone-verification/error-context.md
+
+
+(node:9978) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9978) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[45/48] tests/REQ-6.6.spec.ts:7:1 › REQ-6.6: Advance after current-email verification
+  16) tests/REQ-6.6.spec.ts:7:1 › REQ-6.6: Advance after current-email verification ────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.6.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.6-REQ-6-6-Advance-after-current-email-verification/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.6-REQ-6-6-Advance-after-current-email-verification/error-context.md
+
+
+(node:9984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[46/48] tests/REQ-6.7.spec.ts:7:1 › REQ-6.7: Reject a password change with an incorrect current password
+  17) tests/REQ-6.7.spec.ts:7:1 › REQ-6.7: Reject a password change with an incorrect current password 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.7.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.7-REQ-6-7-Reject-a-p-f474f--incorrect-current-password/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.7-REQ-6-7-Reject-a-p-f474f--incorrect-current-password/error-context.md
+
+
+(node:10003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:10003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[47/48] tests/REQ-6.8.spec.ts:7:1 › REQ-6.8: Reject phone-change identity verification with wrong password
+  18) tests/REQ-6.8.spec.ts:7:1 › REQ-6.8: Reject phone-change identity verification with wrong password 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.8.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.8-REQ-6-8-Reject-pho-633f8-ication-with-wrong-password/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.8-REQ-6-8-Reject-pho-633f8-ication-with-wrong-password/error-context.md
+
+
+(node:10023) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:10023) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[48/48] tests/REQ-6.9.spec.ts:7:1 › REQ-6.9: Reject an incorrect current-email verification code
+  19) tests/REQ-6.9.spec.ts:7:1 › REQ-6.9: Reject an incorrect current-email verification code ─────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true })) resolved to 2 elements:
+        1) <a href="#" role="link" class="side-link">Account security</a> aka getByRole('link', { name: 'Account security' })
+        2) <button type="button" class="secondary">Account security</button> aka getByRole('button', { name: 'Account security' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Account security', exact: true }).or(getByRole('link', { name: 'Account security', exact: true }))
+
+
+       at helpers.ts:139
+
+      137 |   await visible(record(region(page, 'Invoice title list'), name));
+      138 | }
+    > 139 | export async function openSecurity(page: Page, owner: string) { await openPersonal(page, owner); await action(page, 'Account security').click(); }
+          |                                                                                                                                         ^
+      140 | export async function openStatus(page: Page) { await action(page, 'Flights').click(); await page.getByRole('link', { name: 'Flight status', exact: true }).click(); }
+      141 | export async function queryStatusNumber(page: Page, number: string) { await radio(page, 'Flight number').check(); await page.getByRole('textbox', { name: 'Flight number', exact: true }).fill(number); await field(page, 'Departure date').fill('2026-07-21'); await button(page, 'Search').click(); await visible(region(page, 'Flight details')); }
+      142 | export async function openVouchers(page: Page, owner: string) { await loginOwner(page, owner); await action(page, 'More services').click(); await action(page, 'Reimbursement vouchers').click(); }
+        at openSecurity (/private/tmp/mini6-report-ctrip-diagnostic/tests/helpers.ts:139:137)
+        at /private/tmp/mini6-report-ctrip-diagnostic/tests/REQ-6.9.spec.ts:9:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/REQ-6.9-REQ-6-9-Reject-an--98fa0-ent-email-verification-code/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/REQ-6.9-REQ-6-9-Reject-an--98fa0-ent-email-verification-code/error-context.md
+
+
+  19 failed
+    tests/REQ-4.2.spec.ts:38:1 › REQ-4.2: Show all account orders ──────────────────────────────────
+    tests/REQ-4.3.spec.ts:7:1 › REQ-4.3: Find exact order number ───────────────────────────────────
+    tests/REQ-4.4.spec.ts:7:1 › REQ-4.4: Inspect unpaid itinerary and payment countdown ────────────
+    tests/REQ-4.4.spec.ts:27:1 › REQ-4.4: Read refund and change conditions ────────────────────────
+    tests/REQ-5.15.spec.ts:7:1 › REQ-5.15: Inspect a saved mailing address detail ──────────────────
+    tests/REQ-5.4.spec.ts:7:1 › REQ-5.4: Read recipient and delivery location ──────────────────────
+    tests/REQ-5.5.spec.ts:7:1 › REQ-5.5: Save recipient delivery address ───────────────────────────
+    tests/REQ-5.7.spec.ts:7:1 › REQ-5.7: Save contact with default designation ─────────────────────
+    tests/REQ-5.8.spec.ts:7:1 › REQ-5.8: Find company title by keyword ─────────────────────────────
+    tests/REQ-5.9.spec.ts:7:1 › REQ-5.9: Save company title and taxpayer identity ──────────────────
+    tests/REQ-6.1.spec.ts:7:1 › REQ-6.1: Read personal information with masking ────────────────────
+    tests/REQ-6.2.spec.ts:7:1 › REQ-6.2: Persist edited profile fields ─────────────────────────────
+    tests/REQ-6.3.spec.ts:7:1 › REQ-6.3: Inspect security settings and reminder ────────────────────
+    tests/REQ-6.4.spec.ts:7:1 › REQ-6.4: Replace password and require reauthentication ─────────────
+    tests/REQ-6.5.spec.ts:7:1 › REQ-6.5: Advance to new-phone verification ─────────────────────────
+    tests/REQ-6.6.spec.ts:7:1 › REQ-6.6: Advance after current-email verification ──────────────────
+    tests/REQ-6.7.spec.ts:7:1 › REQ-6.7: Reject a password change with an incorrect current password 
+    tests/REQ-6.8.spec.ts:7:1 › REQ-6.8: Reject phone-change identity verification with wrong password 
+    tests/REQ-6.9.spec.ts:7:1 › REQ-6.9: Reject an incorrect current-email verification code ───────
+  29 passed (1.2m)

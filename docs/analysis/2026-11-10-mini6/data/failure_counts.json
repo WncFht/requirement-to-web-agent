@@ -1,0 +1,29 @@
+{
+  "d81d5ea6b161": {
+    "entry-or-semantics": 25,
+    "passed": 78,
+    "text-extraction": 11,
+    "business-or-unresolved": 7,
+    "data-or-timing": 21
+  },
+  "f08fa8bc9e5e": {
+    "passed": 82,
+    "data-or-timing": 2,
+    "text-extraction": 13,
+    "entry-or-semantics": 44,
+    "business-or-unresolved": 1
+  },
+  "99b4dd42f27b": {
+    "passed": 33,
+    "entry-or-semantics": 2
+  },
+  "24aa07847977": {
+    "passed": 87,
+    "entry-or-semantics": 58,
+    "text-extraction": 7
+  },
+  "b8430744eb4d": {
+    "passed": 32,
+    "entry-or-semantics": 1
+  }
+}

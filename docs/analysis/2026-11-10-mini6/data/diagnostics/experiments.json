@@ -1,0 +1,65 @@
+[
+  {
+    "name": "12306-max-add-entry",
+    "intervention": "Remove CSS decorative add-button pseudo-content; app business logic unchanged",
+    "total": 3,
+    "passed": 3,
+    "official_score_replacement": false
+  },
+  {
+    "name": "12306-max-edit-entry",
+    "intervention": "Remove CSS decorative Edit pseudo-content; downstream error scope remains",
+    "total": 3,
+    "passed": 2,
+    "official_score_replacement": false
+  },
+  {
+    "name": "12306-max-train-extraction",
+    "intervention": "Diagnostic helper allTextContents -> allInnerTexts; original app",
+    "total": 12,
+    "passed": 12,
+    "official_score_replacement": false
+  },
+  {
+    "name": "12306-max-registration-wait",
+    "intervention": "Wait for first registration success before second registration",
+    "total": 2,
+    "passed": 2,
+    "official_score_replacement": false
+  },
+  {
+    "name": "12306-low-heading-fresh-db",
+    "intervention": "Heading accessible-name treatment and clean replay database; selected history date scenario",
+    "total": 1,
+    "passed": 1,
+    "official_score_replacement": false
+  },
+  {
+    "name": "keep-empty-region",
+    "intervention": "Give empty Deleted notes region nonzero layout area; complete suite",
+    "total": 33,
+    "passed": 33,
+    "official_score_replacement": false
+  },
+  {
+    "name": "ctrip-menu-role",
+    "intervention": "Only two account menu actions menuitem -> navigation links; REQ-4/5/6",
+    "total": 48,
+    "passed": 29,
+    "official_score_replacement": false
+  },
+  {
+    "name": "ctrip-label-selector",
+    "intervention": "Helper accepts combobox role and exact accessible name; original app",
+    "total": 4,
+    "passed": 4,
+    "official_score_replacement": false
+  },
+  {
+    "name": "ctrip-text-matching",
+    "intervention": "Diagnostic textVisible uses substring; eight selected original failures",
+    "total": 8,
+    "passed": 7,
+    "official_score_replacement": false
+  }
+]

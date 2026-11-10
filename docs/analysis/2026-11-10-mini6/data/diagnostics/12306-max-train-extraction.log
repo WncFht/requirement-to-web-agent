@@ -1,0 +1,24 @@
+
+Running 12 tests using 1 worker
+
+
+
+
+
+[1/12] tests/REQ-3.2.spec.ts:5:1 › REQ-3.2: Show matching trains and preserve criteria
+[2/12] tests/REQ-3.4.1.spec.ts:5:1 › REQ-3.4.1: Change date using date picker
+[3/12] tests/REQ-3.4.2.spec.ts:5:1 › REQ-3.4.2: Change date using Travel dates
+[4/12] tests/REQ-3.5.1.spec.ts:5:1 › REQ-3.5.1: Toggle Departure Time sorting
+[5/12] tests/REQ-3.5.2.spec.ts:5:1 › REQ-3.5.2: Toggle Travel time sorting
+[6/12] tests/REQ-3.5.3.spec.ts:5:1 › REQ-3.5.3: Toggle Arrival Time sorting
+[7/12] tests/REQ-3.6.1.spec.ts:5:1 › REQ-3.6.1: Restrict train type
+[8/12] tests/REQ-3.6.1.spec.ts:11:1 › REQ-3.6.1: Filter Other train types
+[9/12] tests/REQ-3.6.1.spec.ts:17:1 › REQ-3.6.1: Restore all train types
+[10/12] tests/REQ-3.6.2.spec.ts:5:1 › REQ-3.6.2: Filter departure station
+[11/12] tests/REQ-3.6.3.spec.ts:5:1 › REQ-3.6.3: Filter arrival station
+[12/12] tests/REQ-3.6.4.spec.ts:5:1 › REQ-3.6.4: Filter morning departures
+  12 passed (5.5s)
+(node:64695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:64695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

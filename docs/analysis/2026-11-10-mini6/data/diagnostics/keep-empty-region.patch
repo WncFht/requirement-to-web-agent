@@ -1,0 +1,5 @@
+--- original/frontend/src/style.css
++++ diagnostic/frontend/src/style.css
+@@
+-.notes-grid { display: flex;
++.notes-grid { min-height: 1px; display: flex;

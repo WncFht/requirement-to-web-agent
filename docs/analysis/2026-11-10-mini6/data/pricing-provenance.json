@@ -1,0 +1,8 @@
+{
+  "url": "https://api-docs.deepseek.com/quick_start/pricing.md",
+  "retrieved_on": "2026-11-10",
+  "sha256": "07e68850f45ff5afc35a10f03831673beb5667d9c31d2b386ddf6c465b9e7eaf",
+  "currency": "USD",
+  "actual_gateway_cost_available": false,
+  "holiday_note": "No sampled call falls on a Chinese public holiday; peak classification uses UTC."
+}

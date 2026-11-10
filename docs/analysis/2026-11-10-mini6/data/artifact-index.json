@@ -1,0 +1,152 @@
+{
+  "analyze.py": {
+    "bytes": 12054
+  },
+  "data/12306-paired-outcomes.json": {
+    "bytes": 6823
+  },
+  "data/agent_steps.csv": {
+    "bytes": 11663
+  },
+  "data/case_results.csv": {
+    "bytes": 51183
+  },
+  "data/case_results.json": {
+    "bytes": 376535
+  },
+  "data/deepseek-pricing-2026-11-10.md": {
+    "bytes": 13663
+  },
+  "data/diagnostics/12306-low-heading-fresh-db.log": {
+    "bytes": 457
+  },
+  "data/diagnostics/12306-low-heading-payment.log": {
+    "bytes": 473
+  },
+  "data/diagnostics/12306-max-add-entry.log": {
+    "bytes": 643
+  },
+  "data/diagnostics/12306-max-edit-entry.log": {
+    "bytes": 3316
+  },
+  "data/diagnostics/12306-max-page-snapshots.json": {
+    "bytes": 15780
+  },
+  "data/diagnostics/12306-max-registration-wait.log": {
+    "bytes": 535
+  },
+  "data/diagnostics/12306-max-train-extraction.log": {
+    "bytes": 1318
+  },
+  "data/diagnostics/bookstack-page-snapshots.json": {
+    "bytes": 5459
+  },
+  "data/diagnostics/ctrip-label-selector-summary.json": {
+    "bytes": 136
+  },
+  "data/diagnostics/ctrip-label-selector.log": {
+    "bytes": 923
+  },
+  "data/diagnostics/ctrip-menu-role-summary.json": {
+    "bytes": 139
+  },
+  "data/diagnostics/ctrip-menu-role.log": {
+    "bytes": 54749
+  },
+  "data/diagnostics/ctrip-menu-role.patch": {
+    "bytes": 944
+  },
+  "data/diagnostics/ctrip-page-snapshots.json": {
+    "bytes": 21763
+  },
+  "data/diagnostics/ctrip-text-matching-summary.json": {
+    "bytes": 136
+  },
+  "data/diagnostics/ctrip-text-matching.log": {
+    "bytes": 3432
+  },
+  "data/diagnostics/experiments.json": {
+    "bytes": 1938
+  },
+  "data/diagnostics/keep-empty-region.log": {
+    "bytes": 2929
+  },
+  "data/diagnostics/keep-empty-region.patch": {
+    "bytes": 154
+  },
+  "data/diagnostics/keep-page-snapshots.json": {
+    "bytes": 2053
+  },
+  "data/failure_counts.json": {
+    "bytes": 558
+  },
+  "data/figure-audit.json": {
+    "bytes": 165
+  },
+  "data/http_calls.csv": {
+    "bytes": 38002
+  },
+  "data/major_domains.csv": {
+    "bytes": 1042
+  },
+  "data/pricing-provenance.json": {
+    "bytes": 345
+  },
+  "data/replay-provenance.json": {
+    "bytes": 34149
+  },
+  "data/requirement_nodes.csv": {
+    "bytes": 11669
+  },
+  "data/runs.csv": {
+    "bytes": 3315
+  },
+  "data/runs.json": {
+    "bytes": 8949
+  },
+  "data/tool_actions.csv": {
+    "bytes": 24594
+  },
+  "figures/01-pass-rate.png": {
+    "bytes": 54898
+  },
+  "figures/01-pass-rate.svg": {
+    "bytes": 10202
+  },
+  "figures/02-token-composition.png": {
+    "bytes": 57260
+  },
+  "figures/02-token-composition.svg": {
+    "bytes": 17867
+  },
+  "figures/03-context-growth.png": {
+    "bytes": 92094
+  },
+  "figures/03-context-growth.svg": {
+    "bytes": 22177
+  },
+  "figures/04-comparable-cost.png": {
+    "bytes": 63262
+  },
+  "figures/04-comparable-cost.svg": {
+    "bytes": 14194
+  },
+  "figures/05-time-composition.png": {
+    "bytes": 51805
+  },
+  "figures/05-time-composition.svg": {
+    "bytes": 13154
+  },
+  "figures/06-first-failure.png": {
+    "bytes": 55701
+  },
+  "figures/06-first-failure.svg": {
+    "bytes": 15257
+  },
+  "plot.py": {
+    "bytes": 7371
+  },
+  "summarize_tests.py": {
+    "bytes": 3732
+  }
+}

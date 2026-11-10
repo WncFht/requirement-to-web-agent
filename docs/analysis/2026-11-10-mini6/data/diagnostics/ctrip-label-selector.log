@@ -1,0 +1,16 @@
+
+Running 4 tests using 1 worker
+
+(node:9228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:9228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/4] ../../../../private/tmp/mini6-ctrip-label-diagnostic/tests/REQ-2.16.spec.ts:7:1 › REQ-2.16: Remove airline filter while keeping nonstop preference
+[2/4] ../../../../private/tmp/mini6-ctrip-label-diagnostic/tests/REQ-2.5.spec.ts:7:1 › REQ-2.5: Search with children included
+[3/4] ../../../../private/tmp/mini6-ctrip-label-diagnostic/tests/REQ-2.5.spec.ts:15:1 › REQ-2.5: Choose Economy preference
+[4/4] ../../../../private/tmp/mini6-ctrip-label-diagnostic/tests/REQ-2.9.spec.ts:7:1 › REQ-2.9: Compose nonstop and airline filters
+  4 passed (1.6s)

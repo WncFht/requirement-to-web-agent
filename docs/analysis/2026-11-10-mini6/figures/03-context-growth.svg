@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="324pt" viewBox="0 0 576 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-10T21:12:53.973630</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324 
+L 576 324 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 69.12 262.44 
+L 564.48 262.44 
+L 564.48 16.2 
+L 69.12 16.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="me69fc59510" d="M 0 0 
+L 0 3.5 
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me69fc59510" x="69.12" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="69.12" y="277.066953" transform="rotate(-0 69.12 277.066953)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#me69fc59510" x="127.397647" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="127.397647" y="277.066953" transform="rotate(-0 127.397647 277.066953)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#me69fc59510" x="185.675294" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="185.675294" y="277.066953" transform="rotate(-0 185.675294 277.066953)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#me69fc59510" x="243.952941" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="243.952941" y="277.066953" transform="rotate(-0 243.952941 277.066953)">30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#me69fc59510" x="302.230588" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="302.230588" y="277.066953" transform="rotate(-0 302.230588 277.066953)">40</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#me69fc59510" x="360.508235" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="360.508235" y="277.066953" transform="rotate(-0 360.508235 277.066953)">50</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#me69fc59510" x="418.785882" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="418.785882" y="277.066953" transform="rotate(-0 418.785882 277.066953)">60</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#me69fc59510" x="477.063529" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="477.063529" y="277.066953" transform="rotate(-0 477.063529 277.066953)">70</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#me69fc59510" x="535.341176" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="535.341176" y="277.066953" transform="rotate(-0 535.341176 277.066953)">80</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="316.8" y="291.06793" transform="rotate(-0 316.8 291.06793)">HTTP attempt</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10">
+      <defs>
+       <path id="m5e06c6f540" d="M 0 0 
+L -3.5 0 
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="262.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="266.253477" transform="rotate(-0 62.12 266.253477)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="228.24" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="232.053477" transform="rotate(-0 62.12 232.053477)">50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="194.04" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="197.853477" transform="rotate(-0 62.12 197.853477)">100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="159.84" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="163.653477" transform="rotate(-0 62.12 163.653477)">150</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="125.64" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="129.453477" transform="rotate(-0 62.12 129.453477)">200</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="91.44" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="95.253477" transform="rotate(-0 62.12 95.253477)">250</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="57.24" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="61.053477" transform="rotate(-0 62.12 61.053477)">300</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m5e06c6f540" x="69.12" y="23.04" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="62.12" y="26.853477" transform="rotate(-0 62.12 26.853477)">350</text>
+     </g>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="39.245977" y="139.32" transform="rotate(-90 39.245977 139.32)">Input per attempt (K tokens)</text>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <path d="M 74.947765 183.230748 
+L 80.775529 182.855232 
+L 86.603294 182.068632 
+L 92.431059 180.820332 
+L 98.258824 179.585028 
+L 104.086588 174.517272 
+L 109.914353 168.250464 
+L 115.742118 165.238812 
+L 121.569882 164.489148 
+L 127.397647 160.132752 
+L 133.225412 157.188816 
+L 139.053176 154.674432 
+L 144.880941 152.953488 
+L 150.708706 150.697656 
+L 156.536471 148.212684 
+L 162.364235 146.761236 
+L 168.192 146.03346 
+L 174.019765 145.196928 
+L 179.847529 145.090908 
+L 185.675294 144.8091 
+L 191.503059 144.247536 
+L 197.330824 143.932212 
+L 203.158588 139.350096 
+L 208.986353 139.168152 
+L 214.814118 139.030668 
+L 220.641882 138.917808 
+L 226.469647 138.58812 
+L 232.297412 138.483468 
+L 238.125176 137.813832 
+L 243.952941 137.59974 
+L 249.780706 136.858968 
+L 255.608471 136.47456 
+L 261.436235 136.09836 
+L 267.264 135.0621 
+L 273.091765 134.595612 
+L 278.919529 134.468388 
+L 284.747294 133.566192 
+L 290.575059 132.92118 
+L 296.402824 131.679036 
+L 302.230588 131.399964 
+L 308.058353 131.055228 
+L 313.886118 130.07232 
+L 319.713882 129.525804 
+L 325.541647 128.303496 
+L 331.369412 128.11608 
+L 337.197176 127.735092 
+L 343.024941 126.82332 
+L 348.852706 125.829468 
+L 354.680471 124.766532 
+L 360.508235 123.675552 
+L 366.336 122.944356 
+L 372.163765 122.448456 
+L 377.991529 122.033952 
+L 383.819294 119.441592 
+L 389.647059 119.347884 
+L 395.474824 118.99152 
+L 401.302588 118.595484 
+L 407.130353 117.560592 
+L 412.958118 115.904628 
+L 418.785882 115.498332 
+L 424.613647 114.814332 
+L 430.441412 114.146064 
+L 436.269176 113.958648 
+L 442.096941 112.663152 
+L 447.924706 109.571472 
+L 453.752471 109.319076 
+L 459.580235 109.109088 
+L 465.408 108.340956 
+L 471.235765 107.00442 
+L 477.063529 106.758864 
+L 482.891294 106.502364 
+L 488.719059 106.189092 
+L 494.546824 105.219864 
+L 500.374588 104.95584 
+L 506.202353 104.784156 
+L 512.030118 104.616576 
+L 517.857882 104.158296 
+L 523.685647 104.039964 
+L 529.513412 102.88674 
+L 535.341176 102.708216 
+L 541.168941 102.384 
+L 546.996706 102.301236 
+" clip-path="url(#p8ab49f43bc)" style="fill: none; stroke: #4f8fa5; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 74.947765 183.230748 
+L 80.775529 181.866168 
+L 86.603294 180.034416 
+L 92.431059 179.20404 
+L 98.258824 169.115724 
+L 104.086588 162.731268 
+L 109.914353 157.568436 
+L 115.742118 157.253796 
+L 121.569882 157.191552 
+L 127.397647 145.614168 
+L 133.225412 142.402104 
+L 139.053176 140.659956 
+L 144.880941 139.934916 
+L 150.708706 136.835712 
+L 156.536471 132.713928 
+L 162.364235 128.674908 
+L 168.192 124.941636 
+L 174.019765 122.176224 
+L 179.847529 116.999712 
+L 185.675294 116.100252 
+L 191.503059 114.040044 
+L 197.330824 104.672664 
+L 203.158588 104.431896 
+L 208.986353 104.202756 
+L 214.814118 104.094684 
+L 220.641882 103.974984 
+L 226.469647 103.797144 
+L 232.297412 103.019436 
+L 238.125176 102.697956 
+L 243.952941 101.55636 
+L 249.780706 100.071396 
+L 255.608471 99.765648 
+L 261.436235 99.3231 
+L 267.264 99.081648 
+L 273.091765 97.556328 
+L 278.919529 96.254676 
+L 284.747294 95.59188 
+L 290.575059 94.999536 
+L 296.402824 91.246428 
+L 302.230588 90.990612 
+L 308.058353 90.463248 
+L 313.886118 90.225216 
+L 319.713882 88.571304 
+L 325.541647 87.196464 
+L 331.369412 86.606856 
+L 337.197176 85.565124 
+L 343.024941 84.195756 
+L 348.852706 82.64376 
+L 354.680471 80.631432 
+L 360.508235 78.840036 
+L 366.336 77.060268 
+L 372.163765 76.164228 
+L 377.991529 74.935764 
+L 383.819294 74.077344 
+L 389.647059 71.924796 
+L 395.474824 70.364592 
+L 401.302588 66.05676 
+L 407.130353 64.82556 
+L 412.958118 63.424728 
+L 418.785882 62.768088 
+L 424.613647 62.27082 
+L 430.441412 58.738644 
+L 436.269176 58.188024 
+L 442.096941 57.272832 
+L 447.924706 47.458116 
+L 453.752471 45.091476 
+L 459.580235 43.83018 
+L 465.408 43.01622 
+L 471.235765 41.492268 
+L 477.063529 40.524408 
+L 482.891294 37.805508 
+L 488.719059 37.13382 
+L 494.546824 36.69948 
+" clip-path="url(#p8ab49f43bc)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #4f8fa5; stroke-width: 2"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 74.947765 246.365316 
+L 80.775529 246.004164 
+L 86.603294 244.118376 
+L 92.431059 243.437112 
+L 98.258824 242.893332 
+L 104.086588 239.373468 
+L 109.914353 235.919952 
+L 115.742118 230.52114 
+L 121.569882 227.908944 
+L 127.397647 218.358936 
+L 133.225412 214.713216 
+L 139.053176 214.510068 
+L 144.880941 214.377372 
+L 150.708706 214.218 
+L 156.536471 214.101036 
+L 162.364235 213.46902 
+L 168.192 213.291864 
+L 174.019765 212.947128 
+L 179.847529 212.674896 
+L 185.675294 212.468328 
+L 191.503059 211.712508 
+L 197.330824 211.515516 
+L 203.158588 211.38966 
+L 208.986353 210.80484 
+L 214.814118 210.290472 
+L 220.641882 210.090744 
+L 226.469647 208.076364 
+L 232.297412 205.310952 
+L 238.125176 204.3855 
+L 243.952941 203.977836 
+L 249.780706 203.60574 
+L 255.608471 203.305464 
+L 261.436235 202.635828 
+L 267.264 202.369068 
+L 273.091765 202.06332 
+L 278.919529 201.978504 
+L 284.747294 199.702152 
+L 290.575059 199.461384 
+L 296.402824 197.664516 
+L 302.230588 196.898436 
+L 308.058353 196.61526 
+L 313.886118 196.291728 
+L 319.713882 196.13988 
+L 325.541647 194.64876 
+L 331.369412 194.565996 
+" clip-path="url(#p8ab49f43bc)" style="fill: none; stroke: #8a74b5; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 74.947765 191.684304 
+L 80.775529 191.321784 
+L 86.603294 190.258848 
+L 92.431059 188.803296 
+L 98.258824 186.694524 
+L 104.086588 186.50916 
+L 109.914353 178.130844 
+L 115.742118 177.518664 
+L 121.569882 175.858596 
+L 127.397647 172.803852 
+L 133.225412 170.427636 
+L 139.053176 167.92488 
+L 144.880941 165.04182 
+L 150.708706 163.659456 
+L 156.536471 160.273656 
+L 162.364235 157.708656 
+L 168.192 157.48362 
+L 174.019765 153 
+L 179.847529 151.292052 
+L 185.675294 151.2045 
+L 191.503059 151.039656 
+L 197.330824 145.36314 
+L 203.158588 145.2024 
+L 208.986353 145.071072 
+L 214.814118 144.958212 
+L 220.641882 144.875448 
+L 226.469647 144.464364 
+L 232.297412 143.452728 
+L 238.125176 142.304976 
+L 243.952941 141.8166 
+L 249.780706 141.27282 
+L 255.608471 138.980052 
+L 261.436235 137.737908 
+L 267.264 137.135304 
+L 273.091765 136.534068 
+L 278.919529 135.2502 
+L 284.747294 134.919828 
+L 290.575059 134.577828 
+L 296.402824 133.9506 
+L 302.230588 133.223508 
+L 308.058353 132.809004 
+L 313.886118 131.705028 
+L 319.713882 131.43348 
+L 325.541647 131.069592 
+L 331.369412 130.076424 
+L 337.197176 128.995704 
+L 343.024941 128.525796 
+L 348.852706 127.706364 
+L 354.680471 127.133172 
+L 360.508235 126.435492 
+L 366.336 123.471036 
+L 372.163765 122.849964 
+L 377.991529 122.140656 
+L 383.819294 119.273328 
+L 389.647059 117.323928 
+L 395.474824 116.596836 
+L 401.302588 115.777404 
+L 407.130353 114.947712 
+L 412.958118 112.57218 
+L 418.785882 111.213756 
+L 424.613647 110.792412 
+L 430.441412 110.132352 
+L 436.269176 108.141912 
+L 442.096941 106.691148 
+L 447.924706 106.140528 
+L 453.752471 105.960636 
+L 459.580235 105.853932 
+L 465.408 105.771168 
+" clip-path="url(#p8ab49f43bc)" style="fill: none; stroke: #c95b5b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 74.947765 247.88106 
+L 80.775529 247.524012 
+L 86.603294 244.518516 
+L 92.431059 241.144344 
+L 98.258824 239.886468 
+L 104.086588 238.201776 
+L 109.914353 228.972564 
+L 115.742118 224.66268 
+L 121.569882 224.345988 
+L 127.397647 223.963632 
+L 133.225412 223.730388 
+L 139.053176 223.567596 
+L 144.880941 223.43148 
+L 150.708706 221.380164 
+L 156.536471 221.11614 
+L 162.364235 220.454712 
+L 168.192 216.369864 
+L 174.019765 214.856172 
+L 179.847529 214.529904 
+L 185.675294 214.333596 
+L 191.503059 214.098984 
+L 197.330824 213.87942 
+L 203.158588 213.48612 
+L 208.986353 213.087348 
+L 214.814118 210.785688 
+L 220.641882 209.354076 
+L 226.469647 208.782252 
+L 232.297412 207.862956 
+L 238.125176 205.512048 
+L 243.952941 205.136532 
+L 249.780706 204.2487 
+L 255.608471 203.706288 
+L 261.436235 200.994912 
+L 267.264 200.555784 
+L 273.091765 200.47302 
+" clip-path="url(#p8ab49f43bc)" style="fill: none; stroke: #ee995b; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.12 262.44 
+L 69.12 16.2 
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 69.12 262.44 
+L 564.48 262.44 
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_23">
+     <path d="M 78.12 28.7 
+L 88.12 28.7 
+L 98.12 28.7 
+" style="fill: none; stroke: #4f8fa5; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="106.12" y="32.2" transform="rotate(-0 106.12 32.2)">12306 low</text>
+    </g>
+    <g id="line2d_24">
+     <path d="M 78.12 42.858203 
+L 88.12 42.858203 
+L 98.12 42.858203 
+" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #4f8fa5; stroke-width: 2"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="106.12" y="46.358203" transform="rotate(-0 106.12 46.358203)">12306 max</text>
+    </g>
+    <g id="line2d_25">
+     <path d="M 78.12 57.016406 
+L 88.12 57.016406 
+L 98.12 57.016406 
+" style="fill: none; stroke: #8a74b5; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="106.12" y="60.516406" transform="rotate(-0 106.12 60.516406)">BookStack low</text>
+    </g>
+    <g id="line2d_26">
+     <path d="M 187.5075 28.7 
+L 197.5075 28.7 
+L 207.5075 28.7 
+" style="fill: none; stroke: #c95b5b; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="215.5075" y="32.2" transform="rotate(-0 215.5075 32.2)">Ctrip low</text>
+    </g>
+    <g id="line2d_27">
+     <path d="M 187.5075 42.858203 
+L 197.5075 42.858203 
+L 207.5075 42.858203 
+" style="fill: none; stroke: #ee995b; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="215.5075" y="46.358203" transform="rotate(-0 215.5075 46.358203)">Keep low</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 9px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #85898f" x="288" y="312.66" transform="rotate(-0 288 312.66)">Four colors identify benchmarks; dashed teal identifies the 12306 max run.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8ab49f43bc">
+   <rect x="69.12" y="16.2" width="495.36" height="246.24"/>
+  </clipPath>
+ </defs>
+</svg>
