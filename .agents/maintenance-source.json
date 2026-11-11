@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/WncFht/agent-maintenance",
+  "commit": "527af880f6feb0e352cae42b2c7601dc443b2b70",
+  "license": "../scripts/maintenance-LICENSE",
+  "adopted": [
+    ".agents/skills",
+    ".agents/references",
+    ".agents/templates",
+    ".agents/notes/AGENTS.md",
+    ".agents/notes/README.md",
+    ".agents/notes/archived/AGENTS.md",
+    "scripts/notes_guard.py"
+  ],
+  "scope": "Maintenance rules and decision-note checks; references adapted to this repository. No preview resources, global configuration, hooks or CI installed."
+}

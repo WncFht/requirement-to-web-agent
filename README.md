@@ -1,5 +1,7 @@
 # mini-SWE-agent → ARC-Bench adapter
 
+开发维护与设计方案见[文档入口](docs/README.md)；未实施方案与当前运行行为分开记录。
+
 基于仓库内维护的 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) v2.4.6，提供 ARC-Bench 提交入口：逐字读取 `requirements.yaml` 与参考图片，多模态注入 prompt，从 `web_template/` 准备 React/Vite + Express + SQLite 起始项目，由 agent 通过 bash 工具实现应用。
 
 - ARC-Bench: https://github.com/code-philia/arc-bench；Runner 约定：`python main.py <requirements目录> --output-dir <应用目录>`，ZIP 根含 `main.py` + `requirements.txt`
