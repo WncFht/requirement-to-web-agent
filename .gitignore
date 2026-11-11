@@ -15,3 +15,6 @@ __pycache__/
 runs/
 test-results/
 .DS_Store
+
+# Local editable-install metadata
+*.egg-info/

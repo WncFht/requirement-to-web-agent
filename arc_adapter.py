@@ -19,6 +19,10 @@ from typing import Any
 
 import yaml
 
+from engine_source import engine_identity, select_engine_source
+
+select_engine_source()
+
 from progress import (
     BashProgress,
     BashShell,
@@ -480,7 +484,8 @@ def run_agent(
     ):
         os.environ.setdefault(name, value)
 
-    emit("engine_import_end", seconds=round(time.monotonic() - importing, 3))
+    emit("engine_import_end", seconds=round(time.monotonic() - importing, 3),
+         **engine_identity())
 
     class LoggedModel(ModelProgress, LitellmModel):
         pass

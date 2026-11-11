@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/SWE-agent/mini-swe-agent",
+  "tag": "v2.4.6",
+  "commit": "a83fcae82d2a08f0ee0c688f9d137b3566c097f8",
+  "imported_paths": [
+    "src",
+    "tests",
+    "pyproject.toml",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "source_modified": false
+}

@@ -81,6 +81,9 @@ def test_entry_live_progress(tmp_path, disconnect):
         text = ''.join(lines)
         assert 'CANARY_SECRET_123' not in text
         assert 'engine_import_end' in events
+        engine = next(item for item in events_data if item['event'] == 'engine_import_end')
+        assert Path(engine['engine_source']).is_relative_to(ROOT / 'vendor/mini-swe-agent/src')
+        assert engine['engine_upstream_commit'] == 'a83fcae82d2a08f0ee0c688f9d137b3566c097f8'
         assert 'environment_check' in events
         arc = tmp_path / 'output' / '.arc_adapter'
         calls = [json.loads(line) for line in (arc / 'calls.jsonl').read_text().splitlines()]

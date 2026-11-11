@@ -1,9 +1,24 @@
 # mini-SWE-agent → ARC-Bench adapter
 
-围绕**未改动的 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) v2.4.6**（PyPI 安装，不 vendor 源码）做的 ARC-Bench 提交适配层：逐字读取 `requirements.yaml` 与参考图片，多模态注入 prompt，从 `web_template/` 阶段化 React/Vite + Express + SQLite 起始项目，由上游 agent 用 bash 工具实现应用。
+基于仓库内维护的 [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) v2.4.6，提供 ARC-Bench 提交入口：逐字读取 `requirements.yaml` 与参考图片，多模态注入 prompt，从 `web_template/` 准备 React/Vite + Express + SQLite 起始项目，由 agent 通过 bash 工具实现应用。
 
 - ARC-Bench: https://github.com/code-philia/arc-bench；Runner 约定：`python main.py <requirements目录> --output-dir <应用目录>`，ZIP 根含 `main.py` + `requirements.txt`
 - 历史诊断与变更记录：[docs/history.md](docs/history.md)
+
+## 本地引擎源码
+
+上游 v2.4.6（`a83fcae82d2a08f0ee0c688f9d137b3566c097f8`）的 `src/`、`tests/`、包元数据、README 和 MIT 许可证原样保存在 `vendor/mini-swe-agent/`，来源见 `UPSTREAM.json`。迁入提交不修改上游核心逻辑；现有 Bash 包装和审计仍由 adapter 扩展层提供。后续核心修改可直接在该目录维护，独立于迁入提交审查。
+
+在仓库根目录执行 `python -m pip install -r requirements.txt` 会以 editable 方式安装本地引擎及其声明的依赖。入口还通过 `engine_source.py` 显式优先加载本地源码；源码缺失或已加载另一份引擎时直接报错。`engine_import_end` 记录实际源码路径、版本及上游 commit；打包清单和指纹包含本地引擎源码、配置与测试。`mini --help` 对应这份本地安装。
+
+实际运行链路为 `main.py → arc_adapter.run_agent → DefaultAgent → LoggedModel/LitellmModel → bash tool → LoggedEnvironment/BashShell/LocalEnvironment`。agent 逐轮请求模型、执行返回的 shell 动作，再把结果写回消息历史。环境是平台容器内的 LocalEnvironment；没有启动额外 Docker，也没有接入浏览器或 MCP 专用模型工具。Playwright 等能力由 agent 通过 bash 调用。
+
+本地回归用 `python -m pytest -q`。上游针对核心链路的离线测试可单独运行：
+
+```bash
+cd vendor/mini-swe-agent
+python -m pytest -q --import-mode=importlib tests/agents/test_default.py tests/environments/test_local.py tests/models/test_litellm_model.py
+```
 
 ## mini6 详细 prompt 实验
 
