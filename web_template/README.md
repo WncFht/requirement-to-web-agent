@@ -60,3 +60,22 @@ npm run dev:frontend
 The Vite development server proxies `/api` requests to backend port `3000`.
 If you change the backend port during development, update
 `frontend/vite.config.ts` accordingly.
+
+## Agent Self-tests
+
+The adapter stages `scripts/service.py` from its engine. During an agent run, use
+it through Bash to start, inspect and stop foreground test servers. For example,
+after building, from the application root:
+
+```bash
+PORT=3100 DATABASE_URL=/absolute/path/test-results/check.sqlite python3 scripts/service.py start app --url http://127.0.0.1:3100/api/health --timeout 30 -- npm run start
+python3 scripts/service.py status app
+python3 scripts/service.py stop app
+```
+
+The helper requires run-owned environment variables supplied by the agent tool;
+it is not the deployment entry point. Readiness must pass before testing. Logs and
+identity records are retained under `.agent/`; run termination cleans managed
+test services. Keep `deploy.sh` in the foreground for the Runner to start the
+final application separately. Save test scripts in `tests/` and results in
+`test-results/`; run each build/test separately through `scripts/run_check.py`.

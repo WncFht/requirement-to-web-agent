@@ -4,15 +4,18 @@ or https://minimal-agent.com for a tutorial on the basic building principles.
 
 import json
 import logging
+import os
+import tempfile
 import time
 import traceback
 from pathlib import Path
 
 from jinja2 import StrictUndefined, Template
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from minisweagent.budget import Deadline
 from minisweagent import Environment, Model, __version__
-from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded, TimeExceeded
+from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded
 from minisweagent.utils.serialize import recursive_merge
 
 
@@ -29,6 +32,7 @@ class AgentConfig(BaseModel):
     """Stop agent after exceeding (!) this cost."""
     wall_time_limit_seconds: int = 0
     """Stop agent after this many seconds of wall-clock time. 0 means no limit."""
+    cleanup_reserve_seconds: float = Field(default=2, ge=0, allow_inf_nan=False)
     max_consecutive_format_errors: int = 3
     """Exit after this many format errors in a row (0 = no limit)."""
     output_path: Path | None = None
@@ -47,7 +51,9 @@ class DefaultAgent:
         self.cost = 0.0
         self.n_calls = 0
         self.n_consecutive_format_errors = 0
-        self._start_time = time.time()
+        self._start_time = time.monotonic()
+        self.deadline = Deadline(self.config.wall_time_limit_seconds, self.config.cleanup_reserve_seconds)
+        self.model.deadline = self.env.deadline = self.deadline
 
     def get_template_vars(self, **kwargs) -> dict:
         return recursive_merge(
@@ -57,7 +63,8 @@ class DefaultAgent:
             {
                 "n_model_calls": self.n_calls,
                 "model_cost": self.cost,
-                "elapsed_seconds": int(time.time() - self._start_time),
+                "remaining_seconds": self.deadline.remaining(),
+                "elapsed_seconds": int(time.monotonic() - self._start_time),
             },
             self.extra_template_vars,
             kwargs,
@@ -86,6 +93,18 @@ class DefaultAgent:
         )
 
     def run(self, task: str = "", **kwargs) -> dict:
+        try:
+            return self._run(task, **kwargs)
+        finally:
+            try:
+                self.cleanup_results = self.env.close()
+            except Exception as exc:
+                self.cleanup_results = [{"status": "cleanup_error", "exception_type": type(exc).__name__}]
+                self.logger.warning("Service cleanup failed (%s)", type(exc).__name__)
+            finally:
+                self.save(self.config.output_path)
+
+    def _run(self, task: str = "", **kwargs) -> dict:
         """Run step() until agent is finished. Returns dictionary with exit_status, submission keys."""
         self.extra_template_vars |= {"task": task, **kwargs}
         self.messages = []
@@ -114,6 +133,14 @@ class DefaultAgent:
                     self.add_messages(*e.messages)
             except InterruptAgentFlow as e:
                 self.add_messages(*e.messages)
+            except KeyboardInterrupt:
+                self.add_messages(
+                    {
+                        "role": "exit",
+                        "content": "Interrupted",
+                        "extra": {"exit_status": "UserInterruption", "submission": ""},
+                    }
+                )
             except Exception as e:
                 self.handle_uncaught_exception(e)
                 raise
@@ -137,14 +164,7 @@ class DefaultAgent:
                     "extra": {"exit_status": "LimitsExceeded", "submission": ""},
                 }
             )
-        if 0 < self.config.wall_time_limit_seconds <= int(time.time() - self._start_time):
-            raise TimeExceeded(
-                {
-                    "role": "exit",
-                    "content": "TimeExceeded",
-                    "extra": {"exit_status": "TimeExceeded", "submission": ""},
-                }
-            )
+        self.deadline.limit(0.001)
         self.n_calls += 1
         message = self.model.query(self.messages)
         self.cost += message.get("extra", {}).get("cost", 0.0)
@@ -153,8 +173,49 @@ class DefaultAgent:
 
     def execute_actions(self, message: dict) -> list[dict]:
         """Execute actions in message, add observation messages, return them."""
-        outputs = [self.env.execute(action) for action in message.get("extra", {}).get("actions", [])]
-        return self.add_messages(*self.model.format_observation_messages(message, outputs, self.get_template_vars()))
+        actions = message.get("extra", {}).get("actions", [])
+        if message.get("extra", {}).get("finished"):
+            self.deadline.limit(0.001)
+            content = message["content"]
+            return self.add_messages(
+                {"role": "exit", "content": content, "extra": {"exit_status": "Submitted", "submission": content}}
+            )
+        observations = []
+        for index, action in enumerate(actions):
+            try:
+                output = self.env.execute(action)
+            except BaseException as exc:
+                # Preserve earlier results and explicitly close unexecuted tool-call IDs.
+                status = getattr(exc, "execution_status", "unknown")
+                pending = [
+                    {
+                        "output": "Not executed"
+                        if status == "not_executed"
+                        else "Result unknown; execution interrupted",
+                        "returncode": None,
+                        "exception_info": "interrupted",
+                        "status": status,
+                    }
+                ]
+                pending += [
+                    {
+                        "output": "Not executed",
+                        "returncode": None,
+                        "exception_info": "interrupted",
+                        "status": "not_executed",
+                    }
+                    for _ in actions[index + 1 :]
+                ]
+                fragment = {"extra": {"actions": actions[index:]}}
+                self.add_messages(*self.model.format_observation_messages(fragment, pending, self.get_template_vars()))
+                self.save(self.config.output_path)
+                raise
+            fragment = {"extra": {"actions": [action]}}
+            observations += self.add_messages(
+                *self.model.format_observation_messages(fragment, [output], self.get_template_vars())
+            )
+            self.save(self.config.output_path)
+        return observations
 
     def serialize(self, *extra_dicts) -> dict:
         """Serialize agent state to a json-compatible nested dictionary for saving."""
@@ -171,11 +232,12 @@ class DefaultAgent:
                     "agent_type": f"{self.__class__.__module__}.{self.__class__.__name__}",
                 },
                 "mini_version": __version__,
+                "service_cleanup": getattr(self, "cleanup_results", []),
                 "exit_status": last_extra.get("exit_status", ""),
                 "submission": last_extra.get("submission", ""),
             },
             "messages": self.messages,
-            "trajectory_format": "mini-swe-agent-1.1",
+            "trajectory_format": "mini-swe-agent-local-tools-2",
         }
         return recursive_merge(agent_data, self.model.serialize(), self.env.serialize(), *extra_dicts)
 
@@ -186,5 +248,11 @@ class DefaultAgent:
         data = self.serialize(*extra_dicts)
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(data, indent=2))
+            fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".trajectory-")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                    json.dump(data, stream, indent=2)
+                os.replace(temporary, path)
+            finally:
+                Path(temporary).unlink(missing_ok=True)
         return data

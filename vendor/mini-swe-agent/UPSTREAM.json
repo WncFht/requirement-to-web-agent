@@ -9,5 +9,6 @@
     "README.md",
     "LICENSE.md"
   ],
-  "source_modified": false
+  "source_modified": true,
+  "local_changes": "Serial local tool protocol, bounded Bash execution, managed test services, shared deadline, normal final replies and request observations. ARC uses DefaultAgent + LitellmModel + LocalEnvironment; other imported upstream runners/providers are reference source, not supported adapter paths."
 }

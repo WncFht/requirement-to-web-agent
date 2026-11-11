@@ -1,8 +1,7 @@
 """ARC-Bench file/CLI adapter for upstream mini-swe-agent v2.4.6.
 
-Uses upstream DefaultAgent, LitellmModel and LocalEnvironment, with local task
-guidance, progress logging and Bash command wrapping. Upstream handles timeouts,
-process cleanup and the tool-calling contract.
+The repository-owned engine handles tools, budgets and completion. This adapter owns
+ARC input, application staging, configuration, provenance and audit serialization.
 """
 
 from __future__ import annotations
@@ -10,6 +9,7 @@ from __future__ import annotations
 import base64
 import importlib.resources
 import json
+import math
 import mimetypes
 import os
 import shutil
@@ -24,9 +24,7 @@ from engine_source import engine_identity, select_engine_source
 select_engine_source()
 
 from progress import (
-    BashProgress,
-    BashShell,
-    ModelProgress,
+    RunObserver,
     elide_images,
     emit,
     exception_chain,
@@ -97,6 +95,12 @@ def prepare_output(input_dir: Path, output_dir: Path) -> dict[str, Any]:
                 raise ValueError(f"Expected project file: {target}")
     # Keep all supplied assets (including unrecognized asset types) accessible to the agent.
     staging = output_dir / ".arc_requirements"
+    service_source = BASE / "vendor/mini-swe-agent/src/minisweagent/services.py"
+    service_target = output_dir / "scripts/service.py"
+    if not service_target.resolve().is_relative_to(output_dir):
+        raise ValueError(f"Service helper path escapes output: {service_target}")
+    service_target.parent.mkdir(parents=True, exist_ok=True)
+    service_target.write_bytes(service_source.read_bytes())
     shutil.copytree(input_dir, staging, dirs_exist_ok=True)
     return checked
 
@@ -163,10 +167,8 @@ def _image_part(payload: bytes, media: str) -> str:
     )
 
 
-# Harness contract, adapted from the shipped tool-calling benchmark config
-# (minisweagent 2.4.6 config/benchmarks/swebench.yaml): only the Overview, Boundaries,
-# Workflow and Submission sections carry ARC-Bench wording; everything else is upstream text.
-UPSTREAM_INSTANCE_SKELETON = """<requirements>
+# ARC task contract. Keep tool descriptions synchronized with the bundled engine.
+INSTANCE_PROMPT = """<requirements>
 Consider the following task specification:
 {{task}}
 </requirements>
@@ -176,9 +178,12 @@ Consider the following task specification:
 
 ## Objective
 
+Run budget: {{wall_time_limit_seconds}} seconds (0 means unlimited); cleanup reserves are
+excluded from usable tool/request time. Tools report the remaining run time.
+
 Implement the entire application specified by the supplied requirements and visual references.
 Completion requires working user journeys and successful self-tests on the final source.
-Use the existing template, preserve working behavior, and work through actual bash tool calls.
+Use the existing template, preserve working behavior, and use the supplied read, write, edit and bash tools.
 Keep each response's reasoning brief and tied to the next implementation or verification action.
 
 ## Recommended Workflow
@@ -206,7 +211,8 @@ source; creating a test or repairing a shared component does not certify depende
 Implement each scenario's full path: specified page and identity -> visible entry -> interaction
 -> observable result -> required persistence. Use the check standards below to write small,
 requirement-derived tests as you implement. Reuse installed tooling, existing application tests
-and small interaction helpers; retain meaningful self-tests for reruns.
+and small interaction helpers. Save meaningful scripts in project tests/ and results in
+test-results/ for reruns; do not keep the only copy under /tmp.
 
 During development, run focused checks and affected regressions. Check shared entry points early;
 when authentication, navigation, forms or storage change, rerun their affected groups. Execute
@@ -232,7 +238,9 @@ scenario. Never invent passing evidence or mark skipped cases passed.
 
 Use the coverage map to choose the next missing feature or failed/not_run scenario. As budget
 decreases, close functional gaps and failures before cosmetic polishing or large refactors.
-Continue while execution is available; the runtime enforces hard limits.
+Continue while execution is available; the runtime enforces a shared time budget. Tool results report remaining_seconds; start high-risk
+journeys early and leave time for final regression and repairs. Remaining time is not a
+reason to mark an unexecuted or failed scenario passed.
 
 ## Check Standards
 
@@ -304,8 +312,8 @@ must propagate failure or set `process.exitCode = 1`. Cases after an early abort
 For a custom assertion harness, confirm a temporary failing probe exits nonzero, then remove it.
 
 Run build, backend tests and browser checks through the supplied check runner, for example:
-`python3 scripts/run_check.py --log /tmp/build.log -- npm run build` or
-`python3 scripts/run_check.py --log /tmp/browser.log -- node tests/check.cjs`.
+`python3 scripts/run_check.py --log test-results/build.log -- npm run build` or
+`python3 scripts/run_check.py --log test-results/browser.log -- node tests/check.cjs`.
 Issue each runner invocation as its own tool call, optionally preceded by `cd ... &&`;
 do not append echo, log printing or `|| true`. The runner prints captured output and exits
 with the check's status. Use separate calls for separate checks. Tool commands use Bash with
@@ -321,52 +329,50 @@ earlier failure. A script that catches errors must itself return nonzero.
   Do not seek external evaluator tests, platform submission internals, benchmark answers or
   other runs. Implement general behavior without scenario-title/account/fixture special cases.
 - `.arc_adapter/` and `.arc/stdout.log` are audit artifacts, not task input. Preflight describes
-  environment capabilities, not acceptance evidence.
+  environment capabilities, not acceptance evidence. Tool-reported log_path files under
+  `.agent/` may be read to diagnose your own commands and test services; do not inspect
+  model request/trajectory audit logs.
 - Search relevant symbols and bounded source ranges. Batch independent reads; keep dependent
   edits and checks sequential. Use manageable writes and inspect results. Reuse unchanged
   context and dependencies rather than repeatedly dumping files or reinstalling packages.
-- Start servers with redirected logs, recorded PIDs and bounded HTTP readiness checks. Read
-  startup logs on failure. Stop only your recorded processes; avoid broad `pkill -f`. Keep
-  disposable test ports separate from final deployment and release them when finished.
+- Manage self-test servers through the supplied helper (called using bash):
+  `python3 scripts/service.py start app --url http://127.0.0.1:3100/ --timeout 30 -- npm run start`.
+  Supply application-specific PORT and disposable DB settings before the command, e.g.
+  `PORT=3100 DATABASE_URL=/absolute/path/test-results/check.sqlite python3 scripts/service.py start ...`;
+  inspect actual application configuration to select supported variables. Build first if needed.
+  The helper runs an exact argv in the current directory, records identity and redirects logs.
+  Only HTTP readiness success reports ready. Use `python3 scripts/service.py status app`
+  and `python3 scripts/service.py stop app`; inspect the reported log_path on failure.
+  Stop a service before restarting after a build. Use dedicated test ports/data; do not
+  hand-roll nohup, `$!`, detached subprocesses or broad pkill. Services are cleaned at run end.
+  Never modify deploy.sh to start a background service or use it as this helper.
 - Retain application data, meaningful tests and final results. Remove temporary probes and
   unrelated investigation debris. Use non-interactive commands and supported tool timeouts.
 
-## Command Execution Rules
+## Tool Execution Rules
 
-You are operating in an environment where
-
-1. You issue at least one command
-2. The system executes the command(s) in a subshell
-3. You see the result(s)
-4. You write your next command(s)
-
-Each response should include:
-
-1. **Reasoning text** where you explain your analysis and plan
-2. At least one tool call with your command
-
-**CRITICAL REQUIREMENTS:**
-
-- Your response SHOULD include reasoning text explaining what you're doing
-- Your response MUST include AT LEAST ONE bash tool call. You can make MULTIPLE tool calls in a single response when the commands are independent (e.g., searching multiple files, reading different parts of the codebase).
-- Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
-- However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files
-
-Example of a CORRECT response:
-<example_response>
-I need to understand the template structure first. Let me inspect the project layout and the task specification.
-
-[Makes multiple bash tool calls: {"command": "ls -la"}, {"command": "cat package.json"}, {"command": "cat README.md | head -50"}]
-</example_response>
-
-## Environment Details
-
-- You have a full Linux shell environment
-- Always use non-interactive flags (-y, -f) for commands
-- Avoid interactive tools like vi, nano, or any that require user input
-- You can use bash commands or invoke any tool that is available in the environment
-- You can also create new tools or scripts to help you with the task
-- If a tool isn't available, you can also install it
+- Tools run serially. Inspect each result before any dependent edit or check; multiple calls
+  in a response are executed in order, without parallelism or an interactive session.
+- Use read for existing source. It returns line numbers and the full file's sha256.
+  Use write for a complete new file (parents are created). To overwrite an existing file,
+  read it first and pass expected_sha256. Use edit for small, exact changes with that hash:
+  `{"path":"src/app.ts","expected_sha256":"<hash from read>",
+    "replacements":[{"old":"unique original text","new":"replacement text"}]}`.
+  Every old text must match exactly once, and replacement ranges must not overlap.
+  A stale hash or failed match leaves the file unchanged: reread and correct the edit.
+- Use bash for searches, dependency installation, builds and tests. Each call starts fresh
+  in the project root; cd and environment changes do not persist. Set cwd via `cd ... &&`
+  and use explicit environment assignments when needed. Commands use non-login Bash with
+  pipefail, not errexit. A later successful command can mask an earlier failure.
+- bash accepts command and an optional positive timeout (seconds), capped by the run budget.
+  It waits for the foreground command, returns its status and a bounded output snapshot with
+  a log_path. timeout, signal exit, truncated output and cleanup status are separate facts.
+  A nonzero returncode, timeout or failed tool result is not success. Read relevant logs on failure.
+- Do not start background jobs directly: command-owned groups are cleaned when the command
+  finishes. Use the service helper for test servers. No stdin or interactive process session
+  is provided. Use non-interactive flags; install a missing dependency only after checking imports.
+- Ordinary final text ends the run. While implementation or verification remains, continue
+  using tools. Do not send a progress-only reply without tools: it would end execution.
 
 ## Submission
 
@@ -377,20 +383,14 @@ after any application edit, rerun affected checks and refresh the final full val
 Preserve the results. Submit only when these conditions are met; a partial summary or a claim
 of verification does not replace them.
 
-When you've completed your work, you MUST finish with this EXACT command, standalone and not combined with any other command:
-
-```bash
-echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
-```
-
-<CRITICAL>
-After this command you cannot continue working (reading, editing, testing) on this task in any way.
-</CRITICAL>
+After all final checks pass, reply normally with a brief completion summary and the paths
+to preserved test scripts/results. That final assistant reply ends execution. There is no shell
+submission marker or finish tool. A claim of completion does not certify the application.
 </instructions>"""
 
 
 def build_task(checked: dict[str, Any], input_dir: Path) -> str:
-    """Task-domain content only; the harness contract lives in UPSTREAM_INSTANCE_SKELETON."""
+    """Task-domain content only; the harness contract lives in INSTANCE_PROMPT."""
     lines = [
         "Implement and self-test the entire application using the workflow below.",
         "The original requirements and assets are staged under `.arc_requirements/`; preserve them unchanged.",
@@ -455,7 +455,7 @@ def _model_kwargs(request_timeout: float) -> dict[str, Any]:
 
 
 def _upstream_config(name: str) -> dict[str, Any]:
-    """Load a shipped minisweagent config verbatim as the prompt/limit source of truth."""
+    """Read imported configuration values; ARC prompt and runtime contracts are local."""
     resource = importlib.resources.files("minisweagent.config").joinpath(name)
     return yaml.safe_load(resource.read_text(encoding="utf-8"))
 
@@ -468,7 +468,7 @@ def run_agent(
     max_steps: int,
     max_seconds: int,
 ) -> dict[str, Any]:
-    """Import upstream engine only when a real run is requested."""
+    """Initialize the repository-owned engine only for an actual generation run."""
     importing = time.monotonic()
     emit("engine_import_start")
     import litellm
@@ -477,21 +477,17 @@ def run_agent(
     from minisweagent.models.litellm_model import LitellmModel
 
     litellm.suppress_debug_info = True
-    # Adopt the shipped tool-calling benchmark config (prompt/limits) and its shell env.
-    upstream = _upstream_config("benchmarks/swebench.yaml")
+    # Keep the imported shell environment defaults; runtime contracts are local.
     for name, value in (
         _upstream_config("default.yaml").get("environment", {}).get("env", {}).items()
     ):
         os.environ.setdefault(name, value)
 
-    emit("engine_import_end", seconds=round(time.monotonic() - importing, 3),
-         **engine_identity())
-
-    class LoggedModel(ModelProgress, LitellmModel):
-        pass
-
-    class LoggedEnvironment(BashProgress, BashShell, LocalEnvironment):
-        pass
+    emit(
+        "engine_import_end",
+        seconds=round(time.monotonic() - importing, 3),
+        **engine_identity(),
+    )
 
     injected = variable_presence()
     emit(
@@ -502,13 +498,11 @@ def run_agent(
         arc_model_present=injected["ARC_MODEL"],
         platform_model_present=injected["MODEL"],
     )
-    # Retry budget: failed attempts are typically unbilled (gateway errors return no usage)
-    # and losing a run costs all accumulated progress — so outlive gateway degradation
-    # episodes (t8 died after 2 attempts on a 180s gateway timeout). The platform runner's
-    # own patience is the real ceiling; override via env.
+    # Allow recovery from transient gateways, bounded by the same run deadline.
+    # Missing usage on failed attempts is not evidence of zero provider charges.
     os.environ.setdefault("MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT", "100")
     request_timeout = float(os.environ.get("ARC_REQUEST_TIMEOUT", "600"))
-    if request_timeout <= 0:
+    if not math.isfinite(request_timeout) or request_timeout <= 0:
         raise ValueError("ARC_REQUEST_TIMEOUT must be positive")
     emit(
         "model_init_start",
@@ -518,23 +512,26 @@ def run_agent(
     )
     details = output_dir / ".arc_adapter"
     details.mkdir(parents=True, exist_ok=True)
-    model = LoggedModel(
+    observer = RunObserver(details)
+    model = LitellmModel(
+        observer=observer,
+        reasoning_transport=os.environ.get("ARC_TRANSPORT_REASONING", "passthrough"),
         model_name="openai/" + model_name.removeprefix("openai/"),
         model_kwargs=_model_kwargs(request_timeout)
-        | upstream["model"].get("model_kwargs", {}),
+        | {"drop_params": True, "parallel_tool_calls": False},
         cost_tracking="ignore_errors",  # unknown custom-model prices must not stop execution
         multimodal_regex=MULTIMODAL_REGEX,
-        observation_template=upstream["model"]["observation_template"],
-        format_error_template=upstream["model"]["format_error_template"],
     )
-    model.calllog_dir = details  # per-attempt calls.jsonl + payload deltas
     agent = DefaultAgent(
         model,
-        LoggedEnvironment(cwd=str(output_dir.resolve()), timeout=300),
-        system_template=upstream["agent"]["system_template"],
-        instance_template=UPSTREAM_INSTANCE_SKELETON,
+        LocalEnvironment(cwd=str(output_dir.resolve()), timeout=300, observer=observer),
+        system_template="You are a software engineer implementing and testing the complete requested application. Use the supplied tools and verify behavior with real assertions.",
+        instance_template=INSTANCE_PROMPT,
         step_limit=max_steps,
         wall_time_limit_seconds=max_seconds,
+        cleanup_reserve_seconds=float(
+            os.environ.get("ARC_CLEANUP_RESERVE_SECONDS", "2")
+        ),
         cost_limit=0,  # upstream default 3.0 would abort runs on endpoints with unknown pricing
         output_path=output_dir / ".arc_adapter" / "trajectory.json",
     )
@@ -556,7 +553,7 @@ def run_agent(
         error = f"{type(exc).__name__}: {redact(str(exc))}"
         error_chain = exception_chain(exc)
     emit("agent_end", status=status, seconds=round(time.monotonic() - start, 3))
-    records = getattr(model, "_call_records", [])
+    records = observer.records
     summary = {
         "status": status,
         "error": error,
@@ -578,12 +575,11 @@ def run_agent(
     (details / "run_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
-    # Keep downloads small: replace image data URLs in audit artifacts with verifiable
-    # placeholders (ARC_LOG_IMAGES=1 keeps originals for image-specific debugging).
-    if os.environ.get("ARC_LOG_IMAGES") != "1":
-        trajectory_file = details / "trajectory.json"
-        if trajectory_file.exists():
-            trajectory_file.write_text(
-                elide_images(trajectory_file.read_text(encoding="utf-8"))
-            )
+    # Sanitize final audit text; image placeholders preserve content identity.
+    trajectory_file = details / "trajectory.json"
+    if trajectory_file.exists():
+        text = redact(trajectory_file.read_text(encoding="utf-8"))
+        if os.environ.get("ARC_LOG_IMAGES") != "1":
+            text = elide_images(text)
+        trajectory_file.write_text(text, encoding="utf-8")
     return summary

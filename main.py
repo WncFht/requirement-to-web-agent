@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import signal
 import sys
 import time
 from pathlib import Path
@@ -149,4 +150,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+
+    def interrupt(signum, frame):
+        raise KeyboardInterrupt("Termination requested")
+
+    signal.signal(signal.SIGTERM, interrupt)
     raise SystemExit(main())

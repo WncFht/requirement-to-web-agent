@@ -18,6 +18,7 @@ import dotenv
 from platformdirs import user_config_dir
 from rich.console import Console
 
+from minisweagent.budget import Deadline
 from minisweagent.utils.log import logger
 
 package_dir = Path(__file__).resolve().parent
@@ -44,6 +45,7 @@ class Model(Protocol):
     """Protocol for language models."""
 
     config: Any
+    deadline: Deadline
 
     def query(self, messages: list[dict[str, str]], **kwargs) -> dict: ...
 
@@ -62,8 +64,11 @@ class Environment(Protocol):
     """Protocol for execution environments."""
 
     config: Any
+    deadline: Deadline
 
-    def execute(self, action: dict, cwd: str = "") -> dict[str, Any]: ...
+    def execute(self, action: dict) -> dict[str, Any]: ...
+
+    def close(self) -> list[dict]: ...
 
     def get_template_vars(self, **kwargs) -> dict[str, Any]: ...
 

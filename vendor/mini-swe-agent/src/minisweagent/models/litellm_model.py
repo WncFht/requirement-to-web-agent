@@ -9,10 +9,11 @@ from typing import Any, Literal
 import litellm
 from pydantic import BaseModel
 
-from minisweagent.exceptions import FormatError
+from minisweagent.budget import Deadline
+from minisweagent.events import notify
+from minisweagent.exceptions import FormatError, TimeExceeded
 from minisweagent.models import GLOBAL_MODEL_STATS
 from minisweagent.models.utils.actions_toolcall import (
-    BASH_TOOL,
     format_toolcall_observation_messages,
     parse_toolcall_actions,
 )
@@ -20,6 +21,7 @@ from minisweagent.models.utils.anthropic_utils import _reorder_anthropic_thinkin
 from minisweagent.models.utils.cache_control import set_cache_control
 from minisweagent.models.utils.openai_multimodal import expand_multimodal_content
 from minisweagent.models.utils.retry import retry
+from minisweagent.tools import tool_schemas
 
 logger = logging.getLogger("litellm_model")
 
@@ -35,13 +37,12 @@ class LitellmModelConfig(BaseModel):
     """Set explicit cache control markers, for example for Anthropic models"""
     cost_tracking: Literal["default", "ignore_errors"] = os.getenv("MSWEA_COST_TRACKING", "default")
     """Cost tracking mode for this model. Can be "default" or "ignore_errors" (ignore errors/missing cost info)"""
-    format_error_template: str = "{{ error }}"
-    """Template used when the LM's output is not in the expected format."""
     observation_template: str = (
         "{% if output.exception_info %}<exception>{{output.exception_info}}</exception>\n{% endif %}"
-        "<returncode>{{output.returncode}}</returncode>\n<output>\n{{output.output}}</output>"
+        "<result>{{ output | tojson }}</result>"
     )
     """Template used to render the observation after executing an action."""
+    reasoning_transport: Literal["passthrough", "strip"] = "passthrough"
     multimodal_regex: str = ""
     """Regex to extract multimodal content. Empty string disables multimodal processing."""
 
@@ -56,37 +57,75 @@ class LitellmModel:
         KeyboardInterrupt,
     ]
 
-    def __init__(self, *, config_class: Callable = LitellmModelConfig, **kwargs):
+    def __init__(self, *, config_class: Callable = LitellmModelConfig, observer=None, **kwargs):
         self.config = config_class(**kwargs)
+        self.observer = observer
+        self.deadline = Deadline()
         if self.config.litellm_model_registry and Path(self.config.litellm_model_registry).is_file():
             litellm.utils.register_model(json.loads(Path(self.config.litellm_model_registry).read_text()))
 
-    def _query(self, messages: list[dict[str, str]], **kwargs):
+    def _query(self, messages, **kwargs):
+        options = self.config.model_kwargs | kwargs
+        options["timeout"] = self.deadline.limit(float(options.get("timeout", 600)))
+        options["num_retries"] = 0
+        notify(self.observer, "model_request_start", messages=messages, timeout_seconds=options["timeout"])
+        started = time.monotonic()
         try:
-            return litellm.completion(
-                model=self.config.model_name,
-                messages=messages,
-                tools=[BASH_TOOL],
-                **(self.config.model_kwargs | kwargs),
+            response = litellm.completion(
+                model=self.config.model_name, messages=messages, tools=tool_schemas(), **options
             )
-        except litellm.exceptions.AuthenticationError as e:
-            e.message += " You can permanently set your API key with `mini-extra config set KEY VALUE`."
-            raise e
+        except BaseException as exc:
+            notify(self.observer, "model_request_error", exception=exc, duration_seconds=time.monotonic() - started)
+            raise
+        notify(self.observer, "model_request_end", response=response, duration_seconds=time.monotonic() - started)
+        return response
 
     def _prepare_messages_for_api(self, messages: list[dict]) -> list[dict]:
         prepared = [{k: v for k, v in msg.items() if k != "extra"} for msg in messages]
+        if self.config.reasoning_transport == "strip":
+            prepared = [
+                {k: v for k, v in msg.items() if k not in {"reasoning_content", "provider_specific_fields"}}
+                for msg in prepared
+            ]
         prepared = _reorder_anthropic_thinking_blocks(prepared)
         return set_cache_control(prepared, mode=self.config.set_cache_control)
 
     def query(self, messages: list[dict[str, str]], **kwargs) -> dict:
-        for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+        for attempt in retry(
+            logger=logger, abort_exceptions=[*self.abort_exceptions, TimeExceeded], deadline=self.deadline
+        ):
             with attempt:
                 response = self._query(self._prepare_messages_for_api(messages), **kwargs)
         cost_output = self._calculate_cost(response)
         GLOBAL_MODEL_STATS.add(cost_output["cost"])
         # Note: all model.query() implementations must persist the response and cost on FormatError.
         try:
+            if not response.choices:
+                raise FormatError(
+                    {
+                        "role": "user",
+                        "content": "No response choice; continue the task.",
+                        "extra": {"interrupt_type": "FormatError"},
+                    }
+                )
+            choice = response.choices[0]
+            if choice.finish_reason not in {"stop", "tool_calls"}:
+                raise FormatError(
+                    {
+                        "role": "user",
+                        "content": "Response was truncated or rejected. Continue concisely; do not claim completion.",
+                        "extra": {"interrupt_type": "FormatError"},
+                    }
+                )
             actions = self._parse_actions(response)
+            if not actions and (choice.finish_reason != "stop" or not (choice.message.content or "").strip()):
+                raise FormatError(
+                    {
+                        "role": "user",
+                        "content": "Empty response: continue with tools or a meaningful final reply.",
+                        "extra": {"interrupt_type": "FormatError"},
+                    }
+                )
         except FormatError as e:
             e.messages[0]["extra"].update(cost_output)
             try:
@@ -99,6 +138,8 @@ class LitellmModel:
         message = response.choices[0].message.model_dump()
         message["extra"] = {
             "actions": actions,
+            "finished": not actions and choice.finish_reason == "stop",
+            "finish_reason": choice.finish_reason,
             "response": response.model_dump(),
             **cost_output,
             "timestamp": time.time(),
@@ -128,11 +169,7 @@ class LitellmModel:
     def _parse_actions(self, response) -> list[dict]:
         """Parse tool calls from the response. Raises FormatError if unknown tool."""
         tool_calls = response.choices[0].message.tool_calls or []
-        return parse_toolcall_actions(
-            tool_calls,
-            format_error_template=self.config.format_error_template,
-            template_kwargs={"finish_reason": response.choices[0].finish_reason},
-        )
+        return parse_toolcall_actions(tool_calls)
 
     def format_message(self, **kwargs) -> dict:
         return expand_multimodal_content(kwargs, pattern=self.config.multimodal_regex)

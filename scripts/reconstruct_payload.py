@@ -1,8 +1,8 @@
-"""Reconstruct the exact request payload for attempt N from a payloads.jsonl delta log.
+"""Reconstruct recorded messages for attempt N (redacted and image-elided by default).
 
 Usage: python scripts/reconstruct_payload.py <output-dir>/.arc_adapter/payloads.jsonl <request-number>
-The history is append-only, so the payload of attempt N is the fold of all appends
-up to (and including) its line. Full-snapshot fallback lines reset the prefix.
+Keep prefix_len messages, then append the delta on every line up to N. These are
+pre-LiteLLM messages, not the complete HTTP body or its normalized wire encoding.
 """
 
 import json
