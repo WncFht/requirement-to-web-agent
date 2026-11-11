@@ -48,17 +48,34 @@ def identity(pid):
 
 
 def group_exists(pgid):
+    """Whether runnable group members remain; zombies only await their parent's reap.
+
+    killpg(0) also sees unreaped zombies, common with container PID 1. Check process
+    states before calling that a cleanup failure. A failed/ambiguous query stays unknown.
+    """
     try:
         os.killpg(pgid, 0)
-        return True
     except ProcessLookupError:
         return False
     except PermissionError:
-        return True  # Existence is unknown; never report cleanup confirmed.
+        pass  # Some systems deny signals even for owned zombies; inspect states below.
+    try:
+        result = subprocess.run(["ps", "-eo", "pgid=,stat="], capture_output=True, text=True, timeout=0.3)
+        if result.returncode != 0 or not result.stdout.strip():
+            return True
+        for line in result.stdout.splitlines():
+            group, state = line.split()
+            if int(group) == pgid and not state.startswith("Z"):
+                return True
+        return False
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return True
 
 
 def terminate_group(pgid, grace=0.2):
-    """Bounded TERM/KILL. False means group exit was not confirmed (e.g. zombies)."""
+    """Bounded TERM/KILL. True confirms no non-zombie members, not parent reaping."""
+    if not group_exists(pgid):
+        return True
     try:
         os.killpg(pgid, signal.SIGTERM)
     except ProcessLookupError:
@@ -94,17 +111,21 @@ def live(record):
 
 def stop(record, grace=0.2):
     if not live(record):
+        if record.get("status") == "stopped" and record.get("cleanup_confirmed") is True:
+            return {"status": "stopped", "signalled": False, "cleanup_confirmed": True}
         return {"status": "stale", "signalled": False, "cleanup_confirmed": None}
     confirmed = terminate_group(record["pid"], grace=grace)
     return {"status": "stopped" if confirmed else "stop_requested", "signalled": True, "cleanup_confirmed": confirmed}
 
 
-def cleanup_services(directory, run_id, *, cleanup_end=None):
+def cleanup_services(directory, run_id, *, cleanup_end=None, statuses=None):
     results = []
     for path in sorted(Path(directory).glob("*.json")):
         try:
             record = json.loads(path.read_text())
             if record["run_id"] != run_id:
+                continue
+            if statuses is not None and record.get("status") not in statuses:
                 continue
             if cleanup_end is not None and time.monotonic() >= cleanup_end:
                 results.append({"name": path.stem, "status": "cleanup_budget_exhausted", "cleanup_confirmed": False})

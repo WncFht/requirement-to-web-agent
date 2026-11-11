@@ -6,6 +6,7 @@ import os
 import shlex
 import signal
 import socket
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -257,3 +258,83 @@ def test_oversized_image_is_rejected_before_read(runtime, tmp_path):
     result = env.execute(action("read", path="large.png"))
     assert result["status"] == "failed" and "images" not in result
     assert "resize" in result["exception_info"].lower()
+
+
+def test_large_write_returns_receipt_and_edit_still_returns_diff(runtime, tmp_path):
+    env, _ = runtime
+    source = "const name = 'original';\n" * 3000
+    result = env.execute(action("write", path="large.ts", content=source))
+    assert (tmp_path / "large.ts").read_text() == source
+    assert len(result["output"]) < 300 and not result["output_truncated"]
+    assert result["bytes_written"] == len(source.encode())
+    assert "const name" not in json.dumps(result)
+    overwrite = env.execute(
+        action(
+            "write", path="large.ts", content="unique", expected_sha256=result["sha256"]
+        )
+    )
+    edited = env.execute(
+        action(
+            "edit",
+            path="large.ts",
+            expected_sha256=overwrite["sha256"],
+            replacements=[{"old": "unique", "new": "updated"}],
+        )
+    )
+    assert "-unique" in edited["output"] and "+updated" in edited["output"]
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX process states and groups")
+def test_zombie_group_is_not_a_running_group():
+    from minisweagent.services import group_exists, terminate_group
+
+    pid = os.fork()
+    if pid == 0:
+        os.setsid()
+        os._exit(0)
+    try:
+        # Deliberately keep this child unreaped, as minimal container PID 1 can do.
+        def zombie():
+            result = subprocess.run(
+                ["ps", "-p", str(pid), "-o", "stat="], capture_output=True, text=True
+            )
+            return result.stdout.strip().startswith("Z")
+
+        wait_until(zombie)
+        try:
+            os.killpg(pid, 0)  # Linux reports existence; macOS may deny zombie signals.
+        except PermissionError:
+            pass
+        assert group_exists(pid) is False
+        assert terminate_group(pid) is True
+    finally:
+        os.waitpid(pid, 0)
+
+
+@pytest.mark.parametrize("output,code", [("", 1), ("", 0), ("invalid process data", 0)])
+def test_group_query_failure_does_not_confirm_cleanup(monkeypatch, output, code):
+    from minisweagent import services
+
+    monkeypatch.setattr(services.os, "killpg", lambda *args: None)
+    monkeypatch.setattr(
+        services.subprocess,
+        "run",
+        lambda *args, **kwargs: subprocess.CompletedProcess([], code, output, ""),
+    )
+    assert services.group_exists(123) is True
+
+
+def test_confirmed_service_stop_is_preserved_by_final_cleanup(runtime):
+    env, _ = runtime
+    with socket.socket() as stream:
+        stream.bind(("127.0.0.1", 0))
+        port = stream.getsockname()[1]
+    helper = shlex.join([sys.executable, str(package_dir / "services.py")])
+    command = f"{helper} start app --url http://127.0.0.1:{port}/ --timeout 5 -- {shlex.join([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'])}"
+    assert env.execute(action("bash", command=command))["returncode"] == 0
+    result = env.execute(action("bash", command=f"{helper} stop app"))
+    stopped = json.loads(result["output"])
+    assert stopped["status"] == "stopped" and stopped["cleanup_confirmed"] is True
+    final = env.close()[0]
+    assert final["status"] == "stopped" and final["cleanup_confirmed"] is True
+    assert final["signalled"] is False

@@ -203,6 +203,11 @@ Choose simple, consistent behavior for unspecified details without adding unrela
 Inspect package scripts, UI, routes, API and storage. Order work by dependencies: establish
 navigation, identity and shared data flow, then implement related features in manageable groups.
 Complete each group's UI, business rules and persistence together while covering the whole app.
+Start in the supplied project root. Batch independent read calls for the relevant existing
+files before changing them, then start implementation; do not survey the host filesystem.
+Use `.arc/preflight.json` once if tooling is uncertain. If Playwright is not importable locally,
+check `require('/opt/arcbench/node_modules/playwright')` before searching or installing it.
+Only investigate an environment capability further when an actual command needs it and fails.
 
 Keep a compact local map using this format:
 `scenario ID | test file/case | not_run/failed/passed | execution evidence or next repair`.
@@ -230,6 +235,10 @@ Read the failing scenario's original requirement and actual error. Before editin
 determine whether the application violates the requirement or the test misrepresents it, and
 briefly state the basis. Preserve the specified starting context, identity, action and outcome.
 Repair the earliest broken prerequisite, rerun the case, then run affected regressions.
+Wait for the expected UI/API state before checking counts or uniqueness; an immediate count
+does not wait for an asynchronous update. Scope session assertions to the session under test.
+If a browser's role mapping differs from a native HTML contract, inspect the element's type,
+label and explicit role, and assert those required properties rather than dropping the check.
 
 If a failure repeats, reassess fixture/session state, the running build/server, asynchronous
 completion, locator scope and shared causes. Gather evidence that distinguishes these causes;
@@ -362,11 +371,18 @@ earlier failure. A script that catches errors must itself return nonzero.
   read also displays PNG/JPEG/WebP/GIF images up to 5 MiB; resize larger screenshots first.
   Use read on saved screenshots for visual inspection; bash output is text and is not an image protocol.
   Use write for a complete new file (parents are created). To overwrite an existing file,
-  read it first and pass expected_sha256. Use edit for small, exact changes with that hash:
+  read it first and copy that file/version's returned sha256 into expected_sha256 exactly.
+  Never guess a hash, reuse one from another file, or treat a bash cat as a versioned read.
+  Read existing files before generating replacement content so a missing/stale hash does not
+  force you to resend the whole file. write returns a brief path/size/hash receipt; it does not
+  echo the source. Do not reread an unchanged file just to confirm a successful write.
+  Use edit for small, exact changes with that hash:
   `{"path":"src/app.ts","expected_sha256":"<hash from read>",
     "replacements":[{"old":"unique original text","new":"replacement text"}]}`.
   Every old text must match exactly once, and replacement ranges must not overlap.
   A stale hash or failed match leaves the file unchanged: reread and correct the edit.
+  Do not bypass these file tools with heredocs, sed -i or Python string replacement to edit
+  source or tests. Bash scripts may generate derived assets such as resized images.
 - Use bash for searches, dependency installation, builds and tests. Each call starts fresh
   in the project root; cd and environment changes do not persist. Set cwd via `cd ... &&`
   and use explicit environment assignments when needed. Commands use non-login Bash with

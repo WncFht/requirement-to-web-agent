@@ -26,12 +26,15 @@ class Read(Arguments):
 
 
 class Write(Arguments):
-    """Atomically write a complete UTF-8 file and create parents. Existing files require their current SHA-256."""
+    """Write a complete UTF-8 file; return a brief receipt, not source. For existing files, read first and copy sha256 exactly."""
 
     path: str = Field(min_length=1)
     content: str
     expected_sha256: str | None = Field(
-        default=None, description="Required to overwrite an existing file; use read first"
+        default=None,
+        min_length=64,
+        max_length=64,
+        description="For existing files, copy the sha256 returned by read for this file/version; never guess it",
     )
 
 

@@ -112,6 +112,14 @@ class LocalEnvironment:
                     process.wait(timeout=0.5)
                 except subprocess.TimeoutExpired:
                     cleanup = False
+                # A killed helper may not finish cleaning its separate service group.
+                # Completed starts are ready; only abandoned pending starts belong here.
+                service_cleanup = cleanup_services(
+                    self.services_dir,
+                    self.run_id,
+                    statuses={"starting"},
+                    cleanup_end=time.monotonic() + max(0.1, self.deadline.reserve),
+                )
         size = Path(log).stat().st_size
         with open(log, "rb") as stream:
             limit = self.config.output_limit
@@ -131,6 +139,7 @@ class LocalEnvironment:
             "output_truncated": size > self.config.output_limit,
             "output_complete": reason == "exited" and cleanup is True,
             "cleanup_confirmed": cleanup,
+            "service_cleanup": service_cleanup,
         }
 
     def close(self):

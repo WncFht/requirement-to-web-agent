@@ -36,7 +36,7 @@ adapter 负责 ARC 输入、模板、参数、版本和审计序列化。引擎�
 | 工具 | 参数和行为 |
 | --- | --- |
 | read | `path`、一基 `offset=1`、`limit=200`（最多 2000 行）；UTF-8 返回带行号内容、总行数和整文件 `sha256`；PNG/JPEG/WebP/GIF 以图片内容返回，最大 5 MiB |
-| write | `path`、`content`、`expected_sha256`；新文件自动建父目录，覆盖已有文件必须提供当前哈希 |
+| write | `path`、`content`、`expected_sha256`；新文件自动建父目录，覆盖已有文件须原样复制 read 返回的当前哈希；返回路径、写入字节数和新哈希，不回显整份源码 |
 | edit | `path`、`expected_sha256`、`replacements=[{old,new}]`；每段 old 唯一匹配且不重叠，整批验证后原子替换并返回 diff |
 | bash | `command`、正数 `timeout=300`；每次在项目根目录新起非登录 Bash，启用 pipefail，无交互 stdin |
 
@@ -46,7 +46,7 @@ adapter 负责 ARC 输入、模板、参数、版本和审计序列化。引擎�
 
 Bash 用明确 argv 启动，不再通过 adapter 包裹命令字符串。stdout/stderr 写普通文件；完成由直接子进程退出决定，后台后代持有输出不会造成 EOF 等待。返回有限输出快照和完整 `log_path`，超过默认 20KB 时保留头尾。正常结束也清理该命令建立的进程组；需要持续服务时必须使用下节 helper。
 
-结果分别记录 `returncode`、`status`、耗时、`remaining_seconds`、输出边界和 `cleanup_confirmed`。未知退出码为 null；超时状态与负数信号退出码不能当作成功。TERM、有限宽限、KILL 与回收均有界；进程组不是 OS 强隔离，主动 setsid 的逃逸后代不受此保证。pipefail 不能防止 `false; echo done` 被最后的成功命令掩盖。
+结果分别记录 `returncode`、`status`、耗时、`remaining_seconds`、输出边界和 `cleanup_confirmed`。未知退出码为 null；超时状态与负数信号退出码不能当作成功。清理结合信号与有界 ps 状态查询；cleanup_confirmed=true 表示未发现非僵尸组成员，不保证僵尸已由父进程回收。查询失败、空白或无法解析时不报告确认。TERM、有限宽限、KILL 与直接子进程回收均有界；进程组不是 OS 强隔离，主动 setsid 的逃逸后代不受此保证。pipefail 不能防止 `false; echo done` 被最后的成功命令掩盖。
 
 ## 临时测试服务
 
@@ -64,7 +64,9 @@ python3 scripts/service.py stop app
 
 helper 拒绝已占用的 readiness 端口，断开 stdin、重定向日志，由独立 session 的常驻监督进程持有进程组。记录中的 PID 与启动身份属于监督进程，应用作为同组子进程启动；应用入口退出时，监督进程清理同组后代，避免入口消失后丢失组归属。启动进程不等于可用；仅本地 HTTP readiness 返回成功才报告 ready。启动退出、健康检查超时或登记失败会清理新服务；错误返回非零并指出日志。
 
-stop 核对 run、PID 身份和进程组后才发信号。陈旧记录不发信号；`stop_requested` 表示已发停止请求但组退出未确认。Linux 使用 `/proc` 启动标识，本机使用 ps 启动时间，均不能提供 PID 句柄级的无竞态保证。一个 run 不接管其他 run 的记录。DefaultAgent 在正常结束、异常或中断的 finally 中清理当前 run 登记的服务，保留日志和清理结果。
+stop 核对 run、PID 身份和进程组后才发信号。陈旧记录不发信号；`stop_requested` 表示已发停止请求但仍有非僵尸组成员或查询未确认。已确认 stopped 的记录在重复停止及最终清理时保留确认，不降为 stale。Linux 使用 `/proc` 启动标识，本机使用 ps 启动时间，均不能提供 PID 句柄级的无竞态保证。一个 run 不接管其他 run 的记录。DefaultAgent 在正常结束、异常或中断的 finally 中清理当前 run 登记的服务，保留日志和清理结果。
+
+Bash 收尾还清理未完成启动、仍为 starting 的当前 run 服务，处理 helper 被超时终止而来不及清理的情况；已 ready 的服务保留到显式停止或 run 结束。该收尾的结果记录在命令 service_cleanup 字段。
 
 ## 时间预算与完成判定
 
@@ -90,6 +92,8 @@ adapter 创建一个 monotonic Deadline，显式传入 agent、模型和环境�
 任务文本逐字保留原始 YAML 和全部参考资产。附加图片先缩到 ≤1280px，再选更小的 JPEG/PNG 编码；失败时回退原图，原始文件仍保留在 `.arc_requirements/`。
 
 instance prompt 在 `arc_adapter.py`。工作流为需求覆盖表 → 分组实现和增量验证 → 按错误修复 → 最终源码完整回归。测试从指定身份、页面和数据出发，执行真实入口，并对每个 THEN、精确 role/name、拒绝分支、状态转换和持久化作断言。多账户、价格库存和异步状态规则只适用于 REQ 所要求的行为。不读取 evaluator，不把历史固定账号、fixture 或 locator 注入通用 prompt。
+
+初始检查限定在项目与相关文件；工具不确定时使用 preflight 和实际导入验证，避免扫描宿主文件系统。已有源码先 read 再生成替换内容，独立读取可批量调用；哈希不猜测、不跨文件复用，不用 Bash 绕过文件工具修改源码或测试。异步 UI 先等待目标状态再检查计数；会话断言限定到被测会话，原生 HTML 的类型与标签契约不能因浏览器 role 映射差异直接丢弃。
 
 脚本保存到项目 tests/，结果保存到 test-results/。构建和测试各用一次独立调用，例如：
 

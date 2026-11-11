@@ -62,7 +62,10 @@ class FileTools:
         original = path.read_bytes() if path.exists() else None
         digest = hashlib.sha256(original).hexdigest() if original is not None else None
         if expected_sha256 != digest:
-            raise ValueError("Stale or missing SHA-256: read the current file before editing/overwriting")
+            raise ValueError(
+                f"Stale or missing SHA-256 for {path}: call read on this file, then copy its returned sha256 exactly. "
+                "Do not invent a hash or reuse one from another file/version. No changes written."
+            )
         before = original.decode("utf-8") if original is not None else ""
         if replacements is None:
             after = content
@@ -97,13 +100,20 @@ class FileTools:
             os.replace(temp, path)
         finally:
             Path(temp).unlink(missing_ok=True)
-        diff = "".join(
-            difflib.unified_diff(before.splitlines(True), after.splitlines(True), fromfile=str(path), tofile=str(path))
-        )
+        # The write arguments already contain the complete source; do not echo it into history.
+        output = f"Wrote {path}"
+        if replacements is not None:
+            output = "".join(
+                difflib.unified_diff(
+                    before.splitlines(True), after.splitlines(True), fromfile=str(path), tofile=str(path)
+                )
+            )
         return {
-            "output": diff[: self.output_limit],
+            "output": output[: self.output_limit],
             "returncode": 0,
             "status": "written",
-            "output_truncated": len(diff) > self.output_limit,
+            "path": str(path),
+            "bytes_written": len(after.encode("utf-8")),
+            "output_truncated": len(output) > self.output_limit,
             "sha256": hashlib.sha256(after.encode("utf-8")).hexdigest(),
         }

@@ -10,5 +10,5 @@
     "LICENSE.md"
   ],
   "source_modified": true,
-  "local_changes": "Serial tool registry with shared schemas/handlers, atomic file tools and structured image results, bounded Bash execution, supervised test-service groups, explicitly injected shared deadline, normal final replies and execution-owned request observations. ARC uses DefaultAgent + LitellmModel + LocalEnvironment; other imported upstream runners/providers are reference source, not supported adapter paths."
+  "local_changes": "Serial tool registry with shared schemas/handlers, atomic file tools with compact write receipts and structured images, bounded Bash execution, supervised test-service groups with zombie-aware cleanup confirmation, explicitly injected shared deadline, normal final replies and execution-owned request observations. ARC uses DefaultAgent + LitellmModel + LocalEnvironment; other imported upstream runners/providers are reference source, not supported adapter paths."
 }
