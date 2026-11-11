@@ -6,13 +6,14 @@ from pathlib import Path
 
 import pytest
 from minisweagent.environments.local import LocalEnvironment
+from minisweagent.budget import Deadline
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "web_template/scripts/run_check.py"
 
 
 def execute(tmp_path, command, **kwargs):
-    return LocalEnvironment(cwd=str(tmp_path)).execute(
+    return LocalEnvironment(deadline=Deadline(), cwd=str(tmp_path)).execute(
         {
             "name": "bash",
             "arguments": {"command": command, **kwargs},

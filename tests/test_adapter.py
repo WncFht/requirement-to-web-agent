@@ -161,6 +161,8 @@ def test_mini_engine_wiring_without_network(sample, tmp_path, monkeypatch):
     calls = {}
 
     class StubModel:
+        http_attempts = 1
+
         def __init__(self, **kwargs):
             calls["model"] = kwargs
             kwargs["observer"].records.append(
@@ -169,6 +171,7 @@ def test_mini_engine_wiring_without_network(sample, tmp_path, monkeypatch):
 
     class StubEnvironment:
         def __init__(self, **kwargs):
+            self.tools = {}
             calls["env"] = kwargs
 
     class StubAgent:

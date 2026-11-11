@@ -95,12 +95,17 @@ def prepare_output(input_dir: Path, output_dir: Path) -> dict[str, Any]:
                 raise ValueError(f"Expected project file: {target}")
     # Keep all supplied assets (including unrecognized asset types) accessible to the agent.
     staging = output_dir / ".arc_requirements"
-    service_source = BASE / "vendor/mini-swe-agent/src/minisweagent/services.py"
-    service_target = output_dir / "scripts/service.py"
-    if not service_target.resolve().is_relative_to(output_dir):
-        raise ValueError(f"Service helper path escapes output: {service_target}")
-    service_target.parent.mkdir(parents=True, exist_ok=True)
-    service_target.write_bytes(service_source.read_bytes())
+    engine = BASE / "vendor/mini-swe-agent/src/minisweagent"
+    for module in ("services.py", "budget.py"):
+        target = (
+            output_dir
+            / "scripts"
+            / ("service.py" if module == "services.py" else module)
+        )
+        if not target.resolve().is_relative_to(output_dir):
+            raise ValueError(f"Service helper path escapes output: {target}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((engine / module).read_bytes())
     shutil.copytree(input_dir, staging, dirs_exist_ok=True)
     return checked
 
@@ -354,6 +359,8 @@ earlier failure. A script that catches errors must itself return nonzero.
 - Tools run serially. Inspect each result before any dependent edit or check; multiple calls
   in a response are executed in order, without parallelism or an interactive session.
 - Use read for existing source. It returns line numbers and the full file's sha256.
+  read also displays PNG/JPEG/WebP/GIF images up to 5 MiB; resize larger screenshots first.
+  Use read on saved screenshots for visual inspection; bash output is text and is not an image protocol.
   Use write for a complete new file (parents are created). To overwrite an existing file,
   read it first and pass expected_sha256. Use edit for small, exact changes with that hash:
   `{"path":"src/app.ts","expected_sha256":"<hash from read>",
@@ -472,6 +479,7 @@ def run_agent(
     importing = time.monotonic()
     emit("engine_import_start")
     import litellm
+    from minisweagent.budget import Deadline
     from minisweagent.agents.default import DefaultAgent
     from minisweagent.environments.local import LocalEnvironment
     from minisweagent.models.litellm_model import LitellmModel
@@ -513,7 +521,15 @@ def run_agent(
     details = output_dir / ".arc_adapter"
     details.mkdir(parents=True, exist_ok=True)
     observer = RunObserver(details)
+    deadline = Deadline(
+        max_seconds, float(os.environ.get("ARC_CLEANUP_RESERVE_SECONDS", "2"))
+    )
+    environment = LocalEnvironment(
+        deadline=deadline, cwd=str(output_dir.resolve()), timeout=300, observer=observer
+    )
     model = LitellmModel(
+        deadline=deadline,
+        tools=environment.tools,
         observer=observer,
         reasoning_transport=os.environ.get("ARC_TRANSPORT_REASONING", "passthrough"),
         model_name="openai/" + model_name.removeprefix("openai/"),
@@ -524,14 +540,11 @@ def run_agent(
     )
     agent = DefaultAgent(
         model,
-        LocalEnvironment(cwd=str(output_dir.resolve()), timeout=300, observer=observer),
+        environment,
+        deadline=deadline,
         system_template="You are a software engineer implementing and testing the complete requested application. Use the supplied tools and verify behavior with real assertions.",
         instance_template=INSTANCE_PROMPT,
         step_limit=max_steps,
-        wall_time_limit_seconds=max_seconds,
-        cleanup_reserve_seconds=float(
-            os.environ.get("ARC_CLEANUP_RESERVE_SECONDS", "2")
-        ),
         cost_limit=0,  # upstream default 3.0 would abort runs on endpoints with unknown pricing
         output_path=output_dir / ".arc_adapter" / "trajectory.json",
     )
@@ -561,7 +574,8 @@ def run_agent(
         "request_timeout_seconds": request_timeout,
         "run_seconds": round(time.monotonic() - start, 2),
         "llm_calls": agent.n_calls,
-        "model_http_attempts": len(records),
+        "model_http_attempts": model.http_attempts,
+        "recorded_model_attempts": len(records),
         **_token_totals(records),
         # Model pricing estimates are not confirmed actual API charges.
         "actual_api_cost_usd": None,

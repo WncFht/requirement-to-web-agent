@@ -10,12 +10,20 @@ import os
 import re
 import signal
 import socket
+import sys
 import subprocess
 import tempfile
 import time
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
+
+if __package__:
+    from .budget import BudgetExceeded, Deadline
+else:
+    from budget import BudgetExceeded, Deadline
+
+budget = Deadline.from_work_end(os.environ.get("MINISWE_WORK_END"))
 
 
 def identity(pid):
@@ -121,21 +129,46 @@ def save(path, record):
         Path(temp).unlink(missing_ok=True)
 
 
-def limit(requested):
-    deadline = os.environ.get("MINISWE_DEADLINE")
-    if deadline:
-        requested = min(requested, float(deadline) - time.monotonic() - float(os.environ.get("MINISWE_RESERVE", "0")))
-    if requested <= 0:
-        raise TimeoutError("Run budget exhausted")
-    return requested
-
-
 def healthy(url, timeout=0.3):
     try:
-        with urllib.request.urlopen(url, timeout=limit(timeout)) as response:
+        with urllib.request.urlopen(url, timeout=budget.limit(timeout)) as response:
             return 200 <= response.status < 300
     except (OSError, TimeoutError):
         return False
+
+
+def supervise(path, run_id, command):
+    """Stay the session/group leader until every owned process has been stopped.
+
+    The application is a child in this same group. Its entry process may exit while
+    descendants still run; the retained leader keeps the group identity reserved.
+    """
+
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupted)
+    try:
+        registration_end = time.monotonic() + budget.limit(2)
+        while True:
+            try:
+                record = json.loads(path.read_text())
+                if record.get("pid") == os.getpid() and record.get("run_id") == run_id:
+                    break
+            except (FileNotFoundError, ValueError):
+                pass
+            if time.monotonic() >= registration_end:
+                raise TimeoutError("Service registration not published")
+            time.sleep(0.01)
+        child = subprocess.Popen(command)
+        while child.poll() is None:
+            time.sleep(budget.limit(0.05))
+        record.update(status="failed", error=f"Service command exited with code {child.returncode}")
+        save(path, record)
+    finally:
+        # TERM must not interrupt this cleanup; KILL deliberately includes this leader.
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        terminate_group(os.getpgrp())
 
 
 def start(path, name, command, url, timeout, run_id):
@@ -146,18 +179,18 @@ def start(path, name, command, url, timeout, run_id):
     if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("Readiness URL must be a local HTTP URL")
     try:
-        with socket.create_connection((parsed.hostname, parsed.port or 80), timeout=limit(0.2)):
+        with socket.create_connection((parsed.hostname, parsed.port or 80), timeout=budget.limit(0.2)):
             raise ValueError("Readiness port already in use; choose a dedicated test port")
-    except (TimeoutError, ConnectionRefusedError):
+    except ConnectionRefusedError:
         pass
-    end = time.monotonic() + limit(timeout)
+    end = time.monotonic() + budget.limit(timeout)
     log = path.with_suffix(".log")
     process = None
     record = {"run_id": run_id, "name": name, "url": url, "log_path": str(log), "status": "starting"}
     try:
         with log.open("ab") as stream:
             process = subprocess.Popen(
-                command,
+                [sys.executable, str(Path(__file__).resolve()), "_supervise", str(path), run_id, *command],
                 stdin=subprocess.DEVNULL,
                 stdout=stream,
                 stderr=subprocess.STDOUT,
@@ -166,12 +199,13 @@ def start(path, name, command, url, timeout, run_id):
             )
         record.update(pid=process.pid, identity=identity(process.pid))
         if record["identity"] is None:
-            raise RuntimeError("Service exited before registration; inspect its log")
+            raise RuntimeError("Service owner exited before registration; inspect its log")
         save(path, record)
         while time.monotonic() < end:
-            limit(0.001)
-            if process.poll() is not None:
-                raise RuntimeError(f"Service exited with code {process.returncode}; inspect {log}")
+            budget.limit(0.001)
+            current = json.loads(path.read_text())
+            if process.poll() is not None or current["status"] == "failed":
+                raise RuntimeError(current.get("error", f"Service owner exited; inspect {log}"))
             if healthy(url, min(0.3, max(0.001, end - time.monotonic()))) and live(record):
                 record["status"] = "ready"
                 save(path, record)
@@ -201,8 +235,6 @@ def main():
     parser.add_argument("--url")
     parser.add_argument("--timeout", type=float, default=30)
     # Options before '--' belong to the helper, everything after it is an exact argv.
-    import sys
-
     raw = sys.argv[1:]
     split = raw.index("--") if "--" in raw else len(raw)
     args = parser.parse_args(raw[:split])
@@ -236,10 +268,13 @@ def main():
                 result = {**record, "running": running, "healthy": healthy(record["url"]) if running else False}
         print(json.dumps(result))
         return 0
-    except (OSError, ValueError, KeyError, RuntimeError, KeyboardInterrupt) as exc:
+    except (OSError, ValueError, KeyError, RuntimeError, BudgetExceeded, KeyboardInterrupt) as exc:
         print(json.dumps({"status": "failed", "error": str(exc)}))
         return 130 if isinstance(exc, KeyboardInterrupt) else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if len(sys.argv) > 1 and sys.argv[1] == "_supervise":
+        supervise(Path(sys.argv[2]), sys.argv[3], sys.argv[4:])
+    else:
+        raise SystemExit(main())

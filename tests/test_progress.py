@@ -74,6 +74,7 @@ def test_entry_live_progress(tmp_path, outcome):
             [
                 ("write", {"path": "tests/mock.txt", "content": "before"}),
                 ("read", {"path": "tests/mock.txt"}),
+                ("read", {"path": ".arc_requirements/reference/home.png"}),
             ],
         ),
         file_calls(
@@ -263,11 +264,24 @@ def test_entry_live_progress(tmp_path, outcome):
                 a["name"]
                 for m in trajectory["messages"]
                 for a in m.get("extra", {}).get("actions", [])
-            ] == ["bash", "write", "read", "edit"]
+            ] == ["bash", "write", "read", "read", "edit"]
+            wire_images = [
+                part["image_url"]["url"]
+                for message in received[2]["messages"]
+                if isinstance(message.get("content"), list)
+                for part in message["content"]
+                if part["type"] == "image_url"
+            ]
+            # LiteLLM moves tool images into a marked user message after all tool replies.
+            assert len(wire_images) == 2
+            assert "base64,iVBORw0KGgo" in wire_images[-1]
             folded = []
             for delta, request in zip(deltas, received, strict=True):
                 folded = folded[: delta["prefix_len"]] + delta["append"]
                 from progress import elide_images
+                from litellm.litellm_core_utils.prompt_templates.common_utils import (
+                    hoist_images_from_tool_messages,
+                )
 
                 # LiteLLM omits null message fields during wire normalization.
                 def omit_nulls(value):
@@ -279,7 +293,9 @@ def test_entry_live_progress(tmp_path, outcome):
                         return [omit_nulls(v) for v in value]
                     return value
 
-                assert omit_nulls(folded) == omit_nulls(
+                assert omit_nulls(
+                    hoist_images_from_tool_messages(folded)
+                ) == omit_nulls(
                     json.loads(elide_images(json.dumps(request["messages"])))
                 )
         assert received
@@ -330,7 +346,9 @@ def test_reasoning_transport_policy(monkeypatch):
         },
         {"role": "tool", "content": "out"},
     ]
-    model = LitellmModel(model_name="openai/local")
+    from minisweagent.budget import Deadline
+
+    model = LitellmModel(deadline=Deadline(), tools={}, model_name="openai/local")
     # Default passthrough: upstream replay behavior, input list untouched.
     assert "CANARY-REASONING" in json.dumps(model._prepare_messages_for_api(history))
     # Explicit opt-in strip: copy-on-write, in-memory history keeps reasoning for audit.

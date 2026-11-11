@@ -35,12 +35,14 @@ adapter 负责 ARC 输入、模板、参数、版本和审计序列化。引擎�
 
 | 工具 | 参数和行为 |
 | --- | --- |
-| read | `path`、一基 `offset=1`、`limit=200`（最多 2000 行）；读取 UTF-8，返回带行号内容、总行数及整个文件的 `sha256` |
+| read | `path`、一基 `offset=1`、`limit=200`（最多 2000 行）；UTF-8 返回带行号内容、总行数和整文件 `sha256`；PNG/JPEG/WebP/GIF 以图片内容返回，最大 5 MiB |
 | write | `path`、`content`、`expected_sha256`；新文件自动建父目录，覆盖已有文件必须提供当前哈希 |
 | edit | `path`、`expected_sha256`、`replacements=[{old,new}]`；每段 old 唯一匹配且不重叠，整批验证后原子替换并返回 diff |
 | bash | `command`、正数 `timeout=300`；每次在项目根目录新起非登录 Bash，启用 pipefail，无交互 stdin |
 
-schema 与执行校验由同一组 Pydantic 参数模型生成。读后变化、无匹配、多匹配或重叠都拒绝修改；文件准备好后再次比较原文再 replace。这是串行工具下的乐观检查，不是对任意外部进程的文件锁或原子 compare-and-swap。成功编辑也不代表语法、构建或业务正确。
+工具注册表同时绑定参数模型和 handler，模型 schema 与执行分发使用这一份定义。执行前校验参数；参数错误返回 failed observation，不执行操作。文件操作由 FileTools 负责，环境管理分发与命令边界。读后变化、无匹配、多匹配或重叠都拒绝修改；文件准备好后再次比较原文再 replace。这是串行工具下的乐观检查，不是对任意外部进程的文件锁或原子 compare-and-swap。成功编辑也不代表语法、构建或业务正确。
+
+工具结果编码一次为 JSON 文本，图片独立作为 image_url 内容发送；不再经过 XML、Jinja 和标记正则转换。文本限量不截断图片，超过图片大小限制时先缩图再 read。Bash 输出中的图片标记不作为图片协议。OpenAI-compatible 传输由固定版本 LiteLLM 将工具图片移到紧随工具结果的 user 消息，并标明来自工具；审计消息与 HTTP wire 的这一差异由回环测试核对。
 
 Bash 用明确 argv 启动，不再通过 adapter 包裹命令字符串。stdout/stderr 写普通文件；完成由直接子进程退出决定，后台后代持有输出不会造成 EOF 等待。返回有限输出快照和完整 `log_path`，超过默认 20KB 时保留头尾。正常结束也清理该命令建立的进程组；需要持续服务时必须使用下节 helper。
 
@@ -48,7 +50,7 @@ Bash 用明确 argv 启动，不再通过 adapter 包裹命令字符串。stdout
 
 ## 临时测试服务
 
-模板准备时从引擎唯一源码生成 `scripts/service.py`，不另维护一份 helper。它通过 Bash 调用，不增加模型工具或通用 jobs。
+模板准备时从引擎唯一源码生成 `scripts/service.py` 和其依赖 `scripts/budget.py`，不另维护一份 helper。它通过 Bash 调用，不增加模型工具或通用 jobs。
 
 在生成应用根目录构建后启动，例如：
 
@@ -60,7 +62,7 @@ python3 scripts/service.py stop app
 
 命令必须前台运行；`--` 后是精确 argv，不按 shell 再解释。变量名取决于应用，例中 DATABASE_URL 是模板的 SQLite 路径；相对路径从 backend workspace 解析，宜使用绝对测试路径。
 
-helper 拒绝已占用的 readiness 端口，断开 stdin、重定向日志、创建独立进程组并保存 PID 与启动身份。启动进程不等于可用；仅本地 HTTP readiness 返回成功才报告 ready。启动退出、健康检查超时或登记失败会清理新服务；错误返回非零并指出日志。
+helper 拒绝已占用的 readiness 端口，断开 stdin、重定向日志，由独立 session 的常驻监督进程持有进程组。记录中的 PID 与启动身份属于监督进程，应用作为同组子进程启动；应用入口退出时，监督进程清理同组后代，避免入口消失后丢失组归属。启动进程不等于可用；仅本地 HTTP readiness 返回成功才报告 ready。启动退出、健康检查超时或登记失败会清理新服务；错误返回非零并指出日志。
 
 stop 核对 run、PID 身份和进程组后才发信号。陈旧记录不发信号；`stop_requested` 表示已发停止请求但组退出未确认。Linux 使用 `/proc` 启动标识，本机使用 ps 启动时间，均不能提供 PID 句柄级的无竞态保证。一个 run 不接管其他 run 的记录。DefaultAgent 在正常结束、异常或中断的 finally 中清理当前 run 登记的服务，保留日志和清理结果。
 
@@ -79,7 +81,7 @@ stop 核对 run、PID 身份和进程组后才发信号。陈旧记录不发信�
 | ARC_TRANSPORT_REASONING | passthrough；默认回放思考字段，确认端点不需要时可显式设 strip |
 | ARC_LOG_IMAGES | 0；审计文本用哈希占位符剥离图片，设 1 保留 |
 
-一个 monotonic deadline 传给模型和环境。每次请求、重试退避、命令及服务 readiness 都重新读取剩余时间；LiteLLM 内层 num_retries 固定为 0。工具结果反馈预算，prompt 要求尽早执行高风险路径，避免收尾才首次回归。运行结束另有有限清理窗口；网络 SDK、文件系统和系统调度不提供硬实时取消保证。
+adapter 创建一个 monotonic Deadline，显式传入 agent、模型和环境；三者必须共享同一实例。helper 从 MINISWE_WORK_END 接收可用时间截止点，复用同一预算实现，不重复扣除清理余量。每次请求、重试退避、命令及服务 readiness 都重新读取剩余时间；LiteLLM 内层 num_retries 固定为 0。预算耗尽由 agent 记为 TimeExceeded。工具结果反馈预算，prompt 要求尽早执行高风险路径，避免收尾才首次回归。运行结束另有有限清理窗口；网络 SDK、文件系统和系统调度不提供硬实时取消保证。
 
 普通、非空、正常 stop 的最终 assistant 回复结束 run，状态记为 Submitted；没有 shell 提交标记或 finish 工具。截断、空回复、非法参数和请求异常不能成为完成。Submitted 表示正常结束，不自动认证需求或测试。prompt 要求最终源码的 build、后端和全部需求场景检查均通过后再结束，仍须通过实际 run 验证模型遵守程度。
 
@@ -113,7 +115,11 @@ runner 捕获日志并传递真实退出码；截图、打印 PASS、无断言�
 
 `python scripts/reconstruct_payload.py <output>/.arc_adapter/payloads.jsonl <N>` 重建第 N 次记录的消息。记录是经脱敏/图片剥离的消息内容，不等于完整 HTTP wire body；模型配置和工具 schema 由相同版本代码补充。失败请求没有返回 usage 时，不能补造 token 或成本。思考内容按配置回放并保留审计，不当作用户测试证据。
 
+HTTP 尝试编号和 model_http_attempts 由模型执行层计数；recorded_model_attempts 是 observer 在内存中收到的完成记录数。审计文件写入失败只产生警告，不复用上一条记录或重放请求；磁盘日志可能有缺口，已收到的 usage 仍参与汇总。
+
 这是一次协议替换：新 trajectory_format 为 `mini-swe-agent-local-tools-2`；actions 是 `{name, arguments, tool_call_id}`，tool 消息 extra 直接保存结果字段（含 output/status）。分析新 run 时按该 schema 读取，不再读取 actions.command、raw_output、bash_* 事件或 shell 提交标记。历史归档按其所属 commit 解读，不改写旧轨迹，不提供旧协议兼容开关。
+
+直接构造引擎组件时，必须显式传入共享 deadline，并把环境的 tools 注册表传给模型；不再接受 observation_template 或 agent 的 wall_time_limit_seconds/cleanup_reserve_seconds 配置。运行时限由 Deadline 管理，tool 消息 content 是 JSON 文本和可选图片组成的内容列表。
 
 ## 回归与打包
 

@@ -9,9 +9,9 @@ from typing import Any, Literal
 import litellm
 from pydantic import BaseModel
 
-from minisweagent.budget import Deadline
+from minisweagent.budget import Deadline, BudgetExceeded
 from minisweagent.events import notify
-from minisweagent.exceptions import FormatError, TimeExceeded
+from minisweagent.exceptions import FormatError
 from minisweagent.models import GLOBAL_MODEL_STATS
 from minisweagent.models.utils.actions_toolcall import (
     format_toolcall_observation_messages,
@@ -37,11 +37,6 @@ class LitellmModelConfig(BaseModel):
     """Set explicit cache control markers, for example for Anthropic models"""
     cost_tracking: Literal["default", "ignore_errors"] = os.getenv("MSWEA_COST_TRACKING", "default")
     """Cost tracking mode for this model. Can be "default" or "ignore_errors" (ignore errors/missing cost info)"""
-    observation_template: str = (
-        "{% if output.exception_info %}<exception>{{output.exception_info}}</exception>\n{% endif %}"
-        "<result>{{ output | tojson }}</result>"
-    )
-    """Template used to render the observation after executing an action."""
     reasoning_transport: Literal["passthrough", "strip"] = "passthrough"
     multimodal_regex: str = ""
     """Regex to extract multimodal content. Empty string disables multimodal processing."""
@@ -57,10 +52,14 @@ class LitellmModel:
         KeyboardInterrupt,
     ]
 
-    def __init__(self, *, config_class: Callable = LitellmModelConfig, observer=None, **kwargs):
+    def __init__(
+        self, *, deadline: Deadline, tools: dict, config_class: Callable = LitellmModelConfig, observer=None, **kwargs
+    ):
         self.config = config_class(**kwargs)
         self.observer = observer
-        self.deadline = Deadline()
+        self.deadline = deadline
+        self.tools = tools
+        self.http_attempts = 0
         if self.config.litellm_model_registry and Path(self.config.litellm_model_registry).is_file():
             litellm.utils.register_model(json.loads(Path(self.config.litellm_model_registry).read_text()))
 
@@ -68,16 +67,32 @@ class LitellmModel:
         options = self.config.model_kwargs | kwargs
         options["timeout"] = self.deadline.limit(float(options.get("timeout", 600)))
         options["num_retries"] = 0
-        notify(self.observer, "model_request_start", messages=messages, timeout_seconds=options["timeout"])
+        self.http_attempts += 1
+        request = self.http_attempts
+        notify(
+            self.observer, "model_request_start", request=request, messages=messages, timeout_seconds=options["timeout"]
+        )
         started = time.monotonic()
         try:
             response = litellm.completion(
-                model=self.config.model_name, messages=messages, tools=tool_schemas(), **options
+                model=self.config.model_name, messages=messages, tools=tool_schemas(self.tools), **options
             )
         except BaseException as exc:
-            notify(self.observer, "model_request_error", exception=exc, duration_seconds=time.monotonic() - started)
+            notify(
+                self.observer,
+                "model_request_error",
+                request=request,
+                exception=exc,
+                duration_seconds=time.monotonic() - started,
+            )
             raise
-        notify(self.observer, "model_request_end", response=response, duration_seconds=time.monotonic() - started)
+        notify(
+            self.observer,
+            "model_request_end",
+            request=request,
+            response=response,
+            duration_seconds=time.monotonic() - started,
+        )
         return response
 
     def _prepare_messages_for_api(self, messages: list[dict]) -> list[dict]:
@@ -92,7 +107,7 @@ class LitellmModel:
 
     def query(self, messages: list[dict[str, str]], **kwargs) -> dict:
         for attempt in retry(
-            logger=logger, abort_exceptions=[*self.abort_exceptions, TimeExceeded], deadline=self.deadline
+            logger=logger, abort_exceptions=[*self.abort_exceptions, BudgetExceeded], deadline=self.deadline
         ):
             with attempt:
                 response = self._query(self._prepare_messages_for_api(messages), **kwargs)
@@ -169,23 +184,15 @@ class LitellmModel:
     def _parse_actions(self, response) -> list[dict]:
         """Parse tool calls from the response. Raises FormatError if unknown tool."""
         tool_calls = response.choices[0].message.tool_calls or []
-        return parse_toolcall_actions(tool_calls)
+        return parse_toolcall_actions(tool_calls, self.tools)
 
     def format_message(self, **kwargs) -> dict:
         return expand_multimodal_content(kwargs, pattern=self.config.multimodal_regex)
 
-    def format_observation_messages(
-        self, message: dict, outputs: list[dict], template_vars: dict | None = None
-    ) -> list[dict]:
+    def format_observation_messages(self, message: dict, outputs: list[dict]) -> list[dict]:
         """Format execution outputs into tool result messages."""
         actions = message.get("extra", {}).get("actions", [])
-        return format_toolcall_observation_messages(
-            actions=actions,
-            outputs=outputs,
-            observation_template=self.config.observation_template,
-            template_vars=template_vars,
-            multimodal_regex=self.config.multimodal_regex,
-        )
+        return format_toolcall_observation_messages(actions=actions, outputs=outputs)
 
     def get_template_vars(self, **kwargs) -> dict[str, Any]:
         return self.config.model_dump()

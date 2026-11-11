@@ -12,9 +12,9 @@ import time
 import pytest
 
 from minisweagent.agents.default import DefaultAgent
-from minisweagent.budget import Deadline
+from minisweagent.budget import Deadline, BudgetExceeded
 from minisweagent.environments.local import LocalEnvironment
-from minisweagent.exceptions import FormatError, TimeExceeded
+from minisweagent.exceptions import FormatError
 from minisweagent.models.litellm_model import LitellmModel
 from minisweagent.services import cleanup_services, live, start, stop
 
@@ -25,7 +25,7 @@ def action(name, **arguments):
 
 @pytest.fixture
 def env(tmp_path):
-    instance = LocalEnvironment(cwd=str(tmp_path))
+    instance = LocalEnvironment(deadline=Deadline(10), cwd=str(tmp_path))
     yield instance
     instance.close()
 
@@ -90,7 +90,7 @@ def test_edit_validates_entire_batch_before_writing(env, tmp_path, text, replace
 
 
 def test_atomic_write_failure_and_concurrent_change(env, tmp_path, monkeypatch):
-    from minisweagent.environments import local
+    from minisweagent.environments import files as local
 
     path = tmp_path / "source"
     path.write_text("original")
@@ -270,11 +270,16 @@ def response(content="Done", finish="stop", calls=None):
     )
 
 
-def model(monkeypatch, result):
+def model(monkeypatch, result, env):
     import litellm
 
     monkeypatch.setattr(litellm, "completion", lambda **kwargs: result)
-    return LitellmModel(model_name="openai/local", cost_tracking="ignore_errors")
+    return LitellmModel(
+        deadline=env.deadline,
+        tools=env.tools,
+        model_name="openai/local",
+        cost_tracking="ignore_errors",
+    )
 
 
 @pytest.mark.parametrize(
@@ -286,8 +291,8 @@ def model(monkeypatch, result):
         ("Done", "tool_calls"),
     ],
 )
-def test_invalid_response_cannot_complete(monkeypatch, content, finish):
-    instance = model(monkeypatch, response(content, finish))
+def test_invalid_response_cannot_complete(monkeypatch, env, content, finish):
+    instance = model(monkeypatch, response(content, finish), env)
     with pytest.raises(FormatError) as caught:
         instance.query([{"role": "user", "content": "work"}])
     assert "response" in caught.value.messages[0]["extra"]
@@ -304,11 +309,16 @@ def test_final_reply_and_real_tool_schema(monkeypatch, env):
 
     monkeypatch.setattr(litellm, "completion", completion)
     agent = DefaultAgent(
-        LitellmModel(model_name="openai/local", cost_tracking="ignore_errors"),
+        LitellmModel(
+            deadline=env.deadline,
+            tools=env.tools,
+            model_name="openai/local",
+            cost_tracking="ignore_errors",
+        ),
         env,
+        deadline=env.deadline,
         system_template="System",
         instance_template="{{task}}",
-        wall_time_limit_seconds=10,
     )
     assert agent.run("task")["exit_status"] == "Submitted"
     assert [tool["function"]["name"] for tool in received[0]["tools"]] == [
@@ -330,14 +340,19 @@ def test_retry_sleep_and_tools_share_deadline(monkeypatch, env):
         raise RuntimeError("temporary gateway failure")
 
     monkeypatch.setattr(litellm, "completion", fail)
-    instance = LitellmModel(model_name="openai/local", cost_tracking="ignore_errors")
+    instance = LitellmModel(
+        deadline=env.deadline,
+        tools=env.tools,
+        model_name="openai/local",
+        cost_tracking="ignore_errors",
+    )
     instance.deadline = env.deadline = Deadline(0.2, reserve=0.02)
     began = time.monotonic()
-    with pytest.raises(TimeExceeded):
+    with pytest.raises(BudgetExceeded):
         instance.query([{"role": "user", "content": "work"}])
     assert len(attempts) == 1 and attempts[0]["timeout"] <= 0.18
     assert time.monotonic() - began < 0.6
-    with pytest.raises(TimeExceeded):
+    with pytest.raises(BudgetExceeded):
         env.execute(action("write", path="too-late", content="should not exist"))
     assert not (env.root / "too-late").exists()
 
@@ -345,11 +360,12 @@ def test_retry_sleep_and_tools_share_deadline(monkeypatch, env):
 def test_prior_result_persisted_when_next_action_is_interrupted(
     monkeypatch, env, tmp_path
 ):
-    instance = model(monkeypatch, response())
+    instance = model(monkeypatch, response(), env)
     output = tmp_path / "trajectory.json"
     agent = DefaultAgent(
         instance,
         env,
+        deadline=env.deadline,
         system_template="System",
         instance_template="{{task}}",
         output_path=output,
@@ -403,6 +419,8 @@ def test_observer_failure_never_replays_model_or_tool(monkeypatch, env, tmp_path
 
     monkeypatch.setattr(litellm, "completion", completion)
     instance = LitellmModel(
+        deadline=env.deadline,
+        tools=env.tools,
         model_name="openai/local",
         cost_tracking="ignore_errors",
         observer=broken_observer,
@@ -449,7 +467,7 @@ def test_run_always_cleans_managed_services(monkeypatch, env, tmp_path, failure)
     )
     assert started["returncode"] == 0, started
     record = json.loads(started["output"])
-    instance = model(monkeypatch, response())
+    instance = model(monkeypatch, response(), env)
 
     def fail(*args, **kwargs):
         if failure == "interrupt":
@@ -461,6 +479,7 @@ def test_run_always_cleans_managed_services(monkeypatch, env, tmp_path, failure)
     agent = DefaultAgent(
         instance,
         env,
+        deadline=env.deadline,
         system_template="System",
         instance_template="{{task}}",
         output_path=output,
@@ -478,9 +497,13 @@ def test_run_always_cleans_managed_services(monkeypatch, env, tmp_path, failure)
 
 
 def test_budget_exhaustion_marks_unstarted_calls(monkeypatch, env, tmp_path):
-    instance = model(monkeypatch, response())
+    instance = model(monkeypatch, response(), env)
     agent = DefaultAgent(
-        instance, env, system_template="System", instance_template="{{task}}"
+        instance,
+        env,
+        deadline=env.deadline,
+        system_template="System",
+        instance_template="{{task}}",
     )
     env.deadline = Deadline(0.01, reserve=0)
     time.sleep(0.02)
@@ -490,7 +513,7 @@ def test_budget_exhaustion_marks_unstarted_calls(monkeypatch, env, tmp_path):
         "extra": {"actions": [action("write", path="a", content="b")]},
     }
     agent.add_messages(message)
-    with pytest.raises(TimeExceeded):
+    with pytest.raises(BudgetExceeded):
         agent.execute_actions(message)
     assert (
         agent.messages[-1]["extra"]["status"] == "not_executed"
@@ -516,9 +539,13 @@ def test_tool_protocol_rejects_unknown_arguments_before_execution(monkeypatch, e
                 }
             ],
         ),
+        env,
     )
-    with pytest.raises(FormatError):
-        instance.query([{"role": "user", "content": "work"}])
+    instance.tools = env.tools
+    message = instance.query([{"role": "user", "content": "work"}])
+    result = env.execute(message["extra"]["actions"][0])
+    assert result["status"] == "failed"
+    assert "invented" in result["exception_info"]
     assert not (env.root / "x").exists()
 
 
@@ -569,7 +596,7 @@ def test_bash_cancellation_cleans_group(env, monkeypatch, tmp_path):
 
 
 def test_partial_temp_write_does_not_replace_source(env, tmp_path, monkeypatch):
-    from minisweagent.environments import local
+    from minisweagent.environments import files as local
 
     path = tmp_path / "source"
     path.write_text("original")

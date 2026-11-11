@@ -11,10 +11,10 @@ import traceback
 from pathlib import Path
 
 from jinja2 import StrictUndefined, Template
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from minisweagent.budget import Deadline
 from minisweagent import Environment, Model, __version__
+from minisweagent.budget import BudgetExceeded, Deadline
 from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded
 from minisweagent.utils.serialize import recursive_merge
 
@@ -30,9 +30,6 @@ class AgentConfig(BaseModel):
     """Maximum number of steps the agent can take."""
     cost_limit: float = 3.0
     """Stop agent after exceeding (!) this cost."""
-    wall_time_limit_seconds: int = 0
-    """Stop agent after this many seconds of wall-clock time. 0 means no limit."""
-    cleanup_reserve_seconds: float = Field(default=2, ge=0, allow_inf_nan=False)
     max_consecutive_format_errors: int = 3
     """Exit after this many format errors in a row (0 = no limit)."""
     output_path: Path | None = None
@@ -40,7 +37,9 @@ class AgentConfig(BaseModel):
 
 
 class DefaultAgent:
-    def __init__(self, model: Model, env: Environment, *, config_class: type = AgentConfig, **kwargs):
+    def __init__(
+        self, model: Model, env: Environment, *, deadline: Deadline, config_class: type = AgentConfig, **kwargs
+    ):
         """See the `AgentConfig` class for permitted keyword arguments."""
         self.config = config_class(**kwargs)
         self.messages: list[dict] = []
@@ -52,8 +51,9 @@ class DefaultAgent:
         self.n_calls = 0
         self.n_consecutive_format_errors = 0
         self._start_time = time.monotonic()
-        self.deadline = Deadline(self.config.wall_time_limit_seconds, self.config.cleanup_reserve_seconds)
-        self.model.deadline = self.env.deadline = self.deadline
+        if model.deadline is not deadline or env.deadline is not deadline:
+            raise ValueError("Agent, model and environment must share the supplied deadline")
+        self.deadline = deadline
 
     def get_template_vars(self, **kwargs) -> dict:
         return recursive_merge(
@@ -63,6 +63,7 @@ class DefaultAgent:
             {
                 "n_model_calls": self.n_calls,
                 "model_cost": self.cost,
+                "wall_time_limit_seconds": self.deadline.seconds,
                 "remaining_seconds": self.deadline.remaining(),
                 "elapsed_seconds": int(time.monotonic() - self._start_time),
             },
@@ -131,6 +132,14 @@ class DefaultAgent:
                     )
                 else:
                     self.add_messages(*e.messages)
+            except BudgetExceeded:
+                self.add_messages(
+                    {
+                        "role": "exit",
+                        "content": "Run budget exhausted",
+                        "extra": {"exit_status": "TimeExceeded", "submission": ""},
+                    }
+                )
             except InterruptAgentFlow as e:
                 self.add_messages(*e.messages)
             except KeyboardInterrupt:
@@ -207,13 +216,11 @@ class DefaultAgent:
                     for _ in actions[index + 1 :]
                 ]
                 fragment = {"extra": {"actions": actions[index:]}}
-                self.add_messages(*self.model.format_observation_messages(fragment, pending, self.get_template_vars()))
+                self.add_messages(*self.model.format_observation_messages(fragment, pending))
                 self.save(self.config.output_path)
                 raise
             fragment = {"extra": {"actions": [action]}}
-            observations += self.add_messages(
-                *self.model.format_observation_messages(fragment, [output], self.get_template_vars())
-            )
+            observations += self.add_messages(*self.model.format_observation_messages(fragment, [output]))
             self.save(self.config.output_path)
         return observations
 
@@ -229,6 +236,7 @@ class DefaultAgent:
                 },
                 "config": {
                     "agent": self.config.model_dump(mode="json"),
+                    "budget": {"seconds": self.deadline.seconds, "reserve_seconds": self.deadline.reserve},
                     "agent_type": f"{self.__class__.__module__}.{self.__class__.__name__}",
                 },
                 "mini_version": __version__,

@@ -63,7 +63,7 @@ If you change the backend port during development, update
 
 ## Agent Self-tests
 
-The adapter stages `scripts/service.py` from its engine. During an agent run, use
+The adapter stages `scripts/service.py` and its shared `scripts/budget.py` from its engine. During an agent run, use
 it through Bash to start, inspect and stop foreground test servers. For example,
 after building, from the application root:
 

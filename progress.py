@@ -81,12 +81,11 @@ class RunObserver:
         self.directory = directory
         self.records = []
         self._sent_messages = []
-        self._current = None
 
     def __call__(self, event, **fields):
         if event == "model_request_start":
             messages = fields.pop("messages")
-            number = len(self.records) + 1
+            number = fields.pop("request")
             prefix = 0
             while (
                 prefix < min(len(messages), len(self._sent_messages))
@@ -106,18 +105,21 @@ class RunObserver:
             ) as stream:
                 stream.write(redact(line) + "\n")
             self._sent_messages = deepcopy(messages)
-            self._current = {
-                "time": datetime.now(UTC).isoformat(),
-                "request": number,
-                "messages": len(messages),
-                "payload_bytes": len(
+            emit(
+                event,
+                request=number,
+                messages=len(messages),
+                payload_bytes=len(
                     json.dumps(messages, ensure_ascii=False, default=str).encode()
                 ),
-                "payload_snapshot": f"payloads.jsonl#{number}",
-            }
-            emit(event, **self._current, **fields)
+                payload_snapshot=f"payloads.jsonl#{number}",
+                **fields,
+            )
         elif event in {"model_request_end", "model_request_error"}:
-            record = self._current
+            record = {
+                "time": datetime.now(UTC).isoformat(),
+                "request": fields["request"],
+            }
             record["duration_seconds"] = round(fields["duration_seconds"], 3)
             if event == "model_request_error":
                 record["error"] = exception_chain(fields["exception"])
