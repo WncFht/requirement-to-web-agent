@@ -25,6 +25,8 @@ from progress import (
     variable_presence,
 )
 
+from scripts.acceptance import Acceptance, collect_scenarios, plan_acceptance
+
 select_engine_source()
 
 # Keep stdout a pure JSON event stream: no upstream banner, no litellm provider list.
@@ -44,7 +46,8 @@ def inspect_input(input_dir: Path) -> dict[str, Any]:
     if not src.is_file():
         raise ValueError(f"Missing requirements.yaml: {src}")
     raw = src.read_text(encoding="utf-8-sig")
-    if not isinstance(yaml.safe_load(raw), dict):
+    requirements = yaml.safe_load(raw)
+    if not isinstance(requirements, dict):
         raise ValueError("requirements.yaml must contain a YAML mapping")
     reference = input_dir / "reference"
     images = (
@@ -59,7 +62,7 @@ def inspect_input(input_dir: Path) -> dict[str, Any]:
         if reference.exists()
         else []
     )
-    return {"raw_yaml": raw, "images": images}
+    return {"raw_yaml": raw, "images": images, "scenarios": collect_scenarios(requirements)}
 
 
 def prepare_output(input_dir: Path, output_dir: Path) -> dict[str, Any]:
@@ -432,7 +435,9 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 ```
 
 <CRITICAL>
-After this command you cannot continue working (reading, editing, testing) on this task in any way.
+The adapter may return failures from a browser acceptance plan derived independently from
+the supplied requirements before implementation. Repair the reported behavior and submit
+again if the command returns a failure. A successful submission ends the task.
 </CRITICAL>
 </instructions>"""
 
@@ -538,7 +543,14 @@ def run_agent(
         pass
 
     class LoggedEnvironment(BashProgress, LocalEnvironment):
-        pass
+        def _check_finished(self, output):
+            lines = output.get("output", "").lstrip().splitlines()
+            if lines and lines[0] == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and output["returncode"] == 0:
+                feedback = acceptance.submission_feedback()
+                if feedback:
+                    output.update(output=feedback, returncode=1)
+                    return
+            super()._check_finished(output)
 
     injected = variable_presence()
     emit(
@@ -575,17 +587,21 @@ def run_agent(
         format_error_template=upstream["model"]["format_error_template"],
     )
     model.calllog_dir = details  # per-attempt calls.jsonl + payload deltas
+    start = time.monotonic()
+    scenarios = checked["scenarios"]
+    plans = plan_acceptance(model, scenarios, details, start + min(180, max_seconds / 4))
+    acceptance = Acceptance(output_dir.resolve(), plans, start + max_seconds)
+    acceptance.report()
     agent = DefaultAgent(
         model,
         LoggedEnvironment(cwd=str(output_dir.resolve()), timeout=300),
         system_template=upstream["agent"]["system_template"],
         instance_template=UPSTREAM_INSTANCE_SKELETON,
         step_limit=max_steps,
-        wall_time_limit_seconds=max_seconds,
+        wall_time_limit_seconds=max(1, max_seconds - int(time.monotonic() - start)),
         cost_limit=0,  # upstream default 3.0 would abort runs on endpoints with unknown pricing
         output_path=output_dir / ".arc_adapter" / "trajectory.json",
     )
-    start = time.monotonic()
     error, error_chain = None, []
     try:
         emit("task_prepare_start", images=len(checked["images"]))
@@ -603,6 +619,7 @@ def run_agent(
         error = f"{type(exc).__name__}: {redact(str(exc))}"
         error_chain = exception_chain(exc)
     emit("agent_end", status=status, seconds=round(time.monotonic() - start, 3))
+    acceptance_report = acceptance.report()
     records = getattr(model, "_call_records", [])
     summary = {
         "status": status,
@@ -611,6 +628,7 @@ def run_agent(
         "request_timeout_seconds": request_timeout,
         "run_seconds": round(time.monotonic() - start, 2),
         "llm_calls": agent.n_calls,
+        "independent_acceptance": acceptance_report["counts"],
         "model_http_attempts": len(records),
         **_token_totals(records),
         # Model pricing estimates are not confirmed actual API charges.
