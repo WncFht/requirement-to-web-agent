@@ -545,7 +545,7 @@ def run_agent(
     class LoggedEnvironment(BashProgress, LocalEnvironment):
         def _check_finished(self, output):
             lines = output.get("output", "").lstrip().splitlines()
-            if lines and lines[0] == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and output["returncode"] == 0:
+            if lines and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and output["returncode"] == 0:
                 feedback = acceptance.submission_feedback()
                 if feedback:
                     output.update(output=feedback, returncode=1)
@@ -590,6 +590,7 @@ def run_agent(
     start = time.monotonic()
     scenarios = checked["scenarios"]
     plans = plan_acceptance(model, scenarios, details, start + min(180, max_seconds / 4))
+    model._sent_prefix_len = 0  # Planning requests do not share the implementation history.
     acceptance = Acceptance(output_dir.resolve(), plans, start + max_seconds)
     acceptance.report()
     agent = DefaultAgent(

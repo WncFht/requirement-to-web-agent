@@ -137,6 +137,7 @@ def plan_acceptance(model, scenarios, folder, deadline):
         if remaining < 10:
             break
         try:
+            model._sent_prefix_len = 0
             answer = model._query([
                 {"role": "system", "content": PLAN_PROMPT},
                 {"role": "user", "content": json.dumps({key: scenarios[key] for key in batch}, ensure_ascii=False)},
@@ -145,8 +146,8 @@ def plan_acceptance(model, scenarios, folder, deadline):
             content = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", content)
             draft = json.loads(content)
             if not isinstance(draft, dict):
-                raise ValueError("Expected a JSON object")
-        except Exception as error:
+                raise TypeError("Expected a JSON object")
+        except Exception as error:  # noqa: BLE001 - optional model boundary
             for key in batch:
                 cases[key] = {"planning": "unplanned", "reason": f"Planner response unavailable ({type(error).__name__})"}
             continue
@@ -230,7 +231,8 @@ class Acceptance:
         def remaining():
             return min(self.deadline - time.monotonic(), 90)
 
-        code, output = run_command(["npm", "run", "build"], self.cwd, remaining())
+        environment = {key: value for key, value in os.environ.items() if key != "OPENAI_API_KEY"}
+        code, output = run_command(["npm", "run", "build"], self.cwd, remaining(), env=environment)
         log = self.folder / f"acceptance-{attempt['number']}.log"
         log.write_text(output, encoding="utf-8")
         attempt.update(log=log.name, build_exit_code=code)
@@ -250,8 +252,7 @@ class Acceptance:
         command += ["--", "node", str(ROOT / "scripts/browser_acceptance.cjs")]
         code, output = run_command(
             command, self.cwd, remaining(),
-            env={key: value for key, value in os.environ.items() if key != "OPENAI_API_KEY"} |
-            {"ARC_ACCEPTANCE_PLAN": payload},
+            env={**environment, "ARC_ACCEPTANCE_PLAN": payload},
         )
         with log.open("a", encoding="utf-8") as stream:
             stream.write(output)

@@ -2,7 +2,12 @@ import json
 import time
 from types import SimpleNamespace
 
-from scripts.acceptance import Acceptance, collect_scenarios, plan_acceptance, validate_plan
+from scripts.acceptance import (
+    Acceptance,
+    collect_scenarios,
+    plan_acceptance,
+    validate_plan,
+)
 
 
 def example():
