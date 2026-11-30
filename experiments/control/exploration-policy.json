@@ -85,16 +85,23 @@
       "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
       "hypothesis": "New authorization version 3/10: on provisional current-loop best fc1c3c8, keep wait handling, runner and model settings unchanged; add source-derived public entry contracts with a generic exact-role/name/scope checker and real navigation href checks. Preserve source citations before UI work; no official selectors supplied. Ten real Chromium mutation controls and 72 regressions passed. Test actual adoption, expectation drift, shared navigation failures, formal score, time and uniquely matched billed cost; this same-agent contract helper is not independent natural-language acceptance.",
       "created_at": "2026-11-30T21:34:42.087744+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "e077c276ce78",
-      "submission_id": "1075b5e4cd7c"
+      "submission_id": "1075b5e4cd7c",
+      "passed_count": 94,
+      "failed_count": 58,
+      "agent_seconds": 1164.04,
+      "meter_cny": "0.875339",
+      "meter_matched_calls": 65,
+      "self_check_final_passed": 152,
+      "mechanism_observation": "Thirteen contracts written after UI implementation; checkControls never invoked. All business state in localStorage; backend tests cover only health and demo table. Do not infer violation where source only requires reload persistence. Fixed historical replay equals 94, with 35 gains and 25 losses against fc1c3c8. No causal attribution to helper execution."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "preparing_next_experiment",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -114,9 +121,9 @@
     "instruction": "用户新增授权：再做 10 个版本，串行、逐步消融，最终选最好版本。"
   },
   "provisional_best": {
-    "current_loop_commit": "fc1c3c89db8d47f9856e22e9e9c71e9f53855dd0",
-    "current_loop_run": "120c78b037b7",
-    "current_loop_passed": 84,
+    "current_loop_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
+    "current_loop_run": "e077c276ce78",
+    "current_loop_passed": 94,
     "historical_ctrip_commit": "4dcaa54f2670823bc5535d9bc05a96a5574b8972",
     "historical_ctrip_run": "a7d6b0695873",
     "historical_ctrip_passed": 89,
