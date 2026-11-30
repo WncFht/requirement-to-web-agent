@@ -85,3 +85,5 @@ python -m pytest -q   # 本地回环 HTTP mock：CLI 成功/断连、calls.jsonl
 ## 安全
 
 仓内 bash 工具会在输出目录执行模型生成的任意 shell 命令；请在隔离的可信工作区运行。
+
+The adapter writes `.arc_adapter/public-controls.json` before generation. This index preserves quoted `role=...` declarations from source descriptions with requirement ancestry, exact quotes and placeholder flags. It is an incomplete source index for implementation and test planning; it neither infers current page state nor certifies scenarios. The verbatim YAML remains authoritative for inheritance, alternatives, unquoted controls and business behavior.

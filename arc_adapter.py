@@ -25,6 +25,7 @@ from progress import (
     variable_presence,
 )
 from scripts.acceptance import Acceptance, collect_checks
+from scripts.public_controls import public_controls
 
 select_engine_source()
 
@@ -97,6 +98,10 @@ def prepare_output(input_dir: Path, output_dir: Path) -> dict[str, Any]:
     # Keep all supplied assets (including unrecognized asset types) accessible to the agent.
     staging = output_dir / ".arc_requirements"
     shutil.copytree(input_dir, staging, dirs_exist_ok=True)
+    inventory = public_controls(yaml.safe_load(checked["raw_yaml"]))
+    inventory_path = output_dir / ".arc_adapter/public-controls.json"
+    inventory_path.parent.mkdir(parents=True, exist_ok=True)
+    inventory_path.write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return checked
 
 
@@ -502,6 +507,7 @@ def build_task(checked: dict[str, Any], input_dir: Path) -> str:
         "Implement and self-test the entire application using the workflow below.",
         "The original requirements and assets are staged under `.arc_requirements/`; preserve them unchanged.",
         "The YAML below is authoritative. Attached reference images guide visual implementation.",
+        "Before implementing a group, read its entries in `.arc_adapter/public-controls.json`: this adapter-generated index preserves literal role declarations and source IDs from descriptions. It is an inventory, not acceptance evidence. Follow source ancestry and scenario context; resolve parameterized names from scenario data, and allow alternatives when the source permits them. Use it to ground your own contracts instead of copying expectations from the UI. Unquoted controls and business behavior still require the original YAML.",
         "",
         "FULL SOURCE requirements.yaml (verbatim; authoritative):",
         "```yaml",
