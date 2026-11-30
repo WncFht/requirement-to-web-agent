@@ -269,3 +269,30 @@ def test_fresh_app_rejects_shared_case_groups(tmp_path):
     assert result.returncode == 2
     assert 'requires exactly one --case' in result.stderr
     assert not (tmp_path / '.agent').exists()
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node required for scenario helper')
+def test_catching_timeout_outside_scenario_cannot_execute_later_cases(tmp_path):
+    script = """
+const { scenario } = require(process.argv[1]);
+const fs = require('node:fs');
+(async () => {
+  try {
+    for (const id of ['first', 'later']) {
+      try { await scenario(id, async () => {
+        fs.appendFileSync('attempts', id + '\\n');
+        const error = new Error('browser wait exhausted');
+        INJECT_FAILURE
+        throw error;
+      }); } catch (error) { /* Generated wrappers sometimes swallow this. */ }
+    }
+  } finally { fs.writeFileSync('cleanup', 'ran'); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+""".replace('INJECT_FAILURE', "error.name = 'TimeoutError';")
+    result, record, coverage = run_cases(tmp_path, ['first', 'later'],
+                                        [shutil.which('node'), '-e', script, str(HELPER)])
+    assert result.returncode == 1
+    assert coverage['first']['status'] == 'failed'
+    assert coverage['later']['status'] == 'not_run'
+    assert (tmp_path / 'attempts').read_text() == 'first\n'
+    assert (tmp_path / 'cleanup').read_text() == 'ran'

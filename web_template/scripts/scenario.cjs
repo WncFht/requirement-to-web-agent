@@ -2,6 +2,7 @@
 const { appendFileSync } = require('node:fs');
 const blockedPrerequisites = new Map();
 const prerequisiteFailure = Symbol('prerequisite failure');
+let interruptedWait;
 
 // Recheck successful setup for each fresh session; remember only failures in this process.
 async function prerequisite(name, setup) {
@@ -21,6 +22,7 @@ async function prerequisite(name, setup) {
 }
 
 async function scenario(id, run, setup) {
+  if (process.env.ARC_STOP_ON_TIMEOUT === '1' && interruptedWait) throw interruptedWait;
   const path = process.env.ARC_CHECK_RESULTS;
   if (!path) throw new Error('Run scenarios through scripts/run_check.py --case ID -- ...');
   const emit = (status, error) => appendFileSync(path, JSON.stringify({ case: id, status, ...(error ? { error } : {}) }) + '\n');
@@ -37,7 +39,10 @@ async function scenario(id, run, setup) {
     process.exitCode = 1;
     // Return control for repair instead of repeating a browser timeout in every
     // dependent case. The runner leaves all unexecuted cases not_run.
-    if (process.env.ARC_STOP_ON_TIMEOUT === '1' && error?.name === 'TimeoutError') throw error;
+    if (process.env.ARC_STOP_ON_TIMEOUT === '1' && error?.name === 'TimeoutError') {
+      interruptedWait = error;
+      throw error;
+    }
     return;
   }
   emit('passed');
