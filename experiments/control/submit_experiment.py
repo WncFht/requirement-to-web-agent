@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from wait_run import save
+from install_watcher import install
 
 
 def main():
@@ -79,17 +80,9 @@ def main():
         save(out / 'submission.json', result)
         folder = out / 'runs' / result['run_id']
         folder.mkdir(parents=True, exist_ok=True)
-        control = Path(__file__).parent
-        command = [sys.executable, str(control / 'watch_run.py'), '--run', result['run_id'],
-                   '--out', str(folder), '--on-complete', sys.executable,
-                   str(control / 'resume_exploration.py'), '--run', result['run_id'],
-                   '--out', str(folder), '--thread', policy['root_thread']]
-        with (folder / 'completion-listener.log').open('ab') as log:
-            listener = subprocess.Popen(command, cwd=root, stdin=subprocess.DEVNULL,
-                                        stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-        (folder / 'completion-listener.pid').write_text(str(listener.pid) + '\n')
+        service = install(result['run_id'], folder, policy['root_thread'])
         print(json.dumps({'run_id': result['run_id'], 'submission_id': result['submission_id'],
-                          'commit': commit, 'listener_pid': listener.pid}))
+                          'commit': commit, 'watcher_service': service['label']}))
 
 
 if __name__ == '__main__':

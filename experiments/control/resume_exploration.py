@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from codex_wakeup import deliver
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -26,16 +28,12 @@ def main():
         '上传后启动同样的完成回调并结束等待；完成后再次继续，最终选出证据最好的版本。'
         '不要重复上传已有 run，不要代发消息给别人，不要把诊断副本成绩当正式成绩。'
     )
-    command = ['codex', 'exec', 'resume', args.thread,
-               '-c', 'approval_policy="never"', '-c', 'sandbox_mode="danger-full-access"',
-               '--json', '--output-last-message', str(args.out / 'exploration-response.md'), request]
-    # The CLI owns subsequent reasoning. This hook waits for its exit so failure
-    # is visible in completion.json and never retries a possibly billed action.
-    result = subprocess.run(command, cwd=root)
+    result = deliver(args.thread, request, args.out)
     (args.out / 'exploration-resume.json').write_text(json.dumps({
-        'thread': args.thread, 'run': args.run, 'exit_code': result.returncode,
+        'thread': args.thread, 'run': args.run, 'status': result['status'],
+        'turn_id': result.get('turn_id'), 'transport': 'existing-app-server',
     }, indent=2) + '\n')
-    return result.returncode
+    return 0
 
 
 if __name__ == '__main__':

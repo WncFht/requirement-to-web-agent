@@ -16,24 +16,30 @@ def tick(client, run_id, folder, callback, *, trigger='20-minute-hook'):
     """One read-only status request, and at most one completion callback."""
     receipt = folder / 'completion.json'
     if receipt.exists():
-        return True
-    run = client.call('run', {'id': run_id, 'include_tests': True})
-    save(folder / 'run.json', run)
-    save(folder / 'scheduled-check.json', {'run_id': run_id, 'status': run['status'],
-                                          'checked_at': time.time(),
-                                          'next_check_at': time.time() + INTERVAL})
-    print(json.dumps({'run_id': run_id, 'status': run['status'], 'interval_seconds': INTERVAL}), flush=True)
-    if not finished(run):
-        return False
-    result = {'run_id': run_id, 'status': run['status'], 'trigger': trigger,
-              'callback': list(callback), 'callback_status': 'starting' if callback else 'none'}
+        result = json.loads(receipt.read_text())
+        if result.get('callback_status') in {'completed', 'none', 'handled_in_current_turn'}:
+            return True
+        # Resume failed/interrupted read-only collection and durable wakeup.
+        # The wakeup outbox reconciles accepted turns before resending.
+    else:
+        run = client.call('run', {'id': run_id, 'include_tests': True})
+        save(folder / 'run.json', run)
+        save(folder / 'scheduled-check.json', {'run_id': run_id, 'status': run['status'],
+                                              'checked_at': time.time(),
+                                              'next_check_at': time.time() + INTERVAL})
+        print(json.dumps({'run_id': run_id, 'status': run['status'], 'interval_seconds': INTERVAL}), flush=True)
+        if not finished(run):
+            return False
+        result = {'run_id': run_id, 'status': run['status'], 'trigger': trigger,
+                  'callback': list(callback)}
+    result['callback_status'] = 'starting' if callback else 'none'
     save(receipt, result)
     if callback:
         with (folder / 'completion-callback.log').open('ab') as log:
             code = subprocess.run(callback, stdout=log, stderr=subprocess.STDOUT).returncode
         result.update(callback_exit_code=code, callback_status='completed' if code == 0 else 'failed')
         save(receipt, result)
-    return True
+    return result['callback_status'] in {'completed', 'none'}
 
 
 def main():
@@ -60,8 +66,6 @@ def main():
             except Exception as error:
                 # No rapid retries or repeated paid callbacks after ambiguity.
                 print(json.dumps({'event': 'scheduled_check_failed', 'error_type': type(error).__name__}), flush=True)
-                if (args.out / 'completion.json').exists():
-                    raise
             next_check = time.time() + INTERVAL
             save(schedule, {'run_id': args.run, 'next_check_at': next_check, 'interval_seconds': INTERVAL})
 

@@ -13,6 +13,13 @@ def main():
     args = parser.parse_args()
     from arcbench_mcp.api import ArcBenchClient
     args.out.mkdir(parents=True, exist_ok=True)
+    downloaded = args.out / 'download.json'
+    if downloaded.exists():
+        previous = json.loads(downloaded.read_text())
+        artifact = args.out / 'artifact/.arc_adapter/trajectory.json'
+        if Path(previous['path']).exists() and artifact.exists():
+            print(json.dumps({'run': args.run, 'collection': 'already_completed'}))
+            return
     download = ArcBenchClient().download('project_zip', args.run, args.out)
     (args.out / 'download.json').write_text(json.dumps(download, ensure_ascii=False, indent=2) + '\n')
     with ZipFile(download['path']) as archive:

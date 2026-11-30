@@ -55,6 +55,8 @@ def watch(client, run_id, folder, callback, *, signals, now=time.monotonic):
     while True:
         if now() >= deadline:
             trigger = '20-minute-watchdog'
+            # Events never move this independent watchdog deadline.
+            deadline += INTERVAL
         else:
             try:
                 trigger = signals.get(timeout=min(60, max(0, deadline - now())))
@@ -62,15 +64,11 @@ def watch(client, run_id, folder, callback, *, signals, now=time.monotonic):
                 continue
         try:
             print(json.dumps({'event': 'completion_hook', 'trigger': trigger}), flush=True)
-            # Anchor to invocation time so request latency does not add to the
-            # maximum interval between watchdog hooks.
-            deadline = now() + INTERVAL
             if tick(client, run_id, folder, callback, trigger=trigger):
                 return
         except Exception as error:
             print(json.dumps({'event': 'check_failed', 'error_type': type(error).__name__}), flush=True)
-            if (folder / 'completion.json').exists():
-                raise
+            # Collection/wakeup failures remain eligible for watchdog recovery.
 
 
 def main():

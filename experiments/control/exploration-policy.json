@@ -33,6 +33,8 @@
     "No official test code, expected selectors or fixture-specific patches in the submitted agent",
     "Download, analyze, and uniquely match meter charges only after completion",
     "Never select a version based on self-check count alone",
-    "Stop after two additional paid runs and publish the best observed version with limitations"
+    "Stop after two additional paid runs and publish the best observed version with limitations",
+    "Use existing Codex app-server turn/start with durable wakeup reconciliation; never spawn a competing local thread writer",
+    "Independent watchdog deadline is never postponed by lifecycle events; launchd restarts crashes; failed callbacks remain pending"
   ]
 }

@@ -19,9 +19,11 @@
 3. 原始 baseline 正式 60/152；此前正常基线 0bc1c7855707 为 77/152；历史更早 4dcaa54 的 a7d6b0695873 为 89/152。113/152 是诊断副本本地成绩，永远不列为候选正式成绩。若需要本地重放，固定历史测试 e59696b，只在分析目录运行。
 4. 计量站使用项目 .env 中 OPENAI_API_KEY，禁止打印或入库。参考 results/0dd1d59/match_meter.py，按 input/output/cached token 三元组和时间窗口逐条唯一匹配；无法匹配则明确未知，不把平台费用除二估算。
 5. 按策略剩余次数选择一个干净分支，运行相关检查并提交、打包验证，使用 arcbench_mcp 的 ArcBenchClient 提交，凭证在内存读取。先记录意图，返回后立即持久化 ID，避免重复付费。
-6. 用 watch_run.py 启动一个脱离终端的完成事件与 20 分钟兜底检查进程，--on-complete 指向 resume_exploration.py，传同一 root_thread。启动时先检查一次，完成事件立即检查，最长每 20 分钟兜底检查，完成后 collect_run.py 下载一次，再由 codex exec resume 唤醒当前任务。不额外查看运行中的日志或轨迹。暂停期间保留 PID、事件游标、终态与回调回执。
+6. 用 install_watcher.py 注册 launchd 管理的 watch_run.py，监听完成事件并以独立的 20 分钟计时兜底，--on-complete 指向 resume_exploration.py，传同一 root_thread。启动时先检查一次，完成事件立即检查，每 20 分钟独立兜底检查；事件不得重置保底计时，完成后 collect_run.py 下载一次，再通过当前 Codex app server 的 turn/start 唤醒同一任务；禁止另起 codex exec resume，后者会与应用的 active writer 冲突。不额外查看运行中的日志或轨迹。暂停期间保留 PID、事件游标、终态、launchd 服务与回调回执；失败回调必须在保底检查中恢复，不得把 failed 当已处理。
 7. 完成两轮新增实验后选择最佳正式分数版本；分数相近再比较耗时、实际费用、独立验证和运行稳定性。保存每个分支，建立清楚的 winner 引用，说明是否跨任务验证、单样本局限和未解决的上游需求/测试契约。没有改善就选旧版本并明确实验未成功，不制造赢家。
 
 ## 运行环境
+
+2026-12-01 已实测修复完成回调：旧路径在 dd1367dc85a0 完成后因 active writer 冲突失败，现经当前 app server 收到同一会话的真实 userMessage，wakeup.json 为 accepted，completion.json 为 completed。去重只认 userMessage 的前缀，不能把工具输出中的 marker 当回执。15 项回归通过；launchd 故障重启实测两次启动后成功退出。launchd 的工作目录和标准日志放在用户主目录，避免 Downloads 导致 EX_CONFIG；每次运行的 watcher-service.json 记录服务标签及实际日志位置。成功完成后服务正常退出，不持续访问上游。
 
 MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/bin/python 和 PYTHONPATH 使用 api.ArcBenchClient、meter.query_meter，不打印 Cookie/key。站点账号已确认 xxjellyfish。源项目 .env 供模型推理凭证。node@22 位于 /opt/homebrew/opt/node@22/bin。Python 3.15 不适合当前测试依赖；完整测试使用 uv run --python /opt/homebrew/bin/python3.14 加测试所需依赖，旧记录可查工作区历史。docs/analysis 内已有具体轨迹分析。结果目录 results 已忽略，文档和程序需要正常提交。
