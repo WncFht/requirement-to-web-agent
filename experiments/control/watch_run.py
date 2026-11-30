@@ -62,13 +62,15 @@ def watch(client, run_id, folder, callback, *, signals, now=time.monotonic):
                 continue
         try:
             print(json.dumps({'event': 'completion_hook', 'trigger': trigger}), flush=True)
+            # Anchor to invocation time so request latency does not add to the
+            # maximum interval between watchdog hooks.
+            deadline = now() + INTERVAL
             if tick(client, run_id, folder, callback, trigger=trigger):
                 return
         except Exception as error:
             print(json.dumps({'event': 'check_failed', 'error_type': type(error).__name__}), flush=True)
             if (folder / 'completion.json').exists():
                 raise
-        deadline = now() + INTERVAL
 
 
 def main():
