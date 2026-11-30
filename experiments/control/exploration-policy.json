@@ -47,16 +47,25 @@
       "source_sha256": "f3f1be522f5e50d9c6a35eba179b60d15463a7e30ee5e8fc2a9fccadeecd40bd",
       "hypothesis": "New authorization version 1/10: isolate process-local TimeoutError latch only on c91283c; prompt, runner and Error classification unchanged. Test whether outer catch wrappers stop repeating locator waits without adding matcherResult detection. Compare against c91283c and b87d3df; analyze completed trajectory, formal score and uniquely matched actual cost before starting the next serial version.",
       "created_at": "2026-11-30T20:04:18.144442+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "d2acc75a7406",
-      "submission_id": "d59cfb5d1d57"
+      "submission_id": "d59cfb5d1d57",
+      "passed_count": 46,
+      "failed_count": 106,
+      "agent_seconds": 1371.19,
+      "meter_cny": "0.782965",
+      "meter_matched_calls": 65,
+      "self_check_final_passed": 10,
+      "self_check_ever_executed": 25,
+      "self_check_ever_passed": 25,
+      "mechanism_observation": "Generated wrapper already propagates timeouts; first wait aborts the group, but the process latch is not exercised again. Only 25 scenario IDs were ever registered; later not_run entries supersede prior passes. No claim that latch caused the score decline."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "preparing_serial_ablation",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
