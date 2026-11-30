@@ -1,6 +1,6 @@
 # mini-SWE-agent → ARC-Bench adapter
 
-基于仓内 [mini-swe-agent v2.4.6](vendor/mini-swe-agent/README.md)，使用唯一的 bash 工具实现 ARC-Bench 应用。adapter 读取原始 YAML 与参考图片、准备 React/Vite + Express + SQLite 项目，并保存版本、请求和轨迹；模型调用与工具协议沿用该版本，引擎源码随仓库和 ZIP 分发。
+基于仓内 [mini-swe-agent v2.4.6](vendor/mini-swe-agent/README.md)，使用唯一的 bash 工具实现 ARC-Bench 应用。adapter 读取原始 YAML 与参考图片、准备 React JSX/esbuild + Express + SQLite 项目，并保存版本、请求和轨迹；模型调用与工具协议沿用该版本，引擎源码随仓库和 ZIP 分发。
 
 - ARC-Bench: https://github.com/code-philia/arc-bench；Runner 入口：`python main.py <requirements目录> --output-dir <应用目录>`。
 - 当前开发分支：`experiment/mini6-bash`，起点 `4dcaa54`。原生 read/write/edit 工具实验保留在另一个分支。
@@ -19,6 +19,8 @@
 prompt 保留完整需求、真实入口、精确语义、拒绝分支、状态转换、账户隔离与持久化验证；增加固定项目目录、优先复用 Playwright、批量读写和带唯一匹配检查的局部修改指导。局部检查随实现推进，最终源码执行完整回归。测试错误须依据 REQ 修正，保留等价断言；完成标记仍为独立 bash 命令。源码引入和离线回归不代表已在真实 bench 验证提分或降本。
 
 历史诊断见 [docs/history.md](docs/history.md)。版本溯源见 [docs/versioning.md](docs/versioning.md)。
+
+默认 Web 模板为单个 npm 项目，主要源码只有 `server.mjs`（数据库、初始化、API 和 HTTP 服务）、`app.jsx`（React 页面）及 `style.css`。前端用 esbuild 构建，后端直接运行 JavaScript，无 TypeScript、Vite 或 workspace。`deploy.sh` 安装依赖并构建一次后启动；`npm start` 直接启动已有构建。按任务需要添加模块、幂等种子和 `tests/*.test.mjs` 后端测试；`npm run test:backend` 使用 Node 自带测试运行器。原模板的 `frontend/src`、`backend/src`、SQL 复制及独立 `db:init` 入口已移除，新实验使用全新输出目录。重入时保留已有应用；新模板的独立验收直接启动根目录 `server.mjs`，与最终部署共用入口。模板选择的依据见 [简化分析](docs/analysis/2026-11-30-Web模板简化分析.md)。
 
 ## 安装
 

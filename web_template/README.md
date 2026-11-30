@@ -1,62 +1,24 @@
-# Web Application Template
+# Web application template
 
-A full-stack TypeScript application using React, Vite, Express, and SQLite
-(`better-sqlite3`). Node.js 22.12 or newer, npm, and Bash are required.
+One npm project with React JSX, Express and SQLite. Node.js 22.12+, npm and Bash are required.
 
-## Structure
+- `server.mjs`: database connection, idempotent schema/seeds, business API routes, HTML shell and static files. Exported `createDatabase` and `createApp` support isolated tests without starting the application on import.
+- `app.jsx`: React entry and UI. Add components/modules when useful.
+- `style.css`: ordinary CSS; no CSS framework or TypeScript compilation is required.
+- `public/assets/`: optional application images, served at `/assets/`. Copy needed assets from the supplied requirements here.
 
-```text
-frontend/                 React UI; builds into frontend/dist/
-backend/
-  src/
-    server.ts             Server entry point and database initialization
-    app.ts                Express app, API routes, and frontend serving
-    api/                  Business API registration
-    db/                   SQLite connection, initialization, and SQL tables
-  scripts/                Build and backend test helpers
-  dist/                   Compiled backend (generated)
-package.json              npm workspace configuration and shared commands
-deploy.sh                 Dependency installation, build, and server startup
-```
+## Deployment
 
-## Start the Application
+Run `bash deploy.sh` from any directory. It installs dependencies, builds browser JS/CSS once with esbuild, and starts `server.mjs` in the foreground. `npm start` starts the existing build without rebuilding. All UI and API requests share one origin.
 
-Run from the application root:
+`PORT` defaults to 3000; the Runner supplies it. `PORT=0` selects a free port, printed in the startup log. `DATABASE_URL` is a SQLite filename (not a network URL); it defaults to `data/app.db`. Relative filenames resolve from the application directory. Use an absolute path or `:memory:` for isolated tests. Startup must initialize schema/seeds idempotently and preserve existing records.
 
-```bash
-bash deploy.sh
-```
+The server provides `/api/health`, JSON 404 responses for unknown `/api` routes, and an HTML fallback for page navigation. Missing `/assets` and `/dist` files return 404. Put business routes before the API fallback and add initialization inside `createApp`.
 
-The script installs dependencies for both workspaces, builds the frontend and
-backend, and starts the server in the
-foreground. It does not run tests. Startup errors stop the script.
+## Checks
 
-The server initializes the database, serves the built frontend and `/api/`
-routes on the same port, and exposes `/api/health`.
+Run `npm install --include=dev --include=optional --no-audit --no-fund`, then `npm run build`.
 
-Optional environment variables:
+Add meaningful backend tests under `tests/*.test.mjs`, importing `createDatabase` and `createApp` from `../server.mjs`. Run them with `npm run test:backend`; absent tests are an error. Use temporary databases, real HTTP requests and cleanup for persistence, validation and account ownership checks.
 
-```bash
-PORT=3000 DATABASE_URL=./data/app.db bash deploy.sh
-```
-
-- `PORT`: HTTP port; defaults to `3000`. The ARC-Bench Runner supplies this value.
-- `DATABASE_URL`: SQLite file path, despite its name; defaults to
-  `backend/data/app.db`. Relative paths resolve from the backend workspace.
-  Use an absolute path to select a fixed location, or `:memory:` for temporary data.
-
-The current ARC-Bench agent Runner detects the root `deploy.sh` and invokes it
-automatically. Keep this file at the application root when copying the template.
-
-## Development
-
-```bash
-npm install --include=dev --include=optional
-npm run dev:backend
-# In another terminal:
-npm run dev:frontend
-```
-
-The Vite development server proxies `/api` requests to backend port `3000`.
-If you change the backend port during development, update
-`frontend/vite.config.ts` accordingly.
+Use the supplied `scripts/run_check.py` and `scripts/scenario.cjs` for recorded checks as instructed by the agent workflow. A successful build/backend check does not certify browser scenarios. Implement and verify exact public roles/names, business behavior and reload persistence from the requirements.

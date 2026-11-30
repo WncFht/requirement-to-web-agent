@@ -78,7 +78,7 @@ async function stopServer(server) {
 
 async function main(checks) {
   const folder = mkdtempSync(join(tmpdir(), 'arc-acceptance-'));
-  const server = spawn(process.execPath, ['backend/dist/server.js'], {
+  const server = spawn(process.execPath, ['server.mjs'], {
     env: { ...process.env, PORT: '0', DATABASE_URL: join(folder, 'state.sqlite') },
     stdio: ['ignore', 'pipe', 'pipe'],
   });

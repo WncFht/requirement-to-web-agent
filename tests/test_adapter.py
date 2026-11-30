@@ -47,7 +47,7 @@ def test_inspect_preserves_exact_requirement_text(sample):
 def test_stage_has_web_template_and_all_original_assets(sample, tmp_path):
     output = tmp_path / "generated"
     checked = prepare_output(sample, output)
-    for rel in ["package.json", "deploy.sh", "frontend/src/App.tsx", "backend/src/app.ts"]:
+    for rel in ["package.json", "deploy.sh", "app.jsx", "server.mjs", "style.css"]:
         assert (output / rel).is_file(), rel
     assert (output / ".arc_requirements" / "requirements.yaml").read_bytes() == (sample / "requirements.yaml").read_bytes()
     assert (output / ".arc_requirements" / "reference/home.png").read_bytes() == (sample / "reference/home.png").read_bytes()
@@ -78,7 +78,7 @@ def test_existing_platform_files_preserved(sample, tmp_path):
     (dest / ".arc/stdout.log").write_text("runner log")
     prepare_output(sample, dest)
     assert (dest / ".arc/stdout.log").read_text() == "runner log"
-    assert (dest / "backend/package.json").is_file()
+    assert (dest / "server.mjs").is_file()
     assert (dest / "old.txt").read_text() == "do not delete"
 
 
@@ -245,7 +245,7 @@ def test_local_config_keeps_platform_values(tmp_path, monkeypatch):
 def test_reentry_preserves_application_sources(sample, tmp_path):
     dest = tmp_path / 'template'
     prepare_output(sample, dest)
-    app = dest / 'frontend/src/App.tsx'
+    app = dest / 'app.jsx'
     app.write_text('// existing application')
     prepare_output(sample, dest)
     assert app.read_text() == '// existing application'
@@ -266,6 +266,7 @@ def test_template_rejects_escape(sample, tmp_path):
     dest.mkdir()
     outside = tmp_path / 'outside'
     outside.mkdir()
-    (dest / 'backend').symlink_to(outside, target_is_directory=True)
+    (outside / 'app.jsx').write_text('// outside')
+    (dest / 'app.jsx').symlink_to(outside / 'app.jsx')
     with pytest.raises(ValueError, match='escapes output'):
         prepare_output(sample, dest)

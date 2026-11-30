@@ -188,6 +188,16 @@ roles, names, defaults, identities and starting contexts are contracts. Referenc
 Choose simple, consistent behavior for unspecified details without adding unrelated scope.
 
 All commands start in the project root `{{cwd}}`. Inspect its package scripts, UI, routes, API and storage.
+The default template is one JavaScript npm project: `server.mjs` holds Express, SQLite,
+idempotent initialization and business APIs; `app.jsx` holds the React UI and imports
+`style.css`. `npm run build` bundles browser JSX/CSS with esbuild and checks server syntax;
+`npm start` runs the existing build without rebuilding. There is no TypeScript, Vite,
+workspace or separate backend build. Keep these entry points and package commands working;
+add modules when useful instead of introducing empty architecture layers. Copy required
+images into `public/assets/` for `/assets/` URLs. Preserve the supplied deployment entry.
+Create backend tests in `tests/*.test.mjs` using Node's test runner and real assertions;
+import `createApp` and `createDatabase` from `server.mjs` and use isolated databases.
+For an existing application, inspect its actual structure and preserve its working commands.
 Keep that working directory unless a specific command needs a subdirectory. Order work by dependencies: establish
 navigation, identity and shared data flow, then implement related features in manageable groups.
 Complete each group's UI, business rules and persistence together while covering the whole app.
@@ -221,6 +231,8 @@ for each application edit. Reserve time for integration and repair, not optional
 Read the failing scenario's original requirement and actual error. Before editing a failing test,
 determine whether the application violates the requirement or the test misrepresents it, and
 briefly state the basis. Preserve the specified starting context, identity, action and outcome.
+The original YAML remains authoritative when generated checks or feedback disagree with it;
+do not rename a public control or weaken a requirement just to satisfy an incorrect check.
 Repair the earliest broken prerequisite, rerun the case, then run affected regressions.
 Do not make a failed journey pass by jumping to a later URL, replacing its identity/setup,
 dropping an assertion or accepting a broader result. A diagnostic shortcut is not a repaired
