@@ -98,3 +98,74 @@ const { scenario } = require(process.argv[1]);
     result, record, coverage = run_cases(tmp_path, ['a'], [shutil.which('node'), '-e', script, str(HELPER)])
     assert result.returncode == 0
     assert record['status'] == coverage['a']['status'] == 'passed'
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node required for disposable app')
+def test_fresh_app_repeats_case_without_business_state_or_live_database(tmp_path, monkeypatch):
+    import urllib.error
+    import urllib.request
+
+    # A real HTTP server persists a counter through the same DATABASE_URL contract.
+    (tmp_path / 'server.mjs').write_text('''
+import http from 'node:http';
+import fs from 'node:fs';
+const db = process.env.DATABASE_URL;
+const server = http.createServer((req, res) => {
+  const count = fs.existsSync(db) ? Number(fs.readFileSync(db, 'utf8')) + 1 : 1;
+  fs.writeFileSync(db, String(count));
+  res.end(String(count));
+});
+server.listen(Number(process.env.PORT), () =>
+  console.log(`Application listening at http://localhost:${server.address().port}`));
+''')
+    live = tmp_path / 'live.sqlite'
+    live.write_text('41')
+    monkeypatch.setenv('DATABASE_URL', str(live))
+    script = '''
+import json, os, urllib.request
+from pathlib import Path
+assert os.environ['RUN_CASES'] == 'a'
+assert urllib.request.urlopen(os.environ['BASE_URL']).read() == b'1'
+Path('used-db').write_text(os.environ['DATABASE_URL'])
+Path(os.environ['ARC_CHECK_RESULTS']).write_text(
+    json.dumps({'case':'a','status':'started'})+'\\n'+json.dumps({'case':'a','status':'passed'})+'\\n')
+'''
+    for fail in (False, False, True):
+        command = [sys.executable, '-c', script + ('\nraise RuntimeError("probe failure")' if fail else '')]
+        args = [sys.executable, str(RUNNER), '--fresh-app', '--case', 'a', '--', *command]
+        result = subprocess.run(args, cwd=tmp_path, capture_output=True, text=True, timeout=15)
+        assert result.returncode == (1 if fail else 0), result.stdout + result.stderr
+        record = json.loads((tmp_path / '.agent/checks.jsonl').read_text().splitlines()[-1])
+        assert record['isolation']['database'] == 'disposable'
+        assert live.read_text() == '41'
+        assert not Path((tmp_path / 'used-db').read_text()).exists()
+        with pytest.raises(urllib.error.URLError):
+            urllib.request.urlopen(record['isolation']['base_url'], timeout=1)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node required for disposable app')
+def test_fresh_app_startup_failure_leaves_case_unexecuted(tmp_path):
+    (tmp_path / 'server.mjs').write_text('throw new Error("bad initialization");')
+    result, record, coverage = run_fresh_case(tmp_path, ['a'])
+    assert result.returncode != 0
+    assert coverage['a']['status'] == 'not_run'
+    assert 'bad initialization' in Path(record['server_log']).read_text()
+
+
+def run_fresh_case(tmp_path, cases):
+    args = [sys.executable, str(RUNNER), '--fresh-app']
+    for case in cases:
+        args += ['--case', case]
+    result = subprocess.run([*args, '--', sys.executable, '-c', 'raise AssertionError("must not run")'],
+                            cwd=tmp_path, capture_output=True, text=True, timeout=15)
+    if len(cases) != 1:
+        return result, None, None
+    return (result, json.loads((tmp_path / '.agent/checks.jsonl').read_text().splitlines()[-1]),
+            json.loads((tmp_path / '.agent/coverage.json').read_text()))
+
+
+def test_fresh_app_rejects_shared_case_groups(tmp_path):
+    result, _, _ = run_fresh_case(tmp_path, ['a', 'b'])
+    assert result.returncode == 2
+    assert 'requires exactly one --case' in result.stderr
+    assert not (tmp_path / '.agent').exists()

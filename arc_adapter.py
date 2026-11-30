@@ -206,7 +206,8 @@ Before implementation, create a compact local map:
 `scenario ID | test file/case | not_run/blocked/failed/passed | check ID or next repair`.
 Use requirement ID plus case name when scenario IDs are absent. Retain each scenario's GIVEN
 identity/data, public entry, WHEN actions and THEN results, including negative/persistence
-checks. Before implementing each group, write its acceptance cases from the requirements:
+checks. Extract inherited clock/zone, seed-data and UI contracts with their source IDs.
+Before implementing each group, write its acceptance cases from the requirements:
 public entry and identity, actions, and observable assertions. Then implement against those cases;
 do not derive their expectations from the generated UI. Update the map after each group, not
 retrospectively at submission. Use `.agent/coverage.json` for execution status; do not bulk-fill
@@ -270,6 +271,10 @@ Continue while execution is available; the runtime enforces hard limits.
 - Await the relevant write before announcing durable success and show real save errors. Guard
   initial loads, queued saves and delayed responses so stale results cannot overwrite newer
   edits, records or navigation. Initialization and live creation must obey the same invariants.
+- If requirements specify an application clock, share that time basis between server business
+  timestamps and browser calculations, advancing it as specified. Browser clock mocking alone
+  does not change Node's clock. Verify a newly created expiry/countdown against its required
+  duration and after reload; do not merely assert that some timer text is visible.
 - Model required states and transitions explicitly, including draft/published, unpaid/paid,
   cancelled and archived/deleted. Confirm commits once; cancel/decline preserves prior state.
   Verify the final record and required backward/reopen behavior in multi-step journeys.
@@ -293,12 +298,21 @@ explicitly restored business state, not only a new browser context. Continuous j
 preserve state across required reloads, returns and repeated operations. Check that rejected
 duplicate creation leaves the original record intact; never weaken uniqueness rules to make
 test setup reusable. Treat setup failures separately from assertions that never executed.
+After the full suite, select a state-changing or negative case from each implemented family
+and rerun it alone using `python3 scripts/run_check.py --fresh-app --case ID -- COMMAND`.
+This starts the existing build on a free port with a fresh database, supplies BASE_URL and
+RUN_CASES=ID, and cleans up afterward. Make tests honor both variables and establish their own
+GIVEN state through the required public journey; a single-case failure invalidates its earlier pass.
 
 Assert the property the requirement specifies: visible text, accessible name, description and
 input value are distinct. Use semantic controls, associated labels and accurate selected,
 checked, pressed, current, expanded and disabled states. Decorative icons, punctuation and
 CSS-generated text must not alter a required accessible name. A visible notification does not
 automatically have a status role or a name matching its text.
+Follow explicit roles first. Otherwise use native links with real hrefs for page destinations,
+and buttons for actions or disclosure. A client-side click handler does not require replacing
+a navigation link with a button. When a control's role is unspecified, acceptance must allow
+the roles permitted by the requirement instead of assuming the generated implementation.
 Validate public table names, column headers, row identities and scoped controls through their
 roles/names, not only CSS selectors. Keep business identifiers independently readable as text;
 separate adjacent values so text extraction does not join an identifier to the next word.
