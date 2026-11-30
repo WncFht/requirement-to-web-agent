@@ -261,7 +261,8 @@ scenario. Never invent passing evidence or mark skipped cases passed.
 
 Use the coverage map to choose the next missing feature or failed/not_run scenario. As budget
 decreases, close functional gaps and failures before cosmetic polishing or large refactors.
-Continue while execution is available; the runtime enforces hard limits.
+Follow live runtime budget messages. In FINALIZE, stop expanding scope, run short targeted
+checks/builds and submit the current artifact with honest remaining gaps before the hard limit.
 
 ## Check Standards
 
@@ -564,6 +565,7 @@ def run_agent(
     from minisweagent.agents.default import DefaultAgent
     from minisweagent.environments.local import LocalEnvironment
     from minisweagent.models.litellm_model import LitellmModel
+    from scripts.loop_budget import BudgetAgent, BudgetBoundary, BudgetEnvironment, BudgetModel, LoopBudget
 
     litellm.suppress_debug_info = True
     # Adopt the shipped tool-calling benchmark config (prompt/limits) and its shell env.
@@ -579,10 +581,10 @@ def run_agent(
         **engine_identity(),
     )
 
-    class LoggedModel(ModelProgress, LitellmModel):
-        pass
+    class LoggedModel(BudgetModel, ModelProgress, LitellmModel):
+        abort_exceptions = [*getattr(LitellmModel, 'abort_exceptions', []), BudgetBoundary]
 
-    class LoggedEnvironment(BashProgress, LocalEnvironment):
+    class LoggedEnvironment(BudgetEnvironment, BashProgress, LocalEnvironment):
         def _check_finished(self, output):
             lines = output.get("output", "").lstrip().splitlines()
             if (
@@ -591,7 +593,7 @@ def run_agent(
                 and output["returncode"] == 0
             ):
                 feedback = acceptance.submission_feedback()
-                if feedback:
+                if feedback and not budget.finishing:
                     output.update(output=feedback, returncode=1)
                     return
             super()._check_finished(output)
@@ -632,13 +634,21 @@ def run_agent(
     )
     model.calllog_dir = details  # per-attempt calls.jsonl + payload deltas
     start = time.monotonic()
+    budget = LoopBudget(max_seconds)
     acceptance = Acceptance(
-        output_dir.resolve(), checked["browser_checks"], start + max_seconds
+        output_dir.resolve(), checked["browser_checks"], budget.deadline
     )
     acceptance.report()
-    agent = DefaultAgent(
+
+    class RuntimeAgent(BudgetAgent, DefaultAgent):
+        pass
+
+    model.budget = budget
+    environment = LoggedEnvironment(cwd=str(output_dir.resolve()), timeout=300)
+    environment.budget = budget
+    agent = RuntimeAgent(
         model,
-        LoggedEnvironment(cwd=str(output_dir.resolve()), timeout=300),
+        environment,
         system_template=upstream["agent"]["system_template"],
         instance_template=UPSTREAM_INSTANCE_SKELETON,
         step_limit=max_steps,
@@ -646,6 +656,7 @@ def run_agent(
         cost_limit=0,  # upstream default 3.0 would abort runs on endpoints with unknown pricing
         output_path=output_dir / ".arc_adapter" / "trajectory.json",
     )
+    agent.budget = budget
     error, error_chain = None, []
     try:
         emit("task_prepare_start", images=len(checked["images"]))
@@ -671,6 +682,8 @@ def run_agent(
         "error_chain": error_chain,
         "request_timeout_seconds": request_timeout,
         "run_seconds": round(time.monotonic() - start, 2),
+        "finalization_reserve_seconds": budget.reserve,
+        "finalization_entered": budget.finishing,
         "llm_calls": agent.n_calls,
         "independent_acceptance": acceptance_report["counts"],
         "independent_coverage": acceptance_report["independent_coverage"],

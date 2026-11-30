@@ -8,7 +8,9 @@
 
 ## 执行与验证
 
-`main.py → arc_adapter.py → 仓内 DefaultAgent/LitellmModel → LocalEnvironment → Bash`。入口显式选择 `vendor/mini-swe-agent/src`，避免环境里另一个已安装版本覆盖本仓修改；requirements 安装同一份本地源码。模型参数、重试策略和 step/time 配置沿用 bash 基线，默认 reasoning effort 为 `low`。
+`main.py → arc_adapter.py → 仓内 DefaultAgent/LitellmModel → LocalEnvironment → Bash`。入口显式选择 `vendor/mini-swe-agent/src`，避免环境里另一个已安装版本覆盖本仓修改；requirements 安装同一份本地源码。模型参数和总 step/time 配置沿用 bash 基线，默认 reasoning effort 为 `low`。
+
+adapter 通过 `scripts/loop_budget.py` 在上游循环外增加预算控制。每次 query 前追加实时预算；预留总时间的 15%（最多 300 秒）用于收尾，剩余三次模型调用时也进入 FINALIZE。模型的每次 HTTP 尝试与 Bash 命令按当前阶段剩余时间限制超时，同一批工具调用超过工作阶段后，未执行的命令返回明确结果，下一轮重新规划。模型错误若没有足够时间等待上游最长 60 秒退避，会停止该轮重试。进入 FINALIZE 后要求短检查、保留缺口并发出提交命令；运行时不会代替模型提交或生成通过记录。HTTP 超时依赖 SDK 的超时行为，不提供独立进程级硬终止保证。
 
 命令通过 `bash --noprofile --norc -o pipefail -c` 直接执行，每次从应用根目录开始，stdin 断开。stdout/stderr 写入应用目录 `.agent/commands/`，等待直接 shell 退出后返回有限输出，完整日志路径进入 observation。后台进程继承输出句柄不会使正常命令一直等待 EOF。超时或异常中断会终止该命令的进程组，并有界等待直接子进程；正常返回保留显式启动的后台服务，不提供服务归属登记或最终自动清理。后台服务必须独立 session、重定向日志、记录启动组并检查 HTTP readiness；主动脱离命令组的进程不在命令超时清理范围内。
 
@@ -18,7 +20,7 @@
 
 prompt 保留完整需求、真实入口、精确语义、拒绝分支、状态转换、账户隔离与持久化验证；增加固定项目目录、优先复用 Playwright、批量读写和带唯一匹配检查的局部修改指导。局部检查随实现推进，最终源码执行完整回归。测试错误须依据 REQ 修正，保留等价断言；完成标记仍为独立 bash 命令。源码引入和离线回归不代表已在真实 bench 验证提分或降本。
 
-提交时，adapter 按原始需求场景 ID 核对 `.agent/checks.jsonl`：有未通过或未执行场景且剩余至少 10 秒时，最多返回一次补测反馈，列出通过数及最多五个待处理场景。下一次提交允许保留缺口，最终报告仍记录实际状态。`.arc_adapter/acceptance.json` 与 `run_summary.json` 分别记录 `self_check_counts` 和 `independent_coverage`；后者统计可执行独立规则覆盖的场景及未支持场景，零规则不代表独立验收通过。自测记录不能证明断言正确或验证了最终源码。
+提交时，adapter 按原始需求场景 ID 核对 `.agent/checks.jsonl`：有未通过或未执行场景且剩余至少 10 秒时，最多返回一次补测反馈，列出通过数及最多五个待处理场景。下一次提交允许保留缺口，最终报告仍记录实际状态。FINALIZE 阶段仍记录验收结果，但不因补测反馈阻止提交。`.arc_adapter/acceptance.json` 与 `run_summary.json` 分别记录 `self_check_counts` 和 `independent_coverage`；后者统计可执行独立规则覆盖的场景及未支持场景，零规则不代表独立验收通过。自测记录不能证明断言正确或验证了最终源码。
 
 历史诊断见 [docs/history.md](docs/history.md)。版本溯源见 [docs/versioning.md](docs/versioning.md)。
 

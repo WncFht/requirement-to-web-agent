@@ -155,7 +155,7 @@ class ModelProgress:
         emit(
             "model_request_start",
             **record,
-            timeout_seconds=self.config.model_kwargs.get("timeout"),
+            timeout_seconds=kwargs.get("timeout", self.config.model_kwargs.get("timeout")),
         )
         try:
             response = super()._query(messages, **kwargs)

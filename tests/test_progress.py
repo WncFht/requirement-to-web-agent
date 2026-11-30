@@ -107,8 +107,10 @@ def test_entry_live_progress(tmp_path, disconnect):
             # Append-only delta log: fold of appends reconstructs each exact payload.
             deltas = [json.loads(line) for line in (arc / 'payloads.jsonl').read_text().splitlines()]
             assert len(deltas) == 2
-            assert deltas[0]['prefix_len'] == 0 and [m['role'] for m in deltas[0]['append']] == ['system', 'user']
-            assert deltas[1]['prefix_len'] == 2 and len(deltas[1]['append']) == 2
+            assert deltas[0]['prefix_len'] == 0 and [m['role'] for m in deltas[0]['append']] == ['system', 'user', 'user']
+            assert deltas[1]['prefix_len'] == 3 and len(deltas[1]['append']) == 3
+            for delta in deltas:
+                assert '[Runtime budget: WORK;' in json.dumps(delta['append'][-1]['content'])
             # Image data URLs are elided from audit artifacts by default (verifiable placeholders).
             first_line = (arc / 'payloads.jsonl').read_text().splitlines()[0]
             assert 'base64,[elided sha256=' in first_line and 'iVBORw0KGgo' not in first_line
