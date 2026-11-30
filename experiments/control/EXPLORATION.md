@@ -31,3 +31,7 @@
 2026-12-01 已实测修复完成回调：旧路径在 dd1367dc85a0 完成后因 active writer 冲突失败，现经当前 app server 收到同一会话的真实 userMessage，wakeup.json 为 accepted，completion.json 为 completed。去重只认 userMessage 的前缀，不能把工具输出中的 marker 当回执。15 项回归通过；launchd 故障重启实测两次启动后成功退出。launchd 的工作目录和标准日志放在用户主目录，避免 Downloads 导致 EX_CONFIG；每次运行的 watcher-service.json 记录服务标签及实际日志位置。成功完成后服务正常退出，不持续访问上游。
 
 MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/bin/python 和 PYTHONPATH 使用 api.ArcBenchClient、meter.query_meter，不打印 Cookie/key。站点账号已确认 xxjellyfish。源项目 .env 供模型推理凭证。node@22 位于 /opt/homebrew/opt/node@22/bin。Python 3.15 不适合当前测试依赖；完整测试使用 uv run --python /opt/homebrew/bin/python3.14 加测试所需依赖，旧记录可查工作区历史。docs/analysis 内已有具体轨迹分析。结果目录 results 已忽略，文档和程序需要正常提交。
+
+## 新增十轮的续跑指引
+
+新增第 1/10 轮已上传：experiment/ablation-01-timeout-latch，干净提交 6041bf6，run d2acc75a7406，submission d59cfb5d1d57。仅在 c91283c 的 helper 加进程内 TimeoutError 记忆，prompt、runner 和 matcher 检测均不变；72 项回归通过，托管完成 hook 已启动。策略总条目已用 3/12，新增十轮已用 1/10。完成后先核验机制、成绩和费用。下一候选是从 c91283c 出发仅增加 matcherResult.timeout 识别而不加记忆，保持 prompt 不变；根据已完成证据判断是否继续该消融。此后按计划逐轮决定质量审查方案，不自动累积退步修改。不要重复上传当前 run。十轮结束之前 winner 分支仅为暂定参照，最终须比较历史 89 分版本，不能以新版本身份宣称更优。
