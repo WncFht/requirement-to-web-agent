@@ -67,16 +67,23 @@
       "source_sha256": "4eeea2250e12da0bac8369468c00666166394c86308760c620c5070a10a1088f",
       "hypothesis": "New authorization version 2/10: isolate exhausted Playwright matcherResult.timeout detection only on c91283c, without the process interruption latch; keep prompt and runner identical to parent. Complete the wait-mechanism ablation against c91283c (82), b87d3df (78), and latch-only 6041bf6 (46). Verify actual wrapping and wait errors, formal quality, complete trajectory and uniquely matched cost before the next serial experiment; do not infer causality from single generated samples.",
       "created_at": "2026-11-30T20:51:53.919878+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "120c78b037b7",
-      "submission_id": "284087faf448"
+      "submission_id": "284087faf448",
+      "passed_count": 84,
+      "failed_count": 68,
+      "agent_seconds": 1312.9,
+      "meter_cny": "0.950493",
+      "meter_matched_calls": 77,
+      "self_check_final_passed": 117,
+      "mechanism_observation": "Ten wait-failing groups each retain one timeout; wrappers propagate. Fixed historical local replay also 84. Formal +2 over c91283c, 8 gains and 6 losses in paired replay; no causal claim from one sample. Shared navigation roles remain the main failure cluster."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "preparing_next_experiment",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -96,9 +103,9 @@
     "instruction": "用户新增授权：再做 10 个版本，串行、逐步消融，最终选最好版本。"
   },
   "provisional_best": {
-    "current_loop_commit": "c91283c47e70c7a908a27e3bc240b70a96a65536",
-    "current_loop_run": "dd1367dc85a0",
-    "current_loop_passed": 82,
+    "current_loop_commit": "fc1c3c89db8d47f9856e22e9e9c71e9f53855dd0",
+    "current_loop_run": "120c78b037b7",
+    "current_loop_passed": 84,
     "historical_ctrip_commit": "4dcaa54f2670823bc5535d9bc05a96a5574b8972",
     "historical_ctrip_run": "a7d6b0695873",
     "historical_ctrip_passed": 89,
