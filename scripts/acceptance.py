@@ -198,20 +198,12 @@ class Acceptance:
         build_failed = bool(self.attempts and self.attempts[-1]["build_exit_code"] != 0)
         failures = [f"{key}: {item.get('error', '')[:750]}" for key, item in report["scenarios"].items()
                     if item["status"] == "failed" or (build_failed and item["status"] == "blocked")]
-        incomplete = [(key, item["status"]) for key, item in report["self_checks"].items()
-                      if item["status"] != "passed"]
-        if incomplete:
-            failures.insert(0,
-                f"Self-check coverage: {report['self_check_counts']['passed']}/{len(self.cases)} "
-                "required scenarios passed. Execute missing/blocked cases and repair failures; "
-                "record actual assertions through scripts/run_check.py --case ID -- COMMAND. "
-                "Do not mark cases passed without executing them. Examples: "
-                + ", ".join(f"{key} ({status})" for key, status in incomplete[:5])
-            )
+        # Self-authored events establish execution, not requirement fidelity. Keep
+        # gaps in the report without turning ID completion into a submission gate.
         if failures and self.deadline - time.monotonic() >= 10:
             self.feedback_given = True
             return (
-                "Submission checks found incomplete self-check coverage or browser failures. Review "
+                "Independent submission checks found build or browser failures. Review "
                 ".arc_adapter/acceptance.json and the referenced check logs, repair the earliest shared cause, "
                 "then submit again. This feedback is returned once; the next submission retains "
                 "any remaining gaps. Self-check passes do not establish independent acceptance.\n"

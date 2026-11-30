@@ -459,12 +459,15 @@ I need to understand the template structure first. Let me inspect the project la
 ## Submission
 
 On the final application source, run `npm run build`, `npm run test:backend` and all
-requirement-derived scenario checks. Review actual exit statuses and the coverage map: every
-required scenario must have executed and passed. Repair failures and execute not_run cases;
+requirement-derived scenario checks that fit the remaining budget. Review actual exit statuses
+and each check's original GIVEN/WHEN/THEN, not just its scenario ID or pass event.
+Prioritize shared entry failures and missing business assertions over increasing the coverage count.
+Keep unverified scenarios not_run or blocked; a family-level smoke check cannot certify them.
+Repair failures and execute not_run cases while time permits;
 after any application edit, rerun affected checks and refresh the final full validation.
 Check that final records postdate the last application edit; earlier passes do not certify
-changed source. Preserve the map, tests, check records and logs. Submit only when these conditions are met; a partial summary or a claim
-of verification does not replace them.
+changed source. Preserve the map, tests, check records and logs. Submit the current artifact
+before the hard deadline with honest remaining gaps, even when full verification is unfinished.
 
 When you've completed your work, you MUST finish with this EXACT command, standalone and not combined with any other command:
 

@@ -121,7 +121,8 @@ def main():
     events = log_path.with_suffix('.cases.jsonl')
     events.touch()
     record['events'] = str(events)
-    env = {**os.environ, 'ARC_CHECK_RESULTS': str(events)}
+    env = {**os.environ, 'ARC_CHECK_RESULTS': str(events),
+           'RUN_CASES': ','.join(args.cases or [])}
     with os.fdopen(fd, 'wb') as log:
         save_record(record)
         try:

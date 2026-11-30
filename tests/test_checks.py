@@ -29,6 +29,33 @@ def events_command(events):
     return [sys.executable, '-c', script]
 
 
+def test_case_selection_overrides_inherited_filter_for_existing_server(tmp_path, monkeypatch):
+    monkeypatch.setenv('RUN_CASES', 'stale-case')
+    script = '''
+import json, os
+from pathlib import Path
+selected = os.environ['RUN_CASES'].split(',')
+assert selected == ['a', 'b']
+Path(os.environ['ARC_CHECK_RESULTS']).write_text(''.join(
+    json.dumps({'case': case, 'status': status}) + '\\n'
+    for case in selected for status in ['started', 'passed']))
+'''
+    result, record, coverage = run_cases(tmp_path, ['a', 'b'], [sys.executable, '-c', script])
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert record['status'] == 'passed'
+    assert set(coverage) == {'a', 'b'}
+
+
+def test_command_only_check_clears_inherited_case_filter(tmp_path, monkeypatch):
+    monkeypatch.setenv('RUN_CASES', 'stale-case')
+    result = subprocess.run(
+        [sys.executable, str(RUNNER), '--check', 'backend', '--', sys.executable, '-c',
+         'import os; assert os.environ["RUN_CASES"] == ""'],
+        cwd=tmp_path, capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 @pytest.mark.parametrize('events', [
     '',
     '{broken json}\n',
