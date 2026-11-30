@@ -333,7 +333,11 @@ CSS-generated text must not alter a required accessible name. A visible notifica
 automatically have a status role or a name matching its text.
 Follow explicit roles first. Otherwise use native links with real hrefs for page destinations,
 and buttons for actions or disclosure. A client-side click handler does not require replacing
-a navigation link with a button. When a control's role is unspecified, acceptance must allow
+a navigation link with a button. A visually styled dropdown does not require ARIA menu/menuitem
+roles. Keep page destinations as native anchors with their implicit link role, including inside
+popovers; setting role="menuitem" on an anchor removes its link role. Apply an explicit role only
+when the source requires that role for that specific control, not because its container is a menu.
+When a control's role is unspecified, acceptance must allow
 the roles permitted by the requirement instead of assuming the generated implementation.
 Validate public table names, column headers, row identities and scoped controls through their
 roles/names, not only CSS selectors. Keep business identifiers independently readable as text;
