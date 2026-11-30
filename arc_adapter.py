@@ -213,6 +213,16 @@ do not derive their expectations from the generated UI. Update the map after eac
 retrospectively at submission. Use `.agent/coverage.json` for execution status; do not bulk-fill
 passed from the requirement list or a suite's exit code.
 
+Before writing a group's UI, save its public entry contracts in `.agent/ui-contracts.json`:
+source requirement ID and exact quote, accessible name, allowed roles, optional landmark scope,
+and `navigation: true` only for page destinations. Use literal names from the requirement;
+when only a control is specified, allow both button and link. Preserve these expectations
+when the implementation changes. In the appropriate GIVEN state, call
+`await checkControls(page, contracts)` from `scripts/ui_contract.cjs` before dependent cases.
+The helper checks unique visible controls and real hrefs for navigation links. Keep journey
+and business assertions in `scenario`; this helper alone never certifies a scenario.
+If a contract needs correction, cite the original requirement before changing it.
+
 ### 2. Implement, check shared prerequisites, then finish appearance
 
 Implement related UI, business rules and persistence together. Before running a dependent
