@@ -232,6 +232,10 @@ references and complete required visual corrections before final full acceptance
 change only identified requirement gaps or defects; rerun affected checks and final acceptance
 for each application edit. Reserve time for integration and repair, not optional polishing.
 
+Recorded browser groups stop at the first TimeoutError so you can diagnose it immediately.
+Later cases remain not_run. Repair the cause and rerun the affected group; do not treat
+unexecuted cases as passes or weaken the original action to bypass the timeout.
+
 ### 3. Diagnose failures and choose the next action
 
 Read the failing scenario's original requirement and actual error. Before editing a failing test,

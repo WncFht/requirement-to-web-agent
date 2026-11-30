@@ -122,7 +122,7 @@ def main():
     events.touch()
     record['events'] = str(events)
     env = {**os.environ, 'ARC_CHECK_RESULTS': str(events),
-           'RUN_CASES': ','.join(args.cases or [])}
+           'RUN_CASES': ','.join(args.cases or []), 'ARC_STOP_ON_TIMEOUT': '1'}
     with os.fdopen(fd, 'wb') as log:
         save_record(record)
         try:

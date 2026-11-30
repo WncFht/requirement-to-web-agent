@@ -35,6 +35,9 @@ async function scenario(id, run, setup) {
     emit(status, String(error?.stack || error));
     console.error(`${status.toUpperCase()} ${id}`, error);
     process.exitCode = 1;
+    // Return control for repair instead of repeating a browser timeout in every
+    // dependent case. The runner leaves all unexecuted cases not_run.
+    if (process.env.ARC_STOP_ON_TIMEOUT === '1' && error?.name === 'TimeoutError') throw error;
     return;
   }
   emit('passed');

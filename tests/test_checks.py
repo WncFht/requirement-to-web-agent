@@ -128,6 +128,32 @@ const { scenario } = require(process.argv[1]);
 
 
 @pytest.mark.skipif(not shutil.which('node'), reason='Node required for scenario helper')
+def test_timeout_returns_for_repair_without_repeating_or_certifying_later_cases(tmp_path):
+    script = """
+const { scenario } = require(process.argv[1]);
+const fs = require('node:fs');
+(async () => {
+  try {
+    await scenario('timeout', async () => {
+      const error = new Error('public entry unavailable');
+      error.name = 'TimeoutError';
+      throw error;
+    });
+    await scenario('later', async () => { fs.writeFileSync('unexpected-later', 'ran'); });
+  } finally { fs.writeFileSync('cleanup', 'ran'); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+    result, record, coverage = run_cases(tmp_path, ['timeout', 'later'],
+                                         [shutil.which('node'), '-e', script, str(HELPER)])
+    assert result.returncode == 1
+    assert coverage['timeout']['status'] == 'failed'
+    assert coverage['later']['status'] == 'not_run'
+    assert not (tmp_path / 'unexpected-later').exists()
+    assert (tmp_path / 'cleanup').read_text() == 'ran'
+    assert record['command_exit_code'] == 1
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node required for scenario helper')
 def test_shared_setup_blocks_only_dependents_and_retries_in_new_process(tmp_path):
     script = """
 const { scenario, prerequisite } = require(process.argv[1]);
