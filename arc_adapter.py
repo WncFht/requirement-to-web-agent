@@ -296,7 +296,9 @@ checks, preserving the working application's data.
 Separate independent scenarios from continuous journeys. Independent scenarios need fresh or
 explicitly restored business state, not only a new browser context. Continuous journeys must
 preserve state across required reloads, returns and repeated operations. Check that rejected
-duplicate creation leaves the original record intact; never weaken uniqueness rules to make
+duplicate creation leaves the original record intact. Before recording
+a list's initial count, await its completed load; do not require another case's record as a
+loading signal unless GIVEN specifies it. Never weaken uniqueness rules to make
 test setup reusable. Treat setup failures separately from assertions that never executed.
 After the full suite, select a state-changing or negative case from each implemented family
 and rerun it alone using `python3 scripts/run_check.py --fresh-app --case ID -- COMMAND`.
@@ -349,7 +351,8 @@ diagnostics; they cannot establish success. Build and backend checks support bro
 but cannot replace scenario execution.
 
 Unexpected statuses, browser exceptions and assertion mismatches must fail their relevant checks.
-Assert the expected rejection and resulting unchanged state for negative cases. If collecting
+Assert the expected rejection and unchanged state for negative cases; for rejected writes,
+verify the unchanged state after reload. If collecting
 failures, continue independent cases and finish with a nonzero exit if any failed. Catch blocks
 must propagate failure or set `process.exitCode = 1`. Cases after an early abort remain not_run.
 For a custom assertion harness, confirm a temporary failing probe exits nonzero, then remove it.
