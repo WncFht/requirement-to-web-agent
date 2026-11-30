@@ -16,6 +16,7 @@ __pycache__/
 /report/
 runs/
 test-results/
+experiments/control/*.lock
 .DS_Store
 
 # Bundled engine build metadata

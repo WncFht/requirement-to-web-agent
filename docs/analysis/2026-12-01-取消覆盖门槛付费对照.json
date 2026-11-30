@@ -151,5 +151,14 @@
     "failed": 65,
     "platform_result": false,
     "official_test_revision": "e59696bbc68578c3b3da1ad47f9a0ac07e581184"
+  },
+  "local_login_and_menu_probe": {
+    "passed": 125,
+    "failed": 27,
+    "platform_result": false,
+    "changes": [
+      "Login link text only",
+      "Personal center and Orders menuitem to native links, keeping navigation and business logic"
+    ]
   }
 }
