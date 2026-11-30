@@ -1,0 +1,267 @@
+{
+  "12306": {
+    "stats": {
+      "startTime": "2026-11-30T10:34:17.811Z",
+      "duration": 61822.262,
+      "expected": 100,
+      "skipped": 0,
+      "unexpected": 42,
+      "flaky": 0
+    },
+    "gained": [],
+    "lost": [],
+    "source_sha256": {
+      "app.jsx": "c4bd60dc99ca46954b99454aa2ba9918b0201c57f095906f9b254de0d07863a8",
+      "server.mjs": "902c9f3e82d36eaceb194d79fafb08de1a5e8e87a791df0da0ad89784a27881f"
+    }
+  },
+  "probe-identity": {
+    "stats": {
+      "startTime": "2026-11-30T10:46:13.189Z",
+      "duration": 128343.503,
+      "expected": 111,
+      "skipped": 0,
+      "unexpected": 31,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-3.2: Show matching trains and preserve criteria",
+      "REQ-3.4.2: Change date using Travel dates",
+      "REQ-3.5.1: Toggle Departure Time sorting",
+      "REQ-3.5.2: Toggle Travel time sorting",
+      "REQ-3.5.3: Toggle Arrival Time sorting",
+      "REQ-3.6.1: Restrict train type",
+      "REQ-3.6.1: Filter Other train types",
+      "REQ-3.6.1: Restore all train types",
+      "REQ-3.6.2: Filter departure station",
+      "REQ-3.6.3: Filter arrival station",
+      "REQ-3.6.4: Filter morning departures",
+      "REQ-5.3.1: Open unpaid-order view",
+      "REQ-7.5.2: Clear passenger search"
+    ],
+    "lost": [
+      "REQ-5.3.2: Inspect unpaid order table",
+      "REQ-7.5.1: Search passenger name"
+    ],
+    "source_sha256": {
+      "app.jsx": "90a9bf0080d6abb4bfeb7bcf5f4afa1f106407648f687a8be511ebd0d9c6b382",
+      "server.mjs": "902c9f3e82d36eaceb194d79fafb08de1a5e8e87a791df0da0ad89784a27881f"
+    }
+  },
+  "probe-email": {
+    "stats": {
+      "startTime": "2026-11-30T10:46:12.952Z",
+      "duration": 132421.204,
+      "expected": 104,
+      "skipped": 0,
+      "unexpected": 38,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-5.3.1: Open unpaid-order view",
+      "REQ-6.5: Persist security email",
+      "REQ-6.5: Reject empty mailbox change",
+      "REQ-6.5: Reject wrong mailbox password",
+      "REQ-6.5: Reject invalid mailbox email",
+      "REQ-7.5.2: Clear passenger search"
+    ],
+    "lost": [
+      "REQ-5.3.2: Inspect unpaid order table",
+      "REQ-7.5.1: Search passenger name"
+    ],
+    "source_sha256": {
+      "app.jsx": "5dcc7a5c348a7eb72aa189a501e4b5a9272ecb97b51f8bff24c425896731e887",
+      "server.mjs": "902c9f3e82d36eaceb194d79fafb08de1a5e8e87a791df0da0ad89784a27881f"
+    }
+  },
+  "probe-ownership": {
+    "stats": {
+      "startTime": "2026-11-30T10:46:14.687Z",
+      "duration": 137237.288,
+      "expected": 100,
+      "skipped": 0,
+      "unexpected": 42,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-5.3.1: Open unpaid-order view",
+      "REQ-7.5.2: Clear passenger search"
+    ],
+    "lost": [
+      "REQ-5.3.2: Inspect unpaid order table",
+      "REQ-7.5.1: Search passenger name"
+    ],
+    "source_sha256": {
+      "app.jsx": "c4bd60dc99ca46954b99454aa2ba9918b0201c57f095906f9b254de0d07863a8",
+      "server.mjs": "e4010e6c23f5684cb5a847e6ce9150e2f8bf266dc6516bd61dc80d5539cbcbe3"
+    }
+  },
+  "probe-ownership-complete": {
+    "stats": {
+      "startTime": "2026-11-30T10:49:33.547Z",
+      "duration": 69756.155,
+      "expected": 103,
+      "skipped": 0,
+      "unexpected": 39,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-5.4.1: Open upcoming-trip filters",
+      "REQ-8.8.1: Confirm order-center cancellation",
+      "REQ-8.8.2: Dismiss order-center cancellation"
+    ],
+    "lost": [],
+    "source_sha256": {
+      "app.jsx": "c4bd60dc99ca46954b99454aa2ba9918b0201c57f095906f9b254de0d07863a8",
+      "server.mjs": "afe7ba4e2654cd21f0f9a0073450e84aefbcef19059679f1953f34c089596d9a"
+    }
+  },
+  "probe-identity-ownership-email": {
+    "stats": {
+      "startTime": "2026-11-30T10:46:13.732Z",
+      "duration": 126582.129,
+      "expected": 115,
+      "skipped": 0,
+      "unexpected": 27,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-3.2: Show matching trains and preserve criteria",
+      "REQ-3.4.2: Change date using Travel dates",
+      "REQ-3.5.1: Toggle Departure Time sorting",
+      "REQ-3.5.2: Toggle Travel time sorting",
+      "REQ-3.5.3: Toggle Arrival Time sorting",
+      "REQ-3.6.1: Restrict train type",
+      "REQ-3.6.1: Filter Other train types",
+      "REQ-3.6.1: Restore all train types",
+      "REQ-3.6.2: Filter departure station",
+      "REQ-3.6.3: Filter arrival station",
+      "REQ-3.6.4: Filter morning departures",
+      "REQ-5.3.1: Open unpaid-order view",
+      "REQ-6.5: Persist security email",
+      "REQ-6.5: Reject empty mailbox change",
+      "REQ-6.5: Reject wrong mailbox password",
+      "REQ-6.5: Reject invalid mailbox email",
+      "REQ-7.5.2: Clear passenger search"
+    ],
+    "lost": [
+      "REQ-5.3.2: Inspect unpaid order table",
+      "REQ-7.5.1: Search passenger name"
+    ],
+    "source_sha256": {
+      "app.jsx": "b8dffa452042d1939278a42107cd56873c5c5b5555706a856a16adcdcba10031",
+      "server.mjs": "e4010e6c23f5684cb5a847e6ce9150e2f8bf266dc6516bd61dc80d5539cbcbe3"
+    }
+  },
+  "probe-identity-ownership-complete-email": {
+    "stats": {
+      "startTime": "2026-11-30T10:49:33.317Z",
+      "duration": 61878.333,
+      "expected": 118,
+      "skipped": 0,
+      "unexpected": 24,
+      "flaky": 0
+    },
+    "gained": [
+      "REQ-3.2: Show matching trains and preserve criteria",
+      "REQ-3.4.2: Change date using Travel dates",
+      "REQ-3.5.1: Toggle Departure Time sorting",
+      "REQ-3.5.2: Toggle Travel time sorting",
+      "REQ-3.5.3: Toggle Arrival Time sorting",
+      "REQ-3.6.1: Restrict train type",
+      "REQ-3.6.1: Filter Other train types",
+      "REQ-3.6.1: Restore all train types",
+      "REQ-3.6.2: Filter departure station",
+      "REQ-3.6.3: Filter arrival station",
+      "REQ-3.6.4: Filter morning departures",
+      "REQ-5.3.1: Open unpaid-order view",
+      "REQ-5.4.1: Open upcoming-trip filters",
+      "REQ-6.5: Persist security email",
+      "REQ-6.5: Reject empty mailbox change",
+      "REQ-6.5: Reject wrong mailbox password",
+      "REQ-6.5: Reject invalid mailbox email",
+      "REQ-7.5.2: Clear passenger search",
+      "REQ-8.8.1: Confirm order-center cancellation",
+      "REQ-8.8.2: Dismiss order-center cancellation"
+    ],
+    "lost": [
+      "REQ-5.3.2: Inspect unpaid order table",
+      "REQ-7.5.1: Search passenger name"
+    ],
+    "source_sha256": {
+      "app.jsx": "b8dffa452042d1939278a42107cd56873c5c5b5555706a856a16adcdcba10031",
+      "server.mjs": "afe7ba4e2654cd21f0f9a0073450e84aefbcef19059679f1953f34c089596d9a"
+    }
+  },
+  "state_isolation": {
+    "fresh": {
+      "startTime": "2026-11-30T10:51:51.593Z",
+      "duration": 1920.266,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "shared": {
+      "startTime": "2026-11-30T10:51:53.978Z",
+      "duration": 4695.805,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    }
+  },
+  "acceptance_gate": {
+    "ctrip": {
+      "expected": 152,
+      "self_passed": 19,
+      "self_missing": 133,
+      "independent_scenarios_with_rules": 0,
+      "current_submission_feedback": null,
+      "proposed_completeness_gate": "needs_work",
+      "independent_status": "unsupported",
+      "missing_sample": [
+        "SCN-REQ-1.2-01",
+        "SCN-REQ-1.3-02",
+        "SCN-REQ-1.3-03",
+        "SCN-REQ-1.3-04",
+        "SCN-REQ-1.3-05"
+      ]
+    },
+    "12306": {
+      "expected": 142,
+      "self_passed": 142,
+      "self_missing": 0,
+      "independent_scenarios_with_rules": 0,
+      "current_submission_feedback": null,
+      "proposed_completeness_gate": "complete_self_checks_only",
+      "independent_status": "unsupported",
+      "missing_sample": []
+    }
+  },
+  "ownership_api": [
+    {
+      "variant": "12306",
+      "first_account": 200,
+      "second_account_same_identity": 409,
+      "same_account_duplicate": 409
+    },
+    {
+      "variant": "probe-ownership",
+      "first_account": 200,
+      "second_account_same_identity": 500,
+      "same_account_duplicate": 409
+    },
+    {
+      "variant": "probe-ownership-complete",
+      "first_account": 200,
+      "second_account_same_identity": 200,
+      "same_account_duplicate": 409
+    }
+  ],
+  "limitations": [
+    "Local replay only; no remote score or model-cost improvement measured.",
+    "Four workers and shared database within each suite; changes in test order can move state-dependent failures.",
+    "Ownership variants use fresh schema; no persistent database migration implemented."
+  ]
+}
