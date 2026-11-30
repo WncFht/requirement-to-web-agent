@@ -609,7 +609,7 @@ def run_agent(
                 and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
                 and output["returncode"] == 0
             ):
-                feedback = acceptance.submission_feedback()
+                feedback = acceptance.submission_feedback(allow_review=not budget.finishing)
                 if feedback and not budget.finishing:
                     output.update(output=feedback, returncode=1)
                     return
@@ -653,7 +653,7 @@ def run_agent(
     start = time.monotonic()
     budget = LoopBudget(max_seconds)
     acceptance = Acceptance(
-        output_dir.resolve(), checked["browser_checks"], budget.deadline
+        output_dir.resolve(), checked["browser_checks"], budget.deadline, review_on_submit=True
     )
     acceptance.report()
 

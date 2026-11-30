@@ -91,7 +91,7 @@ def run_command(args, cwd, timeout, **kwargs):
 
 
 class Acceptance:
-    def __init__(self, cwd, cases, deadline):
+    def __init__(self, cwd, cases, deadline, *, review_on_submit=False):
         self.cwd = cwd
         self.cases = cases
         self.deadline = deadline
@@ -99,6 +99,8 @@ class Acceptance:
         self.attempts = []
         self.results = {}
         self.feedback_given = False
+        self.review_on_submit = review_on_submit
+        self.source_review_requested = False
 
     def report(self, executed=None):
         results = {}
@@ -189,9 +191,30 @@ class Acceptance:
         attempt["case_results"] = executed
         return self.report(executed)
 
-    def submission_feedback(self):
+    def submission_feedback(self, *, allow_review=True):
         if not self.cases or self.deadline - time.monotonic() < 10:
             return None
+        if (allow_review and self.review_on_submit and not self.source_review_requested
+                and self.deadline - time.monotonic() >= 180):
+            self.source_review_requested = True
+            review = (
+                "Submission paused once for a source-based fidelity review. Self-check passes "
+                "establish execution, not requirement fidelity. Reread the original YAML and inspect "
+                "the final application and test code. Check shared public entry roles/names and "
+                "navigation destinations; exercise the source-derived UI contracts in the appropriate "
+                "GIVEN states using scripts/ui_contract.cjs. Check required business writes/reads, "
+                "identity isolation and persistence at the storage boundary specified by the source: "
+                "health endpoints, demo tables and browser-only data do not verify backend business "
+                "persistence when it is required. Check rejected actions preserve the required state "
+                "and clocks/countdowns retain their specified basis after reopen/reload. For each "
+                "actual mismatch, cite the requirement, repair the application, and rerun affected "
+                "checks; correct test expectations only from the source. Save concise findings and "
+                "remaining gaps to .agent/source-review.md. Prioritize shared defects, avoid broad "
+                "rewrites, and submit again within the runtime budget. This review is requested once; "
+                "its completion is not an independent acceptance result or a coverage gate."
+            )
+            write_json(self.folder / "source-review-request.json", {"requested": True, "message": review})
+            return review
         report = self.verify()
         if self.feedback_given:
             return None
