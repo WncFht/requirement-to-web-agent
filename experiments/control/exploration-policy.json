@@ -95,13 +95,24 @@
       "meter_matched_calls": 65,
       "self_check_final_passed": 152,
       "mechanism_observation": "Thirteen contracts written after UI implementation; checkControls never invoked. All business state in localStorage; backend tests cover only health and demo table. Do not infer violation where source only requires reload persistence. Fixed historical replay equals 94, with 35 gains and 25 losses against fc1c3c8. No causal attribution to helper execution."
+    },
+    {
+      "commit": "e1a5773c5e25356b6383d38597b36c7a58e0cc19",
+      "branch": "experiment/ablation-04-submit-review",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-04-submit-review",
+      "source_sha256": "17c4ece1dc20cd035b64249708e3f7291eced11404b25b204e6cc232f562683a",
+      "hypothesis": "New authorization version 4/10: on c78ab2a (formal 94), keep entry helper, initial prompt, waiting behavior, model and budgets unchanged. Add one bounded source-fidelity review at first submission in WORK with at least 180 seconds remaining. Request original-YAML comparison against actual public entries, declared storage boundary, negative actions and clocks; execute the existing UI helper in proper GIVEN states, repair evidenced mismatches, record remaining gaps and resubmit. Never gate on self-check count or require backend architecture absent a source requirement. Verify actual request delivery and adoption, code/test changes, formal quality and uniquely matched billed cost; 75 full regressions plus 37 focused regressions after final guard change passed.",
+      "created_at": "2026-11-30T22:11:00.595975+00:00",
+      "status": "started",
+      "run_id": "ac821943808d",
+      "submission_id": "0d909b8308c8"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "preparing_next_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",

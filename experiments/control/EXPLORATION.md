@@ -45,3 +45,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 3/10 轮已上传：experiment/ablation-03-entry-contracts，c78ab2a，run e077c276ce78，submission 1075b5e4cd7c。总条目已用 5/12，新增十轮已用 3/10。launchd 服务 local.arcbench.watch.e077c276ce78 正在运行；完成事件立即回调，独立二十分钟保底检查。运行期间不额外查询状态、日志或轨迹。完成后先分析真实契约文件、checkControls 是否调用、source 引用与实现/期待的修改顺序，比较共享入口失败、正式得分和费用；未采用或无改善也必须如实记录，再决定第 4/10 轮。不得重复上传。
 
 第 3/10 轮 c78ab2a / e077c276ce78 已分析：正式与固定重放均 94/152，1164.04 秒，实扣 0.875339 CNY，65/65 唯一匹配。暂定当前循环最高改为 c78ab2a，已超过历史 89；仍不是最终/跨任务结论。契约在 UI 后才补且 helper 从未调用；所有业务数据在 localStorage，健康接口和 demo 表测试不能证明后端业务持久化，具体存储边界仍以公开需求为准。第 4/10 轮从该父版加一次有界首次提交审查，在 WORK 且至少 180 秒剩余时对照源需求检查实际实现和测试，再重提；不是自测数量门槛，FINALIZE 跳过。不输入官方选择器。详情 docs/analysis/2026-12-01-消融03入口契约与提交审查.md。
+
+第 4/10 轮已上传：experiment/ablation-04-submit-review，e1a5773，run ac821943808d，submission 0d909b8308c8。总条目已用 6/12，新增十轮已用 4/10。托管服务 local.arcbench.watch.ac821943808d 已启动，完成事件立即回调并保留独立 20 分钟检查；运行期间不额外访问状态、日志或轨迹。完成后核对 .arc_adapter/source-review-request.json、首次提交是否收到反馈、后续命令是否实际查原文/调用 helper、source-review.md 是否有代码证据，以及重提次数、正式质量和费用。不要重复上传；分析后再决定第 5/10 轮。
