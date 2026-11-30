@@ -12,6 +12,8 @@
 
 另一个候选方向是独立语义审查：从公开需求先确定前置身份、动作、否定后的状态、刷新持久性和继承时钟，再检查生成应用与自测是否忠实。不要直接堆 prompt 或强制 ID 100%；不要用扫描到断言字符串数量当语义证据。如实现模型审查，限定次数、时间和费用，将调用纳入审计并先做可检出故意损坏的本地实验。根据第一轮结果决定是否需要该分支，未验证前不承诺收益。
 
+当前新增实验已完成第一轮 c91283c / dd1367dc85a0，正式 82/152，2089.40 秒，计量站 61/61 唯一匹配扣费 0.833057 CNY。分析见 docs/analysis/2026-12-01-超时中断付费对照与回调修复.md。第二轮为 experiment/stop-assertion-waits 的 b87d3df，已提交 run 2ff5028ff592、submission ba591b4ab0d3，补齐断言等待错误类型及外层吞异常的中断漏洞；74 项回归和真实浏览器机制实验通过。两次新增付费名额已用完，不再追加上传。完成后比较并选择版本。watch_run 已过滤 steps_updated 进度事件，避免每个 agent step 都读取状态。
+
 ## 完成后继续
 
 1. 读取回调目录的 run.json、artifact/.arc_adapter/trajectory.json、calls.jsonl、run_summary.json、acceptance.json、artifact/.agent/checks.jsonl 和测试代码。遍历全部工具动作和实际结果，复核缺口、错误诊断、修改断言/实现、最终提交及剩余预算。不要只依赖模型对自己工作的文字总结。
