@@ -1,0 +1,239 @@
+{
+  "requirements_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b",
+  "origin": "arc-bench/12306/requirements/requirements.yaml at e59696bbc68578c3b3da1ad47f9a0ac07e581184",
+  "scope": "Public requirement excerpts only; not official executable test code.",
+  "requirements": [
+    {
+      "id": "REQ-1.1",
+      "description": "The default landing page shows a 12306 logo on the left and \"Login\"(role=link), \"Register\"(role=link), and \"My 12306\"(role=link) on the right. Navigation offers \"Home\"(role=link), \"Booking\"(role=link), and \"Travel guide\"(role=link), with dropdown entries where specified. \"Home banners\"(role=region) initially shows Banner 1; \"Next banner\"(role=button) displays Banner 2 and then Banner 3. Images expose those names; source assets/logo.png and assets/banner1.jpg through banner3.jpg describe visual roles without mandating network URLs. \"Ticket search\"(role=region) contains \"From\"(role=textbox) and \"To\"(role=textbox) with their source placeholders, \"Date\"(role=textbox), and \"Search\"(role=button). \"Quick Guide\"(role=region) supplies quick links including How to book tickets online? and More.\n\nAction controls are buttons, navigation destinations are links, and choice controls expose combobox, radio, or checkbox semantics as declared. Selected tabs expose selected state. Forms have associated labels and retain source placeholders; visible collections contain only current results.\n\nClient and server use Asia/Shanghai, start at 2026-07-21T00:00:00+08:00 and advance together with elapsed time.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-1.1-01",
+          "name": "Browse public homepage",
+          "actions_and_results": [
+            {
+              "When": "Inspect the homepage and click Next banner twice within Home banners.",
+              "Then": "The 12306 logo, Login, Register, My 12306 and Home/Booking/Travel guide navigation are visible; Banner 1 changes to Banner 2 then Banner 3; Ticket search exposes From, To, Date and enabled Search, and Quick Guide exposes How to book tickets online? and More."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-2.2.2",
+      "description": "\"Login\"(role=link) opens credential login. A logged-out traveler enters a username, email, or mobile in \"Email/Username/Mobile number\"(role=textbox), enters \"Password\"(role=textbox), and clicks \"LOGIN\"(role=button). Correct credentials establish the same account's persisted session; incorrect credentials leave the user logged out under the capability's declared errors. Either missing account or missing password independently triggers the required-credentials error, even if the other field is supplied.\n\nShared source contract (preserved from REQ-2.2):\nAllow a user to log in with a username, email address, or mobile number and a password. The system contains the verified account registered_user with username \"registered_user\", email \"registered_user@example.com\", mobile number \"13800000010\", ID number \"P20260010\", and password \"Password123!\".\n\nOpen the login page from the \"Login\" link in the top-right area of the home page.\n\nDisplay the login form with an input field whose placeholder is \"Email/Username/Mobile number\", a password input whose placeholder is \"Password\", and a \"LOGIN\" button.\n\nThe login form accepts a verified username, email address, or mobile number in its \"Email/Username/Mobile number\" field and a password in its \"Password\" field. Activating the \"LOGIN\" button with valid credentials persists the session, displays a status message containing \"Login successful\", and exposes a \"Sign Out\" link. The seeded account \"registered_user\" has password \"Password123!\".\n\nReject login when the account field or password field is empty and show the message \"Please enter your username/email/phone number and password.\".\n\nReject login when the entered username, email address, or mobile number does not exist and show the message \"User not found.\".\n\nReject login when the password is incorrect and show the message \"Incorrect password.\".\n\nProvide a link with the text \"No account yet? Register now.\" on the login page and navigate to the registration page after it is clicked.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-2.2.2-01",
+          "name": "Authenticate by username email and mobile",
+          "actions_and_results": [
+            {
+              "When": "For each of registered_user, registered_user@example.com and 13800000010, open Login, enter the identity and Password123! and click LOGIN; reload after each successful login and then click Sign Out before trying the next identity.",
+              "Then": "Each identity displays Login successful and Sign Out persists after reload; each sign-out restores Login and removes Sign Out."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-2.2.2-02",
+          "name": "Reject empty credentials",
+          "actions_and_results": [
+            {
+              "When": "Open Login, leave Email/Username/Mobile number and Password empty and click LOGIN.",
+              "Then": "Please enter your username/email/phone number and password. appears and Sign Out remains unavailable."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-2.2.2-03",
+          "name": "Reject unknown account",
+          "actions_and_results": [
+            {
+              "When": "Open Login, enter unknown_account and Password123!, and click LOGIN.",
+              "Then": "User not found. appears and Sign Out remains unavailable."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-2.2.2-04",
+          "name": "Reject wrong password",
+          "actions_and_results": [
+            {
+              "When": "Open Login, enter registered_user and WrongPassword123!, and click LOGIN.",
+              "Then": "Incorrect password. appears and Sign Out remains unavailable."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-2.2.2-05",
+          "name": "Reject missing password",
+          "actions_and_results": [
+            {
+              "When": "Open Login, enter registered_user, leave Password empty and click LOGIN.",
+              "Then": "Please enter your username/email/phone number and password. appears and Sign Out remains unavailable."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-2.2.2-06",
+          "name": "Reject missing account",
+          "actions_and_results": [
+            {
+              "When": "Open Login, leave Email/Username/Mobile number empty, enter Password123! in Password and click LOGIN.",
+              "Then": "Please enter your username/email/phone number and password. appears and Sign Out remains unavailable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-3.1.2",
+      "description": "On public search, \"From\"(role=textbox) supports station selection through pinyin, Chinese, or alphabetical browsing. \"Popular\"(role=tab), \"ABCDE\"(role=tab), \"FGHIJ\"(role=tab), \"KLMNO\"(role=tab), \"PQRST\"(role=tab), and \"UVWXYZ\"(role=tab) provide the declared groups; matching suggestions such as \"Shanghai (上海)\"(role=button) and \"Beijing (北京)\"(role=button) are unique. Choosing a station fills its canonical English city name.\n\nShared source contract (preserved from REQ-3.1):\nProvide a ticket search module on the home page with input placeholders \"From\", \"To\", and \"Date\", and a \"Search\" button. The station directory contains the valid locations \"Shanghai\", \"Beijing\", \"Yancheng\", and \"Lhasa\", including the related stations \"Shanghai Hongqiao\" and \"Beijing South\".\n\nThe public homepage contains exactly one textbox with placeholder \"From\", one textbox with placeholder \"To\", one date input with accessible name \"Date\", and one enabled button named \"Search\".\n\nThe \"From\" textbox supports pinyin and Chinese queries. Typing \"shang\" or \"上海\" exposes a list headed \"Top destinations\" containing exactly one selectable button named \"Shanghai (上海)\"; selecting it fills \"Shanghai\" in the textbox.\n\nFocusing the \"From\" textbox opens a location selector with tabs \"Popular\", \"ABCDE\", \"FGHIJ\", \"KLMNO\", \"PQRST\", and \"UVWXYZ\". The \"ABCDE\" tab contains exactly one selectable button named \"Beijing (北京)\"; selecting it fills \"Beijing\" in \"From\".\n\nThe homepage exposes a date input labelled \"Date\". Focusing it opens a date picker with date buttons named by their full YYYY-MM-DD dates. The picker accepts dates from 2026-07-21 through 2026-08-04. Submitting 2026-07-20 in \"Date\" displays \"Please choose a departure date from 2026-07-21 through 2026-08-04.\"\n\nThe same location selector semantics apply to To. Date range is inclusive; validation of an out-of-range date precedes empty-location errors in the source date scenario. Exact date-picker buttons are public semantics.\n\nTrain numbers in results are independently identifiable visible text.\n\nEvery result train number is independently identifiable visible text; filtering and sorting affect the current search selection, not the underlying published services.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-3.1.2-01",
+          "name": "Choose Shanghai using pinyin and Chinese",
+          "actions_and_results": [
+            {
+              "When": "Enter shang in From, choose Shanghai (上海), then repeat with 上海 and choose the same suggestion.",
+              "Then": "Each query shows Top destinations and exactly one Shanghai (上海) button; choosing it sets From to canonical Shanghai."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-3.1.2-02",
+          "name": "Choose Beijing from alphabetical selector",
+          "actions_and_results": [
+            {
+              "When": "Click From, inspect Popular/ABCDE/FGHIJ/KLMNO/PQRST/UVWXYZ tabs, select ABCDE and click Beijing (北京).",
+              "Then": "The tabs are visible; Beijing (北京) is unique in the selected group and From becomes Beijing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-3.1.3",
+      "description": "Opening \"Date\"(role=textbox) exposes full-date choices, including \"2026-07-21\"(role=button), which fills the selected date. The sale window July 21 through August 4 is inclusive. \"Search\"(role=button) rejects dates outside that window with the declared message and retains the homepage form.\n\nShared source contract (preserved from REQ-3.1):\nProvide a ticket search module on the home page with input placeholders \"From\", \"To\", and \"Date\", and a \"Search\" button. The station directory contains the valid locations \"Shanghai\", \"Beijing\", \"Yancheng\", and \"Lhasa\", including the related stations \"Shanghai Hongqiao\" and \"Beijing South\".\n\nThe public homepage contains exactly one textbox with placeholder \"From\", one textbox with placeholder \"To\", one date input with accessible name \"Date\", and one enabled button named \"Search\".\n\nThe \"From\" textbox supports pinyin and Chinese queries. Typing \"shang\" or \"上海\" exposes a list headed \"Top destinations\" containing exactly one selectable button named \"Shanghai (上海)\"; selecting it fills \"Shanghai\" in the textbox.\n\nFocusing the \"From\" textbox opens a location selector with tabs \"Popular\", \"ABCDE\", \"FGHIJ\", \"KLMNO\", \"PQRST\", and \"UVWXYZ\". The \"ABCDE\" tab contains exactly one selectable button named \"Beijing (北京)\"; selecting it fills \"Beijing\" in \"From\".\n\nThe homepage exposes a date input labelled \"Date\". Focusing it opens a date picker with date buttons named by their full YYYY-MM-DD dates. The picker accepts dates from 2026-07-21 through 2026-08-04. Submitting 2026-07-20 in \"Date\" displays \"Please choose a departure date from 2026-07-21 through 2026-08-04.\"\n\nThe same location selector semantics apply to To. Date range is inclusive; validation of an out-of-range date precedes empty-location errors in the source date scenario. Exact date-picker buttons are public semantics.\n\nTrain numbers in results are independently identifiable visible text.\n\nEvery result train number is independently identifiable visible text; filtering and sorting affect the current search selection, not the underlying published services.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-3.1.3-01",
+          "name": "Select departure date",
+          "actions_and_results": [
+            {
+              "When": "Open Date and click the full-date button 2026-07-21.",
+              "Then": "Date contains 2026-07-21."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-3.1.3-02",
+          "name": "Reject past date",
+          "actions_and_results": [
+            {
+              "When": "Enter 2026-07-20 in Date and click Search.",
+              "Then": "Please choose a departure date from 2026-07-21 through 2026-08-04. appears and Ticket search remains visible."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-3.1.3-03",
+          "name": "Reject date beyond sale window",
+          "actions_and_results": [
+            {
+              "When": "Enter 2026-08-05 in Date and click Search.",
+              "Then": "Please choose a departure date from 2026-07-21 through 2026-08-04. appears and Ticket search remains visible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-3.5.1",
+      "description": "Clicking \"Departure Time\"(role=button) on existing direct-train results orders them by published departure time ascending; clicking again reverses the order. Both operations preserve the complete current result set.\n\nTrain numbers in results are independently identifiable visible text.\n\nThe \"Departure Time\" table header contains a button named \"Departure Time\". Activating it once sorts visible train rows by departure time ascending, and activating it again sorts them descending.\n\nEvery result train number is independently identifiable visible text; filtering and sorting affect the current search selection, not the underlying published services.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-3.5.1-01",
+          "name": "Toggle Departure Time sorting",
+          "actions_and_results": [
+            {
+              "When": "Click Departure Time in its columnheader, inspect order, then click it again.",
+              "Then": "The first order is K1003, G1001, G1002; the second is G1002, G1001, K1003, retaining all three services."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-5.1.2",
+      "description": "Activating \"My 12306\"(role=link) routes an anonymous visitor to Login and an authenticated traveler to \"Personal Center\"(role=link) and \"Personal center menu\"(role=navigation), offering \"Order center\"(role=link), \"Personal\"(role=link), and \"Information management\"(role=link). \"Notice\"(role=region) displays the correct account identity and Notice image.\n\nShared source contract (preserved from REQ-5.1):\nProvide the personal center home page, order center, personal information pages, account security pages, mobile verification page, passenger management, and quick-entry dropdown navigation.\n\nControl access to the personal center from the top \"My 12306\" entry and route the user either to the login page or to the personal center home page. The system contains the verified account personal_center_user with username \"personal_center_user\", email \"personal_center_user@example.com\", mobile number \"13800000020\", and password \"Password123!\".\n\nThe public homepage exposes a link named \"My 12306\". Activating it while logged out opens a login page with inputs whose placeholders are \"Email/Username/Mobile number\" and \"Password\", and a button named \"LOGIN\".\n\nAfter login, the top link \"My 12306\" opens the personal center home page. A navigation landmark named \"Personal center menu\" contains links \"Personal Center\", \"Order center\", \"Personal\", and \"Information management\". A region named \"Notice\" displays the account name \"personal_center_user\" and a visible image named \"Notice\".\n\nThe personal center \"Notice\" region contains a link named \"ticket booking\". Activating it opens ticket search results with default conditions Beijing to Shanghai for 2026-07-21 and at least one train row.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-5.1.2-01",
+          "name": "Intercept logged-out personal center",
+          "actions_and_results": [
+            {
+              "When": "Activate My 12306.",
+              "Then": "Login opens with Email/Username/Mobile number, Password and LOGIN instead of authenticated personal-center content."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-5.1.2-02",
+          "name": "Enter authenticated personal center",
+          "actions_and_results": [
+            {
+              "When": "Return Home and activate My 12306.",
+              "Then": "Personal center menu contains Personal Center, Order center, Personal and Information management; Notice displays personal_center_user and its Notice image."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ-6.5",
+      "description": "\"Edit\"(role=button) within \"Security mailbox\"(role=region) opens the current address and \"New e-mail:\"(role=textbox) with Please enter a new email address., plus \"Confirm your password:\"(role=textbox) with Correct password input to modify personal information. \"Cancel\"(role=button) abandons the form, while \"Determine\"(role=button) rejects missing values with Please fill in the new email and password., incorrect password with Incorrect password., and malformed email with Invalid email address format. Valid submission shows Security mailbox updated successfully. Independent profile_mailbox_update_user starts at profile_mailbox_update_user@example.com with Password123! and may save profile_user_next@example.com without changing profile_user.",
+      "scenarios": [
+        {
+          "id": "SCN-REQ-6.5-01",
+          "name": "Persist security email",
+          "actions_and_results": [
+            {
+              "When": "Click Edit in Security mailbox, enter New e-mail: profile_user_next@example.com and Confirm your password: Password123!, click Determine and reload.",
+              "Then": "Security mailbox updated successfully. appears; the replacement email is displayed before and after reload."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-6.5-02",
+          "name": "Reject empty mailbox change",
+          "actions_and_results": [
+            {
+              "When": "Click Edit in Security mailbox, leave New e-mail: and Confirm your password: empty, click Determine and reload.",
+              "Then": "Please fill in the new email and password. appears; reload still displays profile_user@example.com."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-6.5-03",
+          "name": "Reject wrong mailbox password",
+          "actions_and_results": [
+            {
+              "When": "Click Edit in Security mailbox, enter New e-mail: profile_user_next@example.com and Confirm your password: WrongPassword123!, click Determine and reload.",
+              "Then": "Incorrect password. appears; reload still displays the original profile_user@example.com."
+            }
+          ]
+        },
+        {
+          "id": "SCN-REQ-6.5-04",
+          "name": "Reject invalid mailbox email",
+          "actions_and_results": [
+            {
+              "When": "Click Edit in Security mailbox, enter New e-mail: invalid-email and Confirm your password: Password123!, click Determine and reload.",
+              "Then": "Invalid email address format. appears; reload still displays profile_user@example.com."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

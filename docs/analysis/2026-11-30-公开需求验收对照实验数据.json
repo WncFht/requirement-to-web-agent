@@ -1,0 +1,456 @@
+{
+  "scope": "Local, manually selected mutation experiment; expectations cite public requirements. No official evaluator executed. Not a blinded model experiment.",
+  "public_checks": [
+    {
+      "id": "entry",
+      "source": [
+        "REQ-1.1"
+      ],
+      "depth": "entry"
+    },
+    {
+      "id": "banner-transition",
+      "source": [
+        "SCN-REQ-1.1-01"
+      ],
+      "depth": "journey"
+    },
+    {
+      "id": "sort-preserves-set",
+      "source": [
+        "SCN-REQ-3.5.1-01",
+        "REQ-3.1.2",
+        "REQ-3.1.3"
+      ],
+      "depth": "journey"
+    },
+    {
+      "id": "mailbox-rejects-password",
+      "source": [
+        "REQ-6.5"
+      ],
+      "depth": "journey"
+    },
+    {
+      "id": "mailbox-persists",
+      "source": [
+        "SCN-REQ-6.5-01",
+        "REQ-5.1.2"
+      ],
+      "depth": "journey"
+    },
+    {
+      "id": "strict-mailbox-leaf",
+      "source": [
+        "REQ-6.5"
+      ],
+      "depth": "over-specific-control"
+    }
+  ],
+  "rows": [
+    {
+      "variant": "original",
+      "kind": "baseline",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": false,
+      "generated_self_detected_failure": false,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "renamed-login",
+      "kind": "defect",
+      "entry_detected_failure": true,
+      "public_journeys_detected_failure": true,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "frozen-banner",
+      "kind": "defect",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": true,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "reversed-sort",
+      "kind": "defect",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": true,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "email-not-saved",
+      "kind": "defect",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": true,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "wrong-password-accepted",
+      "kind": "defect",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": true,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": true
+    },
+    {
+      "variant": "presentation-only",
+      "kind": "equivalent",
+      "entry_detected_failure": false,
+      "public_journeys_detected_failure": false,
+      "generated_self_detected_failure": true,
+      "strict_leaf_detected_failure": false
+    }
+  ],
+  "results": [
+    {
+      "variant": "original",
+      "kind": "baseline",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 66
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 105
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 389
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "passed",
+          "duration_ms": 506
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "passed",
+          "duration_ms": 513
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 2125,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\n"
+        }
+      ]
+    },
+    {
+      "variant": "renamed-login",
+      "kind": "defect",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "failed",
+          "duration_ms": 1857,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('link', { name: 'Login', exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('link', { name: 'Login', exact: true })\n"
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 97
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 396
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "failed",
+          "duration_ms": 1856,
+          "error": "locator.click: Timeout 1800ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Login', exact: true })\u001b[22m\n"
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "failed",
+          "duration_ms": 1856,
+          "error": "locator.click: Timeout 1800ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Login', exact: true })\u001b[22m\n"
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 1854,
+          "error": "locator.click: Timeout 1800ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Login', exact: true })\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "variant": "frozen-banner",
+      "kind": "defect",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 62
+        },
+        {
+          "id": "banner-transition",
+          "status": "failed",
+          "duration_ms": 1879,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Home banners', exact: true }).getByRole('img', { name: 'Banner 2', exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Home banners', exact: true }).getByRole('img', { name: 'Banner 2', exact: true })\n"
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 386
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "passed",
+          "duration_ms": 525
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "passed",
+          "duration_ms": 567
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 2127,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\n"
+        }
+      ]
+    },
+    {
+      "variant": "reversed-sort",
+      "kind": "defect",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 62
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 94
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "failed",
+          "duration_ms": 1281,
+          "error": "expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"K1003\",\n-   \"G1001\",\n    \"G1002\",\n+   \"G1001\",\n+   \"K1003\",\n  ]\n\nCall Log:\n- Timeout 1800ms exceeded while waiting on the predicate"
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "passed",
+          "duration_ms": 525
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "passed",
+          "duration_ms": 525
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 2139,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\n"
+        }
+      ]
+    },
+    {
+      "variant": "email-not-saved",
+      "kind": "defect",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 63
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 106
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 388
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "passed",
+          "duration_ms": 436
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "failed",
+          "duration_ms": 2298,
+          "error": "expect(locator).toContainText(expected) failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true })\nExpected substring: \"profile_user_next@example.com\"\nReceived string:    \"✉ Security mailboxEditCurrent email address: profile_mailbox_update_user@example.comSecurity mailbox updated successfully.\"\nTimeout: 1800ms\n\nCall log:\n  - Expect \"to.have.text\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true })\n    5 × locator resolved to <section role=\"region\" class=\"panel info-region\" aria-label=\"Security mailbox\">…</section>\n      - unexpected value \"✉ Security mailboxEditCurrent email address: profile_mailbox_update_user@example.comSecurity mailbox updated successfully.\"\n"
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 2134,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\n"
+        }
+      ]
+    },
+    {
+      "variant": "wrong-password-accepted",
+      "kind": "defect",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 66
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 89
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 383
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "failed",
+          "duration_ms": 2183,
+          "error": "expect(locator).toContainText(expected) failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true })\nExpected substring: \"Incorrect password.\"\nReceived string:    \"✉ Security mailboxEditCurrent email address: profile_user_next@example.comSecurity mailbox updated successfully.\"\nTimeout: 1800ms\n\nCall log:\n  - Expect \"to.have.text\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true })\n    2 × locator resolved to <section role=\"region\" class=\"panel info-region\" aria-label=\"Security mailbox\">…</section>\n      - unexpected value \"✉ Security mailboxCurrent email address: profile_mailbox_update_user@example.comNew e-mail:Confirm your password:CancelDetermine\"\n    3 × locator resolved to <section role=\"region\" class=\"panel info-region\" aria-label=\"Security mailbox\">…</section>\n      - unexpected value \"✉ Security mailboxEditCurrent email address: profile_user_next@example.comSecurity mailbox updated successfully.\"\n"
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "passed",
+          "duration_ms": 531
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "failed",
+          "duration_ms": 2125,
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Security mailbox', exact: true }).getByText('profile_mailbox_update_user@example.com', { exact: true })\n"
+        }
+      ]
+    },
+    {
+      "variant": "presentation-only",
+      "kind": "equivalent",
+      "checks": [
+        {
+          "id": "entry",
+          "status": "passed",
+          "duration_ms": 63
+        },
+        {
+          "id": "banner-transition",
+          "status": "passed",
+          "duration_ms": 108
+        },
+        {
+          "id": "sort-preserves-set",
+          "status": "passed",
+          "duration_ms": 421
+        },
+        {
+          "id": "mailbox-rejects-password",
+          "status": "passed",
+          "duration_ms": 544
+        },
+        {
+          "id": "mailbox-persists",
+          "status": "passed",
+          "duration_ms": 511
+        },
+        {
+          "id": "strict-mailbox-leaf",
+          "status": "passed",
+          "duration_ms": 327
+        }
+      ]
+    }
+  ],
+  "generated_self_checks": {
+    "ids": [
+      "SCN-REQ-1.1-01",
+      "SCN-REQ-3.5.1-01",
+      "SCN-REQ-6.5-01",
+      "SCN-REQ-6.5-03"
+    ],
+    "reports": [
+      {
+        "variant": "original",
+        "code": 0,
+        "cases": {
+          "SCN-REQ-1.1-01": "passed",
+          "SCN-REQ-3.5.1-01": "passed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      },
+      {
+        "variant": "renamed-login",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "failed",
+          "SCN-REQ-3.5.1-01": "passed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      },
+      {
+        "variant": "frozen-banner",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "failed",
+          "SCN-REQ-3.5.1-01": "passed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      },
+      {
+        "variant": "reversed-sort",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "passed",
+          "SCN-REQ-3.5.1-01": "failed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      },
+      {
+        "variant": "email-not-saved",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "passed",
+          "SCN-REQ-3.5.1-01": "passed",
+          "SCN-REQ-6.5-01": "failed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      },
+      {
+        "variant": "wrong-password-accepted",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "passed",
+          "SCN-REQ-3.5.1-01": "passed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "failed"
+        }
+      },
+      {
+        "variant": "presentation-only",
+        "code": 1,
+        "cases": {
+          "SCN-REQ-1.1-01": "passed",
+          "SCN-REQ-3.5.1-01": "failed",
+          "SCN-REQ-6.5-01": "passed",
+          "SCN-REQ-6.5-03": "passed"
+        }
+      }
+    ]
+  },
+  "probe_sha256": "5d53dc35dc326702efa978e683ae35c8872114a71c6ea4ebbea26fc776cba933"
+}
