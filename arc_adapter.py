@@ -232,7 +232,9 @@ references and complete required visual corrections before final full acceptance
 change only identified requirement gaps or defects; rerun affected checks and final acceptance
 for each application edit. Reserve time for integration and repair, not optional polishing.
 
-Recorded browser groups stop at the first TimeoutError so you can diagnose it immediately.
+Recorded browser groups stop at the first TimeoutError or exhausted Playwright assertion wait
+so you can diagnose it immediately. Even if an outer wrapper catches it, later scenarios in
+that process do not execute. Assertions without a timed wait still permit later cases.
 Later cases remain not_run. Repair the cause and rerun the affected group; do not treat
 unexecuted cases as passes or weaken the original action to bypass the timeout.
 
