@@ -100,6 +100,53 @@ const { scenario } = require(process.argv[1]);
     assert record['status'] == coverage['a']['status'] == 'passed'
 
 
+@pytest.mark.skipif(not shutil.which('node'), reason='Node required for scenario helper')
+def test_shared_setup_blocks_only_dependents_and_retries_in_new_process(tmp_path):
+    script = """
+const { scenario, prerequisite } = require(process.argv[1]);
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+let attempts = 0, ready = 0, assertions = 0;
+(async () => {
+  for (const id of ['first', 'dependent']) {
+    await scenario(id, async () => {
+      await prerequisite('orders/account-a', async () => {
+        attempts++;
+        if (!fs.existsSync('repaired')) throw new Error('orders entry unavailable');
+      });
+      assertions++;
+    });
+  }
+  await scenario('business-failure', async () => {
+    await prerequisite('profile/account-a', async () => { ready++; });
+    assert.equal(1, 2);
+  });
+  await scenario('independent', async () => {
+    await prerequisite('profile/account-a', async () => { ready++; });
+  });
+  assert.equal(ready, 2); // Never cache success across separate sessions.
+  const repaired = fs.existsSync('repaired');
+  assert.equal(attempts, repaired ? 2 : 1);
+  assert.equal(assertions, repaired ? 2 : 0);
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+    cases = ['first', 'dependent', 'business-failure', 'independent']
+    for repaired in (False, True):
+        if repaired:
+            (tmp_path / 'repaired').touch()
+        result, record, coverage = run_cases(tmp_path, cases,
+                                            [shutil.which('node'), '-e', script, str(HELPER)])
+        assert result.returncode == 1
+        assert {k: v['status'] for k, v in coverage.items()} == {
+            'first': 'passed' if repaired else 'blocked',
+            'dependent': 'passed' if repaired else 'blocked',
+            'business-failure': 'failed', 'independent': 'passed',
+        }
+        if not repaired:
+            assert 'orders entry unavailable' in coverage['dependent']['error']
+        assert not record.get('event_errors')
+
+
 @pytest.mark.skipif(not shutil.which('node'), reason='Node required for disposable app')
 def test_fresh_app_repeats_case_without_business_state_or_live_database(tmp_path, monkeypatch):
     import urllib.error

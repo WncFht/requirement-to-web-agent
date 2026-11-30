@@ -217,7 +217,12 @@ passed from the requirement list or a suite's exit code.
 
 Implement related UI, business rules and persistence together. Before running a dependent
 browser group, check its shared navigation, session and form roles/labels with condition-based
-assertions. If a shared prerequisite fails, report affected cases as blocked and repair it
+assertions. Wrap reusable GIVEN-only navigation/setup in `prerequisite('stable-entry-key',
+async () => { /* original entry assertions */ })` from `scripts/scenario.cjs`.
+It remembers a setup failure for this command and blocks dependent calls without repeating
+the timeout; successful setup still executes for every fresh session. Keys must distinguish
+entry paths and identity-dependent setup. Keep required WHEN actions and THEN assertions outside this wrapper.
+If a shared prerequisite fails, report affected cases as blocked and repair it
 once instead of paying the same timeout in every case. Continue independent cases; blocked
 cases are not passes and must execute after repair. Do not shorten waits to conceal slow or
 incorrect behavior.

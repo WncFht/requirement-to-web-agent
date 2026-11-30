@@ -1,5 +1,24 @@
 // Run assertions inside the check runner; emit evidence only for executed cases.
 const { appendFileSync } = require('node:fs');
+const blockedPrerequisites = new Map();
+const prerequisiteFailure = Symbol('prerequisite failure');
+
+// Recheck successful setup for each fresh session; remember only failures in this process.
+async function prerequisite(name, setup) {
+  if (typeof name !== 'string' || !name.trim() || typeof setup !== 'function') {
+    throw new TypeError('prerequisite requires a stable name and an async setup callback');
+  }
+  if (!blockedPrerequisites.has(name)) {
+    try {
+      return await setup();
+    } catch (error) {
+      const blocked = new Error(`Shared prerequisite "${name}" failed; repair it and rerun this group.\n${error?.stack || error}`);
+      blocked[prerequisiteFailure] = true;
+      blockedPrerequisites.set(name, blocked);
+    }
+  }
+  throw blockedPrerequisites.get(name);
+}
 
 async function scenario(id, run, setup) {
   const path = process.env.ARC_CHECK_RESULTS;
@@ -12,7 +31,7 @@ async function scenario(id, run, setup) {
     phase = 'assertions';
     await run();
   } catch (error) {
-    const status = phase === 'setup' ? 'blocked' : 'failed';
+    const status = phase === 'setup' || error?.[prerequisiteFailure] ? 'blocked' : 'failed';
     emit(status, String(error?.stack || error));
     console.error(`${status.toUpperCase()} ${id}`, error);
     process.exitCode = 1;
@@ -22,4 +41,4 @@ async function scenario(id, run, setup) {
   console.log(`PASS ${id}`);
 }
 
-module.exports = { scenario };
+module.exports = { scenario, prerequisite };

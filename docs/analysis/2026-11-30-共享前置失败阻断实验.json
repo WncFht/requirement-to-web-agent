@@ -1,0 +1,49 @@
+{
+  "source_run": "b873b3db5d65",
+  "scope": "Local archived agent self-checks; no evaluator tests; not a paid end-to-end result",
+  "timeout_ms": 1500,
+  "variants": [
+    {
+      "variant": "broken-plain",
+      "seconds": 10.076,
+      "exit_code": 1,
+      "entry_attempts": 5,
+      "statuses": {
+        "SCN-REQ-8.2-01": "failed",
+        "SCN-REQ-8.3-01": "failed",
+        "SCN-REQ-8.3-02": "failed",
+        "SCN-REQ-8.3-03": "failed",
+        "SCN-REQ-8.4-01": "failed",
+        "SCN-REQ-2.1-01": "passed"
+      }
+    },
+    {
+      "variant": "broken-gated",
+      "seconds": 3.026,
+      "exit_code": 1,
+      "entry_attempts": 1,
+      "statuses": {
+        "SCN-REQ-8.2-01": "blocked",
+        "SCN-REQ-8.3-01": "blocked",
+        "SCN-REQ-8.3-02": "blocked",
+        "SCN-REQ-8.3-03": "blocked",
+        "SCN-REQ-8.4-01": "blocked",
+        "SCN-REQ-2.1-01": "passed"
+      }
+    },
+    {
+      "variant": "fixed-gated",
+      "seconds": 2.109,
+      "exit_code": 0,
+      "entry_attempts": 5,
+      "statuses": {
+        "SCN-REQ-8.2-01": "passed",
+        "SCN-REQ-8.3-01": "passed",
+        "SCN-REQ-8.3-02": "passed",
+        "SCN-REQ-8.3-03": "passed",
+        "SCN-REQ-8.4-01": "passed",
+        "SCN-REQ-2.1-01": "passed"
+      }
+    }
+  ]
+}
