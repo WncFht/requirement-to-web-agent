@@ -41,3 +41,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 2/10 轮现已上传：experiment/ablation-02-matcher-only，fc1c3c8，run 120c78b037b7，submission 284087faf448；总条目已用 4/12，新增十轮已用 2/10。只增加 matcherResult.timeout 识别，不加 latch，不改 prompt 与 runner。72 项回归及真实浏览器有/无外层捕获对照均完成；托管 hook 已启动。不要重复上传。完成后分析费用、正式质量、实际超时类型及包装器，考虑结束这两项等待机制拆分，下一版优先从当前最佳父版本验证独立的公共需求/导航语义审查，先有能检出损坏的局部实验再付费；不得使用官方选择器作为通用 agent 输入。不要因局部机制生效而自动推广正式质量退步的分支。
 
 第 2/10 轮 fc1c3c8 / 120c78b037b7 已分析：正式 84/152，1312.90 秒，实扣 0.950493 CNY，77/77 唯一匹配；固定历史测试本地重放也为 84，比 c91283c 有 8 项改善、6 项退步。暂定当前循环最佳改为 fc1c3c8，历史最高仍为 89。详见 docs/analysis/2026-12-01-消融02断言等待与入口契约实验.md。下一轮 c78ab2a 在该父版本上只增加公开需求入口契约 helper 与采用说明，72 项回归和真实 Chromium 十例对照通过。helper 不等于独立自然语言验收，必须核对实际采用和期待漂移。
+
+第 3/10 轮已上传：experiment/ablation-03-entry-contracts，c78ab2a，run e077c276ce78，submission 1075b5e4cd7c。总条目已用 5/12，新增十轮已用 3/10。launchd 服务 local.arcbench.watch.e077c276ce78 正在运行；完成事件立即回调，独立二十分钟保底检查。运行期间不额外查询状态、日志或轨迹。完成后先分析真实契约文件、checkControls 是否调用、source 引用与实现/期待的修改顺序，比较共享入口失败、正式得分和费用；未采用或无改善也必须如实记录，再决定第 4/10 轮。不得重复上传。
