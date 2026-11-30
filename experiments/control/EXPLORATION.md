@@ -49,3 +49,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 4/10 轮已上传：experiment/ablation-04-submit-review，e1a5773，run ac821943808d，submission 0d909b8308c8。总条目已用 6/12，新增十轮已用 4/10。托管服务 local.arcbench.watch.ac821943808d 已启动，完成事件立即回调并保留独立 20 分钟检查；运行期间不额外访问状态、日志或轨迹。完成后核对 .arc_adapter/source-review-request.json、首次提交是否收到反馈、后续命令是否实际查原文/调用 helper、source-review.md 是否有代码证据，以及重提次数、正式质量和费用。不要重复上传；分析后再决定第 5/10 轮。
 
 第 4/10 轮 e1a5773 / ac821943808d 已分析：正式和固定重放均 48/152，1386.46 秒，实扣 1.131582 CNY，89/89 唯一匹配。审查真正触发一次，并促使 helper 执行；仅执行登记 34 场景，质量下降，不能累积此改动。80 个历史测试失败先停在 Log in，而公开需求明确组合文案；禁止把官方名称注入通用 agent。当前暂定最佳仍 c78ab2a / 94。第 5/10 轮从 c78ab2a 只补通用导航角色说明：目的地 anchor 在浮层内保持 link，不因视觉菜单而一律改 menuitem；具体控件的显式源角色优先。真实浏览器移除 role 覆盖后 link 恢复、href 导航保留，72 回归通过。详情 docs/analysis/2026-12-01-消融04提交审查与导航角色.md。
+
+第 5/10 轮已上传：experiment/ablation-05-native-links，608994a，run 26db8cd65528，submission 278578c83e0e。总条目已用 7/12，新增十轮已用 5/10。托管服务 local.arcbench.watch.26db8cd65528 已运行，完成事件即时回调且有独立二十分钟兜底。运行期间不另查状态、日志或轨迹。完成后检查目的地 anchor 实际角色、具体显式角色保留情况、契约采用和正式结果；按归档比较再决定第 6/10 轮，不重复上传。当前候选最佳仍 c78ab2a 正式 94/152。

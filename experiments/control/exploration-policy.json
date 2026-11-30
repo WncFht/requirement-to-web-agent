@@ -113,13 +113,24 @@
       "meter_matched_calls": 89,
       "self_check_final_passed": 34,
       "mechanism_observation": "First submit at message 210 receives one review; helper truly executed at 216 and 222. Final submit 273, 34 executed scenarios, no FINALIZE. Fixed historical replay 48 with 10 gains/56 losses over c78ab2a. 80 failures stop at historical Log in versus public combined label: preserve conflict, never inject official selector. Native menuitem override independently proven to hide link semantics. Do not attribute whole quality decline to review."
+    },
+    {
+      "commit": "608994a24cd7ac92551870818f1e6ffcc477faff",
+      "branch": "experiment/ablation-05-native-links",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-05-native-links",
+      "source_sha256": "edb6b9f0aadf9ea2e722b8d76bf6ad703dc46e910114294f472da5fc483fdc44",
+      "hypothesis": "New authorization version 5/10: return to best c78ab2a (formal 94), exclude submit-review factor; change only the existing prompt semantics paragraph to clarify that visual dropdowns do not require ARIA menu/menuitem, native destination anchors retain link semantics inside popovers, and explicit source roles for specific controls take precedence. No business names or official selectors injected. Actual archived-app Chromium probe proves removing role override restores link accessibility while preserving href navigation; 72 regressions passed. Inspect actual adoption, remaining shared entry failures, formal quality, time and uniquely matched billed cost. Preserve documented public combined-login versus historical-test exact-label conflict; never fix it by leaking official selectors.",
+      "created_at": "2026-11-30T23:00:09.948646+00:00",
+      "status": "started",
+      "run_id": "26db8cd65528",
+      "submission_id": "278578c83e0e"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "preparing_next_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
