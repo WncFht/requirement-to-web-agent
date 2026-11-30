@@ -131,13 +131,24 @@
       "meter_matched_calls": 76,
       "self_check_final_passed": 152,
       "mechanism_observation": "Account destinations remain button role=menuitem despite the prompt; tests follow menuitem. Contracts written late at message 154, helper never called. Fixed historical replay equals formal 86, 30 gains/38 losses vs c78ab2a. Stale Node PID/EADDRINUSE caused avoidable probes. Keep c78ab2a as provisional best; next isolate adapter-generated literal source-role index."
+    },
+    {
+      "commit": "cff0cfd21d71b6e083f6e487dd2566ec295bc313",
+      "branch": "experiment/ablation-06-source-inventory",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-06-source-inventory",
+      "source_sha256": "1bdd9fcbaf427aca824ad918a9015bce3972ff6b961bdceda7f736029278c67a",
+      "hypothesis": "New authorization version 6/10: return to best c78ab2a (94), exclude submit-review and extra native-role reminder. Add only a mechanically generated literal public-role source inventory before generation plus its usage notice: preserve requirement IDs, ancestry, exact quoted declarations, role/name, and parameterized names in .arc_adapter/public-controls.json. Never infer current page, emit passes, alter source YAML, merge cross-state roles, or supply official tests. Current public source probe yields 416 declarations across 95 nodes, every quote verified, 75 regressions pass. Inspect whether agent reads inventory before implementation, grounds expectations in original source, and fixes shared semantics; compare formal score/time/uniquely matched cost without claiming index presence equals independent acceptance.",
+      "created_at": "2026-11-30T23:40:00.317298+00:00",
+      "status": "started",
+      "run_id": "5b93b15410bf",
+      "submission_id": "ee070a02ceac"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "preparing_next_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",

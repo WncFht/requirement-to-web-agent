@@ -53,3 +53,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 5/10 轮已上传：experiment/ablation-05-native-links，608994a，run 26db8cd65528，submission 278578c83e0e。总条目已用 7/12，新增十轮已用 5/10。托管服务 local.arcbench.watch.26db8cd65528 已运行，完成事件即时回调且有独立二十分钟兜底。运行期间不另查状态、日志或轨迹。完成后检查目的地 anchor 实际角色、具体显式角色保留情况、契约采用和正式结果；按归档比较再决定第 6/10 轮，不重复上传。当前候选最佳仍 c78ab2a 正式 94/152。
 
 第 5/10 轮 608994a / 26db8cd65528 已分析：正式及固定重放 86/152，1396.50 秒，实扣 0.958476 CNY，76/76 唯一匹配。账户目的地仍 button role=menuitem，说明未实际落实，helper 仍未调用；自测 152 过不能证明语义。保留 c78ab2a / 94 为最佳。第 6/10 轮从该父版只加适配器预生成公开源声明索引，含来源/祖先/原文/参数化标记，提示实现前查阅，不猜页面、不生成独立验收、不改原 YAML。当前源提取 416 项/95 来源，原文逐项核对通过，75 回归通过。详情 docs/analysis/2026-12-01-消融05导航说明与源声明索引.md。
+
+第 6/10 轮已上传：experiment/ablation-06-source-inventory，cff0cfd，run 5b93b15410bf，submission ee070a02ceac。总条目已用 8/12，新增十轮已用 6/10。托管服务 local.arcbench.watch.5b93b15410bf 正在运行；完成事件回调与独立二十分钟检查已登记。运行期间不另查状态、日志或轨迹。完成后检查 public-controls.json 是否与源匹配、agent 是否及何时读取，契约期待是否保真、真实公共旅程和正式分数、费用；再决定第 7/10 轮，不重复上传。最佳仍为 c78ab2a 正式 94。
