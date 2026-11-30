@@ -1,0 +1,27 @@
+# 自主实验执行约定
+
+用户授权独立分支探索、修改后付费验证并最终选择最佳版本，同时要求执行期间不持续访问平台，改为完成事件触发后续程序。exploration-policy.json 记录硬性实验次数上限和已创建运行，任何付费写入之前先读取、之后立即写入返回的 submission/run ID。写请求不自动重试。
+
+## 当前状态
+
+原始主分支为 experiment/mini6-bash，最新可比上传版本 ec96224，运行 24aa4a4791ba，提交 5c374af7f102。当前基础设施分支为 experiment/completion-hooks，不改变 agent 生成行为。上传版本的源指纹为 e2d1e34612c893773ca3e0fba85ed93aa6925e331f12a60b4b5f994efeef0abb，远端已验证匹配。需求与上一运行逐字相同。
+
+已准备 experiment/stop-repeated-timeouts，worktree 为 /Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/stop-repeated-timeouts，提交 c91283c。71 项回归通过。它通过运行器启用首个 TimeoutError 记录后重新抛出，让测试组返回 agent 修复；后续未执行场景保留 not_run，普通断言失败仍允许后续场景继续。假设是减少共享坏入口重复等待，为业务修复留下时间；风险是超时不一定共享，并可能减少独立场景的探索，应对照轨迹验证。
+
+当前运行已观察到首个登录改成 link 后，测试 helper 仍找 button，整组耗时 257.4 秒；后续批量更新 UI 后，旧 menuitem 断言又耗时 126.2 秒。这些是正式生成轨迹中的现象，不代表最终分数。必须读取完成归档再判断。
+
+另一个候选方向是独立语义审查：从公开需求先确定前置身份、动作、否定后的状态、刷新持久性和继承时钟，再检查生成应用与自测是否忠实。不要直接堆 prompt 或强制 ID 100%；不要用扫描到断言字符串数量当语义证据。如实现模型审查，限定次数、时间和费用，将调用纳入审计并先做可检出故意损坏的本地实验。根据第一轮结果决定是否需要该分支，未验证前不承诺收益。
+
+## 完成后继续
+
+1. 读取回调目录的 run.json、artifact/.arc_adapter/trajectory.json、calls.jsonl、run_summary.json、acceptance.json、artifact/.agent/checks.jsonl 和测试代码。遍历全部工具动作和实际结果，复核缺口、错误诊断、修改断言/实现、最终提交及剩余预算。不要只依赖模型对自己工作的文字总结。
+2. 与 results/0dd1d59/runs/28111e205188 比较正式分数、生成时间、请求次数、API 错误、总/缓存 token、真实业务断言、重复等待、提交反馈、是否进入 FINALIZE。预算收尾保护与质量分开判断。单样本随机性限制因果结论。
+3. 原始 baseline 正式 60/152；此前正常基线 0bc1c7855707 为 77/152；历史更早 4dcaa54 的 a7d6b0695873 为 89/152。113/152 是诊断副本本地成绩，永远不列为候选正式成绩。若需要本地重放，固定历史测试 e59696b，只在分析目录运行。
+4. 计量站使用项目 .env 中 OPENAI_API_KEY，禁止打印或入库。参考 results/0dd1d59/match_meter.py，按 input/output/cached token 三元组和时间窗口逐条唯一匹配；无法匹配则明确未知，不把平台费用除二估算。
+5. 按策略剩余次数选择一个干净分支，运行相关检查并提交、打包验证，使用 arcbench_mcp 的 ArcBenchClient 提交，凭证在内存读取。先记录意图，返回后立即持久化 ID，避免重复付费。
+6. 用 wait_run.py 启动一个脱离终端的 SSE 监听器，--on-complete 指向 resume_exploration.py，传同一 root_thread。事件流只观察生命周期，完成后 collect_run.py 下载一次，再由 codex exec resume 唤醒当前任务。无需每分钟查看。暂停期间保留 PID、事件游标、终态与回调回执。
+7. 完成两轮新增实验后选择最佳正式分数版本；分数相近再比较耗时、实际费用、独立验证和运行稳定性。保存每个分支，建立清楚的 winner 引用，说明是否跨任务验证、单样本局限和未解决的上游需求/测试契约。没有改善就选旧版本并明确实验未成功，不制造赢家。
+
+## 运行环境
+
+MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/bin/python 和 PYTHONPATH 使用 api.ArcBenchClient、meter.query_meter，不打印 Cookie/key。站点账号已确认 xxjellyfish。源项目 .env 供模型推理凭证。node@22 位于 /opt/homebrew/opt/node@22/bin。Python 3.15 不适合当前测试依赖；完整测试使用 uv run --python /opt/homebrew/bin/python3.14 加测试所需依赖，旧记录可查工作区历史。docs/analysis 内已有具体轨迹分析。结果目录 results 已忽略，文档和程序需要正常提交。

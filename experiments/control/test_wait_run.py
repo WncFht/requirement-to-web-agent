@@ -106,3 +106,17 @@ def test_multiline_data_and_heartbeat_frames():
     events = list(module.sse_events([': connected', '', 'event: test', 'data: first',
                                     'data: second', 'id: 4', '']))
     assert events == [{'event': 'test', 'id': '4', 'data': 'first\nsecond'}]
+
+
+def test_replay_snapshots_do_not_cause_repeated_status_reads(tmp_path):
+    def snapshot(version):
+        lines = frame(version)
+        lines[1] = lines[1].replace('"version":', '"reason": "replay_snapshot", "version":')
+        return lines
+
+    client = Client([{'status': 'RUNNING'}, {'status': 'PASSED'}])
+    lines = snapshot(1) + snapshot(2) + snapshot(3) + frame(4)
+    result = module.wait(client, 'test', tmp_path,
+                         stream=lambda *args, **kwargs: Response(lines))
+    assert client.reads == 2
+    assert result['status'] == 'PASSED'

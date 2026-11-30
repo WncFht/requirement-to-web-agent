@@ -1,0 +1,26 @@
+{
+  "authorized_by_user": true,
+  "root_thread": "01a22b63-7428-7a50-9d5f-c2b5abadfcfb",
+  "baseline_run": "28111e205188",
+  "current_run": "24aa4a4791ba",
+  "current_submission": "5c374af7f102",
+  "task": "arc-bench-web--ctrip",
+  "competition": "arc-bench-web",
+  "additional_paid_run_limit": 2,
+  "additional_paid_runs": [],
+  "model": "deepseek-flash",
+  "reasoning_effort": "low",
+  "max_seconds": 3600,
+  "max_steps": 250,
+  "status": "waiting_for_current_run",
+  "constraints": [
+    "Separate branch/worktree and clean committed snapshot for each hypothesis",
+    "No paid request retries; recover IDs and query only to resolve ambiguous writes",
+    "No timer-based remote status, log, source or trajectory polling during execution",
+    "SSE lifecycle signals may trigger status reads; ignore replay snapshots after initial sync",
+    "No official test code, expected selectors or fixture-specific patches in the submitted agent",
+    "Download, analyze, and uniquely match meter charges only after completion",
+    "Never select a version based on self-check count alone",
+    "Stop after two additional paid runs and publish the best observed version with limitations"
+  ]
+}

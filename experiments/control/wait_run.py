@@ -84,7 +84,16 @@ def wait(client, run_id, folder, callback=(), *, stream=None, pause=time.sleep):
                             continue
                         # Save only after any required status read succeeds; a
                         # transient GET failure must not lose a terminal event.
-                        if needs_status(event):
+                        # Trace replay snapshots also request a UI refresh, but
+                        # they are not lifecycle transitions. Read the initial
+                        # snapshot once so an already completed run is caught.
+                        check_state = needs_status(event) and (
+                            payload.get('reason') != 'replay_snapshot' or status_reads == 0
+                        )
+                        with (folder / 'completion-events.jsonl').open('a') as log:
+                            log.write(json.dumps({'version': version, 'reason': payload.get('reason'),
+                                                  'read_state': check_state}) + '\n')
+                        if check_state:
                             run = client.call('run', {'id': run_id, 'include_tests': True})
                             status_reads += 1
                             save(folder / 'run.json', run)
