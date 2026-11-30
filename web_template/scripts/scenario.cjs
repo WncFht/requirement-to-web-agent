@@ -37,7 +37,10 @@ async function scenario(id, run, setup) {
     process.exitCode = 1;
     // Return control for repair instead of repeating a browser timeout in every
     // dependent case. The runner leaves all unexecuted cases not_run.
-    if (process.env.ARC_STOP_ON_TIMEOUT === '1' && error?.name === 'TimeoutError') throw error;
+    const assertionTimeout = error?.matcherResult?.timeout;
+    const timedOut = error?.name === 'TimeoutError' ||
+      (Number.isFinite(assertionTimeout) && assertionTimeout > 0);
+    if (process.env.ARC_STOP_ON_TIMEOUT === '1' && timedOut) throw error;
     return;
   }
   emit('passed');

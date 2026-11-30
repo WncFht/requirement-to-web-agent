@@ -128,7 +128,8 @@ const { scenario } = require(process.argv[1]);
 
 
 @pytest.mark.skipif(not shutil.which('node'), reason='Node required for scenario helper')
-def test_timeout_returns_for_repair_without_repeating_or_certifying_later_cases(tmp_path):
+@pytest.mark.parametrize("failure", ["error.name = 'TimeoutError';", "error.matcherResult = {timeout: 6000};"])
+def test_timeout_returns_for_repair_without_repeating_or_certifying_later_cases(tmp_path, failure):
     script = """
 const { scenario } = require(process.argv[1]);
 const fs = require('node:fs');
@@ -136,13 +137,14 @@ const fs = require('node:fs');
   try {
     await scenario('timeout', async () => {
       const error = new Error('public entry unavailable');
-      error.name = 'TimeoutError';
+      INJECT_FAILURE
       throw error;
     });
     await scenario('later', async () => { fs.writeFileSync('unexpected-later', 'ran'); });
   } finally { fs.writeFileSync('cleanup', 'ran'); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
 """
+    script = script.replace("INJECT_FAILURE", failure)
     result, record, coverage = run_cases(tmp_path, ['timeout', 'later'],
                                          [shutil.which('node'), '-e', script, str(HELPER)])
     assert result.returncode == 1
