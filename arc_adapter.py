@@ -651,6 +651,8 @@ def run_agent(
         "run_seconds": round(time.monotonic() - start, 2),
         "llm_calls": agent.n_calls,
         "independent_acceptance": acceptance_report["counts"],
+        "independent_coverage": acceptance_report["independent_coverage"],
+        "self_check_counts": acceptance_report["self_check_counts"],
         "model_http_attempts": len(records),
         **_token_totals(records),
         # Model pricing estimates are not confirmed actual API charges.

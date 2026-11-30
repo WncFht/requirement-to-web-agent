@@ -98,6 +98,7 @@ class Acceptance:
         self.folder = cwd / ".arc_adapter"
         self.attempts = []
         self.results = {}
+        self.feedback_given = False
 
     def report(self, executed=None):
         results = {}
@@ -110,7 +111,14 @@ class Acceptance:
         counts = {status: sum(item["status"] == status for item in results.values())
                   for status in ("passed", "failed", "blocked", "not_run")}
         self_checks = self.read_self_checks()
-        report = {"counts": counts, "scenarios": results, "self_checks": self_checks, "attempts": self.attempts}
+        self_counts = {status: sum(item["status"] == status for item in self_checks.values())
+                       for status in ("passed", "failed", "blocked", "not_run")}
+        supported = sum(bool(rules) for rules in self.cases.values())
+        report = {"counts": counts, "scenarios": results, "self_checks": self_checks,
+                  "self_check_counts": self_counts,
+                  "independent_coverage": {"total": len(self.cases), "supported": supported,
+                                           "unsupported": len(self.cases) - supported},
+                  "attempts": self.attempts}
         write_json(self.folder / "acceptance.json", report)
         return report
 
@@ -185,16 +193,28 @@ class Acceptance:
         if not self.cases or self.deadline - time.monotonic() < 10:
             return None
         report = self.verify()
-        if len(self.attempts) != 1:
+        if self.feedback_given:
             return None
-        build_failed = report["attempts"][0]["build_exit_code"] != 0
+        build_failed = bool(self.attempts and self.attempts[-1]["build_exit_code"] != 0)
         failures = [f"{key}: {item.get('error', '')[:750]}" for key, item in report["scenarios"].items()
                     if item["status"] == "failed" or (build_failed and item["status"] == "blocked")]
+        incomplete = [(key, item["status"]) for key, item in report["self_checks"].items()
+                      if item["status"] != "passed"]
+        if incomplete:
+            failures.insert(0,
+                f"Self-check coverage: {report['self_check_counts']['passed']}/{len(self.cases)} "
+                "required scenarios passed. Execute missing/blocked cases and repair failures; "
+                "record actual assertions through scripts/run_check.py --case ID -- COMMAND. "
+                "Do not mark cases passed without executing them. Examples: "
+                + ", ".join(f"{key} ({status})" for key, status in incomplete[:5])
+            )
         if failures and self.deadline - time.monotonic() >= 10:
+            self.feedback_given = True
             return (
-                "Mechanical browser checks found failures in the current build. Review "
-                ".arc_adapter/acceptance.json and the acceptance log, fix the earliest shared cause, "
-                "then submit again. The next submission retains any remaining failures.\n"
+                "Submission checks found incomplete self-check coverage or browser failures. Review "
+                ".arc_adapter/acceptance.json and the referenced check logs, repair the earliest shared cause, "
+                "then submit again. This feedback is returned once; the next submission retains "
+                "any remaining gaps. Self-check passes do not establish independent acceptance.\n"
                 + "\n".join(dict.fromkeys(failures[:5]))
             )
         return None
