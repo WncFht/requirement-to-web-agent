@@ -33,6 +33,8 @@ def main():
             raise RuntimeError('Authorized paid experiment limit reached')
         if any(row['status'] == 'intent' for row in history):
             raise RuntimeError('Unresolved submission intent: inspect server state before proceeding')
+        if any(row['status'] == 'started' for row in history):
+            raise RuntimeError('Serial experiments require analyzing the previous run before submission')
         source = args.source.resolve()
         sys.path.insert(0, str(source))
         spec = importlib.util.spec_from_file_location('experiment_package', source / 'scripts/package_agent.py')

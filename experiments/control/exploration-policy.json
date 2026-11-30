@@ -6,7 +6,7 @@
   "current_submission": "e7e8c438f212",
   "task": "arc-bench-web--ctrip",
   "competition": "arc-bench-web",
-  "additional_paid_run_limit": 2,
+  "additional_paid_run_limit": 12,
   "additional_paid_runs": [
     {
       "commit": "c91283c47e70c7a908a27e3bc240b70a96a65536",
@@ -31,16 +31,21 @@
       "source_sha256": "9a46646b1b408b1884f465b57df4a9932fe5ff7d8c42ef6eebbc3b636946768b",
       "hypothesis": "Close the two observed stop-on-timeout loopholes: recognize exhausted Playwright matcher waits and latch the interruption across generated wrappers that swallow rethrows. Preserve later cases as not_run, continue non-wait assertion failures, and compare formal score, repair behavior, time and uniquely matched billed cost against c91283c.",
       "created_at": "2026-11-30T19:17:36.400071+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "2ff5028ff592",
-      "submission_id": "ba591b4ab0d3"
+      "submission_id": "ba591b4ab0d3",
+      "passed_count": 78,
+      "failed_count": 74,
+      "agent_seconds": 1522.28,
+      "meter_cny": "1.071804",
+      "meter_matched_calls": 72
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "preparing_serial_ablation",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -49,8 +54,23 @@
     "No official test code, expected selectors or fixture-specific patches in the submitted agent",
     "Download, analyze, and uniquely match meter charges only after completion",
     "Never select a version based on self-check count alone",
-    "Stop after two additional paid runs and publish the best observed version with limitations",
+    "Latest explicit authorization: two prior runs plus ten more versions, at most twelve entries total; serial execution, analyze each before next upload",
     "Use existing Codex app-server turn/start with durable wakeup reconciliation; never spawn a competing local thread writer",
     "Independent watchdog deadline is never postponed by lifecycle events; launchd restarts crashes; failed callbacks remain pending"
-  ]
+  ],
+  "authorization_extension": {
+    "date": "2026-12-01",
+    "additional_versions": 10,
+    "completed_before_extension": 2,
+    "instruction": "用户新增授权：再做 10 个版本，串行、逐步消融，最终选最好版本。"
+  },
+  "provisional_best": {
+    "current_loop_commit": "c91283c47e70c7a908a27e3bc240b70a96a65536",
+    "current_loop_run": "dd1367dc85a0",
+    "current_loop_passed": 82,
+    "historical_ctrip_commit": "4dcaa54f2670823bc5535d9bc05a96a5574b8972",
+    "historical_ctrip_run": "a7d6b0695873",
+    "historical_ctrip_passed": 89,
+    "final": false
+  }
 }
