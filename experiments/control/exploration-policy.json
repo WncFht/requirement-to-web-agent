@@ -23,13 +23,24 @@
       "agent_seconds": 2089.4,
       "meter_cny": "0.833057",
       "meter_matched_calls": 61
+    },
+    {
+      "commit": "b87d3dfb044948833702df34e2a14eb979301edb",
+      "branch": "experiment/stop-assertion-waits",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/stop-assertion-waits",
+      "source_sha256": "9a46646b1b408b1884f465b57df4a9932fe5ff7d8c42ef6eebbc3b636946768b",
+      "hypothesis": "Close the two observed stop-on-timeout loopholes: recognize exhausted Playwright matcher waits and latch the interruption across generated wrappers that swallow rethrows. Preserve later cases as not_run, continue non-wait assertion failures, and compare formal score, repair behavior, time and uniquely matched billed cost against c91283c.",
+      "created_at": "2026-11-30T19:17:36.400071+00:00",
+      "status": "started",
+      "run_id": "2ff5028ff592",
+      "submission_id": "ba591b4ab0d3"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "preparing_final_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",

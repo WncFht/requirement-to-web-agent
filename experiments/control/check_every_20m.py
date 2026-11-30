@@ -24,9 +24,14 @@ def tick(client, run_id, folder, callback, *, trigger='20-minute-hook'):
     else:
         run = client.call('run', {'id': run_id, 'include_tests': True})
         save(folder / 'run.json', run)
+        schedule_path = folder / 'scheduled-check.json'
+        previous = json.loads(schedule_path.read_text()) if schedule_path.exists() else {}
+        next_check = previous.get('next_check_at', 0)
+        if trigger != 'lifecycle-event' or next_check <= time.time():
+            next_check = time.time() + INTERVAL
         save(folder / 'scheduled-check.json', {'run_id': run_id, 'status': run['status'],
                                               'checked_at': time.time(),
-                                              'next_check_at': time.time() + INTERVAL})
+                                              'next_check_at': next_check})
         print(json.dumps({'run_id': run_id, 'status': run['status'], 'interval_seconds': INTERVAL}), flush=True)
         if not finished(run):
             return False

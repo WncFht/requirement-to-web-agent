@@ -40,6 +40,7 @@ def test_log_and_replay_events_do_not_trigger_status_queries():
 
     assert not watch_run.lifecycle_event(event('replay_snapshot', True))
     assert not watch_run.lifecycle_event(event('runner_events', False))
+    assert not watch_run.lifecycle_event(event('steps_updated', True))
     assert watch_run.lifecycle_event(event('run_completed', True))
 
 

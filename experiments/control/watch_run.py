@@ -18,11 +18,16 @@ def lifecycle_event(frame):
     if frame.get('event') != 'submission-update':
         return False
     data = json.loads(frame['data'])
-    return bool(data.get('refresh', {}).get('submission')) and data.get('reason') != 'replay_snapshot'
+    # Upstream also refreshes the submission on every agent step. These are
+    # progress notifications, not lifecycle changes; do not turn them into polls.
+    return bool(data.get('refresh', {}).get('submission')) and data.get('reason') not in {
+        'replay_snapshot', 'steps_updated', 'runner_events',
+    }
 
 
 def listen(client, run_id, signals, stop):
     version = 0
+    seen_reasons = set()
     while not stop.is_set():
         try:
             with client._http.stream(
@@ -36,6 +41,11 @@ def listen(client, run_id, signals, stop):
                     if event.get('event') != 'submission-update':
                         continue
                     data = json.loads(event['data'])
+                    reason = data.get('reason')
+                    if reason not in seen_reasons:
+                        seen_reasons.add(reason)
+                        print(json.dumps({'event': 'stream_reason', 'reason': reason,
+                                          'keys': sorted(data), 'refresh': data.get('refresh')}), flush=True)
                     version = max(version, int(data.get('version', 0)))
                     if lifecycle_event(event):
                         try:
