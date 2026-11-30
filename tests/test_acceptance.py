@@ -1,66 +1,56 @@
 import json
 import time
-from types import SimpleNamespace
 
-from scripts.acceptance import (
-    Acceptance,
-    collect_scenarios,
-    plan_acceptance,
-    validate_plan,
-)
+from scripts.acceptance import Acceptance, collect_checks
 
 
-def example():
-    return collect_scenarios({
-        "description": {"text": "Parent constraints"},
-        "children": [{
-            "scenarios": [
-                {"id": case, "steps": [{"id": "step", "Given": "Begin at Home", "When": "Click Save", "Then": "Saved appears"}]}
-                for case in ("first", "second")
-            ],
-        }],
-    })
+def test_checks_use_explicit_entry_and_dialog_controls():
+    source = {
+        "children": [
+            {
+                "description": {"text": (
+                    'Opening the application displays "Sidebar"(role=navigation) with "Home"(role=button). '
+                    'Users can click "Add record"(role=button).'
+                )},
+                "scenarios": [{"id": "entry", "steps": [{
+                    "When": 'Open the application entry and inspect "Sidebar"(role=navigation).',
+                    "Then": "Sidebar is visible and Home reports current=true.",
+                }]}],
+            },
+            {
+                "description": {"text": (
+                    'Clicking "Add record"(role=button) opens "Record editor"(role=dialog), '
+                    'where users enter "Record text"(role=textbox).'
+                )},
+                "scenarios": [
+                    {"id": "dialog", "steps": [{
+                        "When": 'Click "Add record"(role=button); in "Record editor"(role=dialog), fill Record text.',
+                        "Then": "The record saves.",
+                    }]},
+                    {"id": "unsupported", "steps": [{"When": "Add a record.", "Then": "The record saves."}]},
+                ],
+            },
+        ]
+    }
+    checks = collect_checks(source)
+    assert checks["entry"][-1] == {
+        "kind": "current", "name": "Home", "role": "button", "navigation": "Sidebar", "value": "true",
+    }
+    assert checks["dialog"] == [{
+        "kind": "dialog", "trigger": "Add record", "trigger_role": "button",
+        "name": "Record editor", "fields": [("Record text", "textbox")],
+    }]
+    assert checks["unsupported"] == []
 
 
-def operations():
-    return [
-        {"step": "step", "phase": "Given", "source": "Begin at Home", "op": "goto", "value": "/"},
-        {"step": "step", "phase": "When", "source": "Click Save", "op": "click",
-         "target": {"role": "button", "name": "Save"}},
-        {"step": "step", "phase": "Then", "source": "Saved appears", "op": "visible",
-         "target": {"text": "Saved"}},
-    ]
-
-
-def test_plan_rejects_navigation_shortcut_and_missing_outcomes():
-    scene = example()["first"]
-    assert scene["requirements"] == ("Parent constraints",)
-    assert validate_plan(scene, operations()) is None
-    assert "Missing required source phases" in validate_plan(scene, operations()[:-1])
-    shortcut = operations()
-    shortcut[1] = {**shortcut[1], "op": "goto", "value": "/saved"}
-    assert "Missing required source phases" in validate_plan(scene, shortcut)
-    invalid_source = operations()
-    invalid_source[-1]["source"] = "different expectation"
-    assert "no verbatim source" in validate_plan(scene, invalid_source)
-
-
-def test_report_retains_yaml_denominator_without_trusting_self_checks(tmp_path, monkeypatch):
+def test_report_retains_yaml_denominator_without_trusting_self_checks(tmp_path):
     folder = tmp_path / ".arc_adapter"
     folder.mkdir()
-    result = json.dumps({"first": operations()})
-    model = SimpleNamespace(_query=lambda *args, **kwargs: SimpleNamespace(
-        choices=[SimpleNamespace(message=SimpleNamespace(content=result))],
-    ))
-    monkeypatch.setenv("ARC_ACCEPTANCE_CASES", "1")
-    deadline = time.monotonic() + 60
-    plans = plan_acceptance(model, example(), folder, deadline)
-    assert plans["first"]["planning"] == "planned"
-    assert plans["second"]["planning"] == "not_selected"
     ledger = tmp_path / ".agent/checks.jsonl"
     ledger.parent.mkdir()
     ledger.write_text(json.dumps({"check_id": "self", "case_results": {"second": {"status": "passed"}}}) + "\n")
-    check = Acceptance(tmp_path, plans, deadline)
+    checks = {"first": [{"kind": "visible"}], "second": []}
+    check = Acceptance(tmp_path, checks, time.monotonic() + 60)
     check.report({"first": {"status": "failed", "error": "mismatch"}})
     report = check.report()
     assert report["counts"] == {"passed": 0, "failed": 1, "blocked": 0, "not_run": 1}

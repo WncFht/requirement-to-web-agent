@@ -24,8 +24,7 @@ from progress import (
     redact,
     variable_presence,
 )
-
-from scripts.acceptance import Acceptance, collect_scenarios, plan_acceptance
+from scripts.acceptance import Acceptance, collect_checks
 
 select_engine_source()
 
@@ -62,7 +61,11 @@ def inspect_input(input_dir: Path) -> dict[str, Any]:
         if reference.exists()
         else []
     )
-    return {"raw_yaml": raw, "images": images, "scenarios": collect_scenarios(requirements)}
+    return {
+        "raw_yaml": raw,
+        "images": images,
+        "browser_checks": collect_checks(requirements),
+    }
 
 
 def prepare_output(input_dir: Path, output_dir: Path) -> dict[str, Any]:
@@ -435,9 +438,8 @@ echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
 ```
 
 <CRITICAL>
-The adapter may return failures from a browser acceptance plan derived independently from
-the supplied requirements before implementation. Repair the reported behavior and submit
-again if the command returns a failure. A successful submission ends the task.
+The adapter may report failures from fixed browser checks of the supplied requirements.
+Use the reported evidence to repair the application and submit again.
 </CRITICAL>
 </instructions>"""
 
@@ -537,7 +539,11 @@ def run_agent(
     ):
         os.environ.setdefault(name, value)
 
-    emit("engine_import_end", seconds=round(time.monotonic() - importing, 3), **engine_identity())
+    emit(
+        "engine_import_end",
+        seconds=round(time.monotonic() - importing, 3),
+        **engine_identity(),
+    )
 
     class LoggedModel(ModelProgress, LitellmModel):
         pass
@@ -545,7 +551,11 @@ def run_agent(
     class LoggedEnvironment(BashProgress, LocalEnvironment):
         def _check_finished(self, output):
             lines = output.get("output", "").lstrip().splitlines()
-            if lines and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and output["returncode"] == 0:
+            if (
+                lines
+                and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+                and output["returncode"] == 0
+            ):
                 feedback = acceptance.submission_feedback()
                 if feedback:
                     output.update(output=feedback, returncode=1)
@@ -588,10 +598,9 @@ def run_agent(
     )
     model.calllog_dir = details  # per-attempt calls.jsonl + payload deltas
     start = time.monotonic()
-    scenarios = checked["scenarios"]
-    plans = plan_acceptance(model, scenarios, details, start + min(180, max_seconds / 4))
-    model._sent_prefix_len = 0  # Planning requests do not share the implementation history.
-    acceptance = Acceptance(output_dir.resolve(), plans, start + max_seconds)
+    acceptance = Acceptance(
+        output_dir.resolve(), checked["browser_checks"], start + max_seconds
+    )
     acceptance.report()
     agent = DefaultAgent(
         model,
@@ -599,7 +608,7 @@ def run_agent(
         system_template=upstream["agent"]["system_template"],
         instance_template=UPSTREAM_INSTANCE_SKELETON,
         step_limit=max_steps,
-        wall_time_limit_seconds=max(1, max_seconds - int(time.monotonic() - start)),
+        wall_time_limit_seconds=max_seconds,
         cost_limit=0,  # upstream default 3.0 would abort runs on endpoints with unknown pricing
         output_path=output_dir / ".arc_adapter" / "trajectory.json",
     )

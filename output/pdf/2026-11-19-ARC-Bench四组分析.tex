@@ -1,0 +1,186 @@
+\documentclass[UTF8,zihao=5,fontset=fandol,a4paper]{ctexart}
+\usepackage[margin=19mm,headheight=15pt]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{14263D}
+\definecolor{muted}{HTML}{4A5E71}
+\definecolor{accent}{HTML}{0D5A70}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={ARC-Bench Practice 四组方案分析}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}CS4810J · 智能体软件工程}
+\fancyhead[R]{\small\color{muted}ARC-Bench Practice}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=5pt,afterskip=6pt}}
+\newcommand{\slide}[4][.79]{%
+  \par\smallskip\begingroup\centering
+  \includegraphics[width=#1\linewidth]{arcbench-slides/report-#2.jpg}\par
+  {\small\color{muted}图 #3\quad #4\par}
+  \endgroup\smallskip
+}
+\newcommand{\groupstats}[1]{{\color{accent}\bfseries #1}\par}
+\begin{document}
+{\color{accent}\bfseries 课堂汇报分析 \hfill 2026 年 11 月 19 日}
+
+\vspace{5mm}
+{\Huge\bfseries\color{ink} ARC-Bench Practice\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} 四组的得分、成本与实现路径\par}
+
+\vspace{4mm}
+Di Wu 组的榜单开销为 ¥0.1090，整份六任务提交记录了约 31 万 token。其按百万 token 折算的有效开销高于 CIRNO 和 LingCore 榜单记录，因此总量是低开销最直接的解释。计分公式又把该组的成本比率限制在 0.01，使 57.9\% 的通过率计为 91.71 分。
+
+CIRNO 以 489 项通过形成最大的得分优势。Lean Compiler 通过整站起草和运行后自检，以八百多万 token 做到 452 项。LingCore 榜单通过数为 413，较低开销缩小了与 Lean Compiler 的分差。
+
+\section*{榜单与计分复算}
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+队伍 & 通过 / 515 & 费用（元） & token（百万） & 成本比率 & 得分\\
+\midrule
+CIRNO & 489 & 16.5597 & 86.902 & 0.08466 & 121.54\\
+Zhengwei Gong & 452 & 25.6278 & 8.523 & 0.14175 & 106.70\\
+罗傲宇 & 413 & 15.7625 & 135.155 & 0.09541 & 101.43\\
+Di Wu & 298 & 0.1090 & 0.310 & 0.01000 & 91.71\\
+\bottomrule
+\end{tabular*}
+}
+
+设 \(k\) 为通过数，\(N\) 为总测试数，\(b\) 为平台记录的模型开销（元）。官方以 \(p=100k/N\) 为通过率百分数，以 \(0.4k\) 为合理开销。四组都落在奖励区间。
+\[
+ r=\min\!\left(100,\max\!\left(0.01,\frac{\max(b,0.10)}{0.4k}\right)\right),
+ \qquad S=\frac{p}{r^\gamma},
+ \qquad
+ \gamma=\begin{cases}0.1,& r\le 1,\\0.2,&r>1.\end{cases}
+\]
+奖励区间内，其他条件固定时，0.1 次幂压缩了成本差异。例如成本减半带来约 7.2\% 的分数增益，前提是尚未触及成本比率下限。Di Wu 的合理开销为 ¥119.20。其费用低于 \(0.01\times119.2=\) ¥1.192，实际计分倍率为 \(0.01^{-0.1}\approx1.585\)。在相同通过数下，¥0.1090 到 ¥1.192 得分相同。代入以上四行数据，可逐行复现榜单分数。
+
+\section*{通过数和费用各贡献多少}
+CIRNO 比 Lean Compiler 多过 37 项。若 CIRNO 的通过数保持 489、费用改为 Lean Compiler 的 ¥25.63，仍约为 116.35 分。按这个替换顺序，14.84 分的总差约有 9.64 分来自更多通过，5.20 分来自更低费用。LingCore 比 Lean Compiler 少过 39 项，但节省约 ¥9.87，最终只落后 5.27 分。给 Di Wu 保持 298 项通过、把费用换成 CIRNO 的 ¥16.56，得分会从 91.71 降至约 70.49。这些替换只衡量计分公式的敏感度。
+
+{\small\color{muted}来源为 11 月 19 日的 \href{https://arc-bench.com/competition?competition=arc-bench-web\&classroom=cs4810j}{课程 Practice 榜单}、平台综合榜 API（\texttt{arc-bench-web}）及页面「查看计分方式」。后文课件来自 \href{https://oc.sjtu.edu.cn/courses/97839}{CS4810J Canvas} 第 35 个录像（实录 ID 247677，13:55--14:50）。图注时间以录像起点为零。}
+
+\clearpage
+\section*{六个任务的通过数}
+前三组的单任务榜和综合榜逐项匹配了运行 ID。表中前三列因此对应各自综合分使用的同一组运行。Di Wu 列由课件展示和综合总数还原。
+
+\medskip
+{\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+任务 & 测试数 & CIRNO & Lean Compiler & LingCore & Di Wu\\
+\midrule
+12306 & 142 & 133 & 120 & 117 & \textbf{142}\\
+BookStack & 35 & \textbf{35} & \textbf{35} & 27 & \textbf{35}\\
+携程 & 152 & \textbf{146} & 130 & 113 & 88\\
+Keep & 33 & \textbf{33} & \textbf{33} & 32 & \textbf{33}\\
+PrestaShop & 86 & \textbf{79} & 75 & 63 & 0\\
+Stack Overflow & 67 & \textbf{63} & 59 & 61 & 0\\
+\midrule
+合计 & 515 & 489 & 452 & 413 & 298\\
+\bottomrule
+\end{tabular*}
+}
+
+\subsection*{领先来自哪些站}
+\textbf{CIRNO 对 Lean Compiler。} 携程多 16 项，12306 多 13 项，合计占总优势的 29/37。BookStack 和 Keep 持平。两项剩余差距分别来自 PrestaShop 和 Stack Overflow，各多 4 项。
+
+\textbf{Lean Compiler 对 LingCore。} 携程多 17 项、PrestaShop 多 12 项、BookStack 多 8 项。LingCore 在 Stack Overflow 反超 2 项。Lean 在这一版的主要优势集中于三个站点。
+
+\textbf{Di Wu 对 CIRNO。} 12306 领先 9 项，BookStack 和 Keep 持平。携程少 58 项，PrestaShop 和 Stack Overflow 合计少 142 项。Di Wu 自身的 217 个未通过测试中，153 个来自两项全零，64 个来自携程。三站全过，其中有 142 项的 12306，说明覆盖集中在少数站点，且这些站点实现了较多可通过的行为。
+
+\slide[.78]{2610}{1}{Di Wu 组自报携程本地 152/152，上平台为 57.9\%（43:30）。}
+
+\clearpage
+\section*{Di Wu · 低用量与通过集中}
+\groupstats{298/515 \quad ¥0.1090 \quad 六任务 Python runtime 合计 3 分 20 秒}
+\slide[.84]{2530}{2}{整份提交的成绩、运行时间与分任务用量（42:10）。}
+
+课件给出了 309,883 token。用平台费用除以此数量，得到约 ¥0.352/百万 token，CIRNO 同口径约 ¥0.191，LingCore 约 ¥0.117。和 CIRNO 相比，Di Wu 只记录了约 \(1/280\) 的量，但每百万 token 的有效开销约为 1.85 倍，合起来解释了约 \(1/152\) 的总费用。这里的有效开销是整份提交的观测比值，模型定价、缓存读写和输入输出比例均可能影响它。
+
+12306（142/142）、BookStack（35/35）、Keep（33/33）和携程（88/152）合计恰为 298。按课件与榜单同一档案的口径推算，PrestaShop 和 Stack Overflow 对这条综合成绩各贡献零通过。三个全通过任务贡献了 210 项，约占全部通过的 70.5\%。四个展示任务合计约 210.8k token，其余两个合计仍有约 99.1k token。六任务完成了提交评测，测试收益集中在少数应用上。
+
+\subsection*{运行窗口与成本}
+四项的 Python runtime 只有 28--34 秒，记账 token 却从 13.4k 到 101.8k。按总数扣减，两个零通过任务合计约 75 秒和 99.1k token，占这份提交约 32\% 的用量。可以确定这两站也有记账工作。失败阶段可能在应用生成、启动或场景执行，汇总账单无法定位。
+
+Di Wu 与 Lean 的用量相差约 27.5 倍，折算有效单价还相差约 8.55 倍，两项共同解释约 235 倍的费用差。用 309,883 除以 200 秒，得到约 1,549 记账 token/秒。输入、缓存及可能的并行调用都影响这个比值，课件也将时间标为 Python runtime。这个比值仅能描述整条提交的统计量。
+
+\clearpage
+\section*{Di Wu · 提交包与在线执行的边界}
+\slide[.84]{2640}{3}{v19 打包失败、场景覆盖与拟议的改动（44:00）。}
+
+\textbf{已经发生的事。} 团队有一个本地携程验收套件，课件报告了 152 个映射到需求的场景、UI 状态检查和账号隔离检查。早期 v19 漏打包会在启动链上退出并返回 1。这说明平台上有一条依赖 ZIP 内容的执行链，无法据此确定缺件是应用源码、模板、依赖还是启动配置。携程本地过 152 项而平台过 88 项，同时还存在测试语义、种子数据、启动环境等解释。课件也单列 53.6\% 的功能完成度，口径与场景通过率不同。
+
+\textbf{拟议的工程改动。} 用 \texttt{SCN-REQ} ID 建可检查的需求到测试映射。把实际上传的 ZIP 拿到干净环境重跑 Stage 2，检查构建、健康与 SPA 路由回退。抓 Playwright trace，按最小改动修复，先跑目标场景再跑全套。共享应用和验收工具中稳定的部分，保留任务专用 adapter，并把固定时钟、刷新持久化和跨账号隔离放进回归。课件把这些列为改进方向，其在拿到 91.71 分的版本中的完成度未知。
+
+\textbf{逆向推断。} 最符合观测的是平台内执行一条很短的生成、装配或补丁链，而组内已有相当具体的本地验收工作。这解释了三站覆盖深、平台调用总量小，也能解释携程在本地与平台之间的落差。以下两种实现仍与证据兼容。
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{带应用模板或站点实现的轻量装配。} 若 ZIP 中已有路由、页面和状态层，平台可能只做任务分派与少量生成。缺件会直接影响启动，三站也可能在提交前已验证。应看到输入包与最终产物的大量任务文件同源。
+\item \textbf{通用脚手架配合一次或少量生成。} 若 ZIP 主要是框架与入口，模型可能集中生成关键文件，再由本地程序构建。应看到任务源码在首次模型响应后成批创建。两站零通过仍可由同一流程的覆盖或启动失败解释。
+\end{itemize}
+只有拿到该次上传的 ZIP、产物目录和调用时间线，才能进一步区分。公开接口提供综合数据，当前账号未返回该组的运行详情和日志。课件上 “Archive Score” 是成绩卡标签，单靠它无法判断产物来自哪一阶段。
+
+\clearpage
+\section*{CIRNO · 让独立浏览器失败驱动修复}
+\groupstats{489/515 \quad 95.0\% \quad ¥16.5597 \quad 121.54 分}
+\slide[.78]{1980}{4}{编码和验收生成并行，部署之后汇合（33:00）。}
+
+\textbf{实际流水线。} 编码 agent 读取整站需求，自行规划构建顺序。独立测试作者通过模型 API 分批从场景写 Playwright，和编码并行，部署后汇合。浏览器返回 \texttt{report.json}，harness 按 locator 或报错确定性归组，把场景名、示例错误与页面片段追加到保存的 \texttt{arc-main} 会话。编码 agent 据此读改文件再复测。回退时只恢复文件，会话仍记得失败修法。
+
+\slide[.78]{2020}{5}{携程 run 47 的浏览器反馈、修复与回退（33:40）。}
+
+携程第一次修复将组内验收从 122 降到 101，回退后再推进到 134。平台计入的同一组提交中，携程最终通过 146/152。两套评测口径各自解释对应数字。携程和 12306 占对 Lean 优势的 29/37，和他们展示的复杂站点迭代路径一致。逐项因果贡献仍需这一版的开关实验。
+
+\clearpage
+\section*{CIRNO · 提交选型与推理预算}
+\slide[.78]{2160}{6}{19 次提交、最高分版本和推理强度对照（36:00）。}
+
+第 47 次通过 489 项，约 ¥16.56。第 23 次多过 9 项，花费 ¥28.78，得分从 121.54 降至 117.34。组内两次单对照中，给编码 agent 和测试作者提高推理强度分别让平台通过数从 489 降至 468、从 490 降至 462，成本各增 ¥5.20 和 ¥1.97。对应的本地观察有所改善。选择低推理强度的直接依据是他们这两对平台结果，每个设定各跑了一次。
+
+\textbf{实际改动如何落地。} 早期演示记录了三个接口约束。角色、名称和类型要稳定，服务接受请求前应完成种子初始化，构建与部署需要恢复点。汇报时展示的外部测试循环将验证移到独立浏览器，归并大量重复错误，用文件回退保护已经达到的覆盖。后续课件另列了 DSL 压缩需求的方向，其中 Quick login 的示例从 128 个节点压到 11 个。该方向的榜单效果还没有出现在 run 47 的对照中。
+
+\slide[.76]{2090}{7}{五种框架接入同一验收循环的单次对照（34:50）。}
+
+五种框架在同一个协作站点上接入 harness 后，各多过 30--47 项独立测试，单次额外费用 ¥0.19--1.37。另一项 12306 对照用 80 项独立 GUI 测试，开启后通过率从 67.50\% 到 78.75\%，多用 3.39M token。两组数字来自课堂实验，直接量到了接入验收循环的效果，每种设定只构建一次。
+
+\clearpage
+\section*{Lean Compiler · 整站起草与局部修复}
+\groupstats{452/515 \quad 87.8\% \quad ¥25.6278 \quad 106.70 分}
+\slide[.82]{480}{8}{每站两份完整草稿，并行生成。随后由程序在真实浏览器里自检（08:00）。}
+
+\textbf{实际流水线。} 每站输入是 48--405 KB 的 \texttt{requirements.yaml}。一次模型调用生成一份单文件 Python 应用，两个独立整站草稿并行。模型还单独写一份可重放的步骤，程序打开真实浏览器，检查角色和精确名称、表单、链接、登录，再执行场景。程序聚合失败，再给模型一份具体的修改清单，最多四轮补丁。汇报称六站约 80 次模型调用，参照流程约 1,700 次。8.523M token 约为 CIRNO 的十分之一，有效开销约 ¥3.01/百万 token。
+
+\slide[.80]{600}{9}{通用检查加入前后，以及 v4.2 和 v4.4 的平台提交（10:00）。}
+
+\textbf{实际改动与收益。} 早期 Keep 的一个连接问题只留下 1/33，12306 隐藏菜单牵连 63 项。打开推理的本地一轮从 201 到 409，另一轮降至 377。加入通用检查后本地到 441。团队将两次平台零分归因于非流式调用被截断，后续改用流式。平台 v4.2 过 443 项，v4.4 过 452 项。课件给出的同规格双草稿差异是 15--34 项。局部补丁适合处理共享入口和行为细节。团队后续设想先定路由、数据模型和命名契约，再分页面生成，用于降低整站首稿的方差。
+
+\clearpage
+\section*{LingCore · 精确语义与轻量候选}
+\groupstats{413/515 \quad 80.2\% \quad ¥15.7625 \quad 101.43 分}
+\slide[.78]{1500}{10}{装饰符号与重名容器导致两类定位失败（25:00）。}
+
+\textbf{实际流水线。} 一个模型通过工具推进文件编辑、命令和浏览器检查。团队下载基线产物看可访问性树，发现两个会连锁影响大量场景的失配。PrestaShop 的装饰符混入链接的可访问名称，Stack Overflow 的输入框与外层容器同名，使定位出现歧义。于是他们在需求输入里明确精确名称，装饰图标单独放入 \texttt{aria-hidden} 元素，标签用 \texttt{for}/\texttt{id} 关联，外层容器避免同名，并合并重复种子数据。
+
+\slide[.78]{1530}{11}{Req-rules 对各站失败数的影响（25:30）。}
+
+相同低推理强度下，本地 PrestaShop 失败 30→13，Stack Overflow 6→1，12306 5→4，携程 5→6，BookStack 与 Keep 持平。总通过从 468 到 490，收益主要在前两站。增加推理强度后总通过到 510。该对照中的命名契约和需求压缩同步变化，材料无法给出各自的独立收益。
+
+\clearpage
+\section*{LingCore · 缩短工具和上下文}
+\slide[.78]{1600}{12}{相同 high effort 下，标准版与 minimal 的本地对照（26:40）。}
+
+高推理强度下，标准配置用了约 800 词系统规则和 22 个工具。Minimal 仅保留一句系统提示和三个工具，让模型直接读 YAML，取消额外历史文件。组内 514 项评估中，费用从 ¥27 降到 ¥8.50，通过数从 510 降到 509，按同一计分形式折算为 121.46→136.05。这次对照同时改变了工具、提示和需求注入等因素。榜单 101.43 对应 413/515 的历史提交，发布后复跑是验证 minimal 在平台表现所需的独立证据。
+
+
+\slide[.78]{1650}{13}{同一应用在两套评估中的成绩变化，以及已见的部署故障（27:30）。}
+
+课件用同一份 1107 应用比较，hosted 为 414/514，自有 v7 为 468/514，相差 54 项。该对照与当前 515 项综合榜是不同记录。Minimal 当时移除了显式命名规则，只做每站一次生成。同一批未改应用在两次重评中另有六项结果翻转。团队还指出有一次流式响应反复截断，最终连 \texttt{deploy.sh} 都未生成。计划中的后置名称检查和断点续跑分别针对语义回归与流式中断。榜单尚未为这两项提供独立效果。
+
+\end{document}

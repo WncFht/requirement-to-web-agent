@@ -35,14 +35,14 @@ Python 3.11+（3.13 实测），Node.js 22.12+，Windows 用 WSL2。端点须支
 ## 运行
 
 ```bash
-cp .env.example .env   # 填 OPENAI_BASE_URL / OPENAI_API_KEY；shell 环境变量优先于 .env
+test -f .env || (umask 077 && cp .env.example .env)   # 首次配置后填 OPENAI_API_KEY
 python main.py <requirements目录> --output-dir <应用目录> --dry-run   # 不花 API：校验输入、模板、多模态准备
 python main.py <requirements目录> --output-dir <应用目录>             # 真实生成
 PORT=3000 bash <应用目录>/deploy.sh                                    # 前台启动，期间保持运行
 bash scripts/run_keep_baseline.sh <arc-bench克隆> <全新空输出目录>      # 生成→部署→官方 Playwright 测试 一键
 ```
 
-模型优先级：`--model` > `ARC_MODEL` > `MODEL` > `deepseek-flash`。
+本地运行读取 `.env` 中的 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。Shell 中同名环境变量优先。默认使用 ARC-Bench 官方地址 `https://api.arc-bench.com/v1`，模型优先级为 `--model` > `ARC_MODEL` > `MODEL` > `deepseek-flash`。
 环境变量：`ARC_REQUEST_TIMEOUT`（秒，默认 600）、`MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT`（默认 100——网关错误通常不计费且失败即损失全部进度，最坏情形 ~6.6 小时重试直到平台/网关恢复）、`ARC_MAX_STEPS`（默认 250，沿用上游 swebench 配置）、`ARC_MAX_SECONDS`（3600）、`ARC_REASONING_EFFORT`（默认 `low`，传给端点的思考力度，设空省略该参数）、`ARC_TRANSPORT_REASONING`（`passthrough` 默认，按上游原样回传思考内容——DeepSeek 契约与重编码网关需要；`strip` 为显式剥离，仅在确认端点不需要且窗口/计费敏感时使用）、`ARC_LOG_IMAGES`（默认剥离审计产物中的图片 base64，`=1` 保留原图用于图片相关调试）。
 
 Prompt 架构：system、format error、`drop_params`/`parallel_tool_calls` 和默认 step_limit 250 沿用上游 `config/benchmarks/swebench.yaml`，命令输出在引擎中限量，benchmark observation 同时保留日志路径；shell 环境（`PAGER=cat` 等）沿用 `config/default.yaml`。instance prompt 保留工具交互与完成标记契约，任务工作流由本仓库维护；YAML 和参考图通过任务文本注入。参考图附加前自动缩至 ≤1280px 并按更小的 JPEG/PNG 重编码（实测 19 张 13.2MB → 1.0MB，规避网关 413 请求体上限；原图在 `.arc_requirements/` 不变）。
@@ -61,7 +61,13 @@ Prompt 架构：system、format error、`drop_params`/`parallel_tool_calls` 和�
 
 ## 上传
 
-`python scripts/package_agent.py` → `dist/mini_swe_arcbench_adapter.zip`（源码白名单，无密钥/venv/node_modules）。以 Python agent 类型上传，表单 Base URL/Key 映射到 `OPENAI_BASE_URL`/`OPENAI_API_KEY`。
+1. 运行 `python scripts/package_agent.py` 生成 `dist/mini_swe_arcbench_adapter.zip`。
+2. 登录队友的 ARC-Bench 账号，进入 [Practice Bench](https://arc-bench.com/competitions/arc-bench-web)，点击「新建提交」，选择 Python agent 并上传 ZIP。
+3. Base URL 使用 `https://api.arc-bench.com/v1`，API Key 使用本项目 `.env` 中的 `OPENAI_API_KEY`。默认模型 `deepseek-flash` 已通过推理实测。提交表单提供的地址和密钥会通过 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY` 注入运行容器。
+
+浏览器与 ARC-Bench MCP 使用各自的站点会话。通过 MCP 提交前，先调用 `arc_api(resource="me")` 核对登录身份，并用 `competition_id="arc-bench-web"` 指定 Practice Bench。站点会话决定提交归属，模型 API Key 决定推理权限。
+
+从仓库根目录通过 ARC-Bench CLI 提交时，可先在子 shell 中加载本项目的 `.env`，让 CLI 读取同一套模型配置。CLI 的站点会话由其自己的 `ARCBENCH_COOKIE` 配置提供。
 
 ## 测试（不花 API）
 

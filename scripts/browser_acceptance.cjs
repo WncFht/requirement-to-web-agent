@@ -21,42 +21,24 @@ function browserTools() {
   throw new Error('Playwright unavailable. Install playwright or set ARC_PLAYWRIGHT_PATH.');
 }
 
-function publicLocator(page, target) {
-  const root = target.scope ? publicLocator(page, target.scope) : page;
-  if (target.role) return root.getByRole(target.role, { name: target.name, exact: true });
-  if (target.label) return root.getByLabel(target.label, { exact: true });
-  return root.getByText(target.text, { exact: true });
-}
-
-async function perform(page, base, expect, operation) {
-  const { op, target, value, attribute } = operation;
-  if (op === 'goto') {
-    const url = new URL(value, base);
-    assert.equal(url.origin, base);
-    const response = await page.goto(url.href);
-    assert.ok(response?.ok(), `Navigation to ${value} returned ${response?.status()}`);
+async function checkPage(page, expect, rule) {
+  const options = { name: rule.name, exact: true };
+  if (rule.kind === 'dialog') {
+    await page.getByRole(rule.trigger_role, { name: rule.trigger, exact: true }).click();
+    const dialog = page.getByRole('dialog', options);
+    await expect(dialog).toBeVisible();
+    for (const [name, role] of rule.fields) {
+      await expect(dialog.getByRole(role, { name, exact: true })).toBeVisible();
+    }
     return;
   }
-  if (op === 'reload') {
-    await page.reload();
+  if (rule.kind === 'current') {
+    const nav = page.getByRole('navigation', { name: rule.navigation, exact: true });
+    await expect(nav.getByRole(rule.role, options)).toHaveAttribute('aria-current', rule.value);
     return;
   }
-  const locator = publicLocator(page, target);
-  switch (op) {
-    case 'click': return locator.click();
-    case 'hover': return locator.hover();
-    case 'fill': return locator.fill(value);
-    case 'check': return locator.check();
-    case 'select': return locator.selectOption({ label: value });
-    case 'visible': return expect(locator).toBeVisible();
-    case 'hidden': return expect(locator).toBeHidden();
-    case 'count': return expect(locator).toHaveCount(value);
-    case 'text': return expect(locator).toHaveText(value);
-    case 'contains': return expect(locator).toContainText(value);
-    case 'value': return expect(locator).toHaveValue(value);
-    case 'attribute': return expect(locator).toHaveAttribute(attribute, value);
-    default: throw new Error(`Unsupported operation ${op}`);
-  }
+  assert.equal(rule.kind, 'visible');
+  await expect(page.getByRole(rule.role, options)).toBeVisible();
 }
 
 async function startServer(server) {
@@ -94,53 +76,55 @@ async function stopServer(server) {
   }
 }
 
-async function main(plans) {
+async function main(checks) {
+  const folder = mkdtempSync(join(tmpdir(), 'arc-acceptance-'));
+  const server = spawn(process.execPath, ['backend/dist/server.js'], {
+    env: { ...process.env, PORT: '0', DATABASE_URL: join(folder, 'state.sqlite') },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  // Drain startup output for the lifetime of the process.
+  server.stdout.resume();
+  server.stderr.resume();
   let browser;
-  let tools;
   try {
-    for (const [id, operations] of Object.entries(plans)) {
-      const folder = mkdtempSync(join(tmpdir(), 'arc-acceptance-'));
-      const server = spawn(process.execPath, ['backend/dist/server.js'], {
-        env: { ...process.env, PORT: '0', DATABASE_URL: join(folder, 'state.sqlite') },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      const serverReady = startServer(server);
-      let context;
-      let page;
-      let base;
+    const base = await startServer(server);
+    const tools = browserTools();
+    browser = await tools.chromium.launch();
+    const expect = tools.expect.configure({ timeout: 2500 });
+    for (const [id, rules] of Object.entries(checks)) {
+      const context = await browser.newContext();
       try {
+        const page = await context.newPage();
+        page.setDefaultTimeout(2500);
+        const failures = [];
         await scenario(id, async () => {
-          for (const operation of operations) {
+          for (const rule of rules) {
             try {
-              await perform(page, base, tools.expect, operation);
+              await checkPage(page, expect, rule);
             } catch (error) {
-              throw new Error(`${operation.step} ${operation.phase} ${operation.op}`
-                + ` at ${page.url()} (${operation.source})\n${error.message}`, { cause: error });
+              failures.push(error.message);
             }
           }
+          if (failures.length) throw new Error(failures.join('\n'));
         }, async () => {
-          base = await serverReady;
-          tools ??= browserTools();
-          browser ??= await tools.chromium.launch();
-          context = await browser.newContext();
-          page = await context.newPage();
-          page.setDefaultTimeout(2500);
+          const response = await page.goto(base, { timeout: 5000 });
+          assert.ok(response?.ok(), `Application entry returned ${response?.status()}`);
         });
       } finally {
-        try {
-          await context?.close();
-        } finally {
-          await stopServer(server);
-          rmSync(folder, { recursive: true, force: true });
-        }
+        await context.close();
       }
     }
   } finally {
-    await browser?.close();
+    try {
+      await browser?.close();
+    } finally {
+      await stopServer(server);
+      rmSync(folder, { recursive: true, force: true });
+    }
   }
 }
 
-main(JSON.parse(process.env.ARC_ACCEPTANCE_PLAN)).catch(error => {
+main(JSON.parse(process.env.ARC_BROWSER_CHECKS)).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

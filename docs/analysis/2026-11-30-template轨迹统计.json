@@ -1,0 +1,225 @@
+{
+  "sample_scope": "16cef24 six practice runs, 57cc284 three practice runs, 9045fbc Keep and 12306",
+  "official_test_commit": "e59696bbc68578c3b3da1ad47f9a0ac07e581184",
+  "template_file_count": 27,
+  "run_count": 11,
+  "bash_calls": 764,
+  "runs_with_typescript_errors": 9,
+  "runs": [
+    {
+      "trajectory": "results/16cef24/practice/prestashop/2026-11-11_00-07-08+0800__8f2ca0bfbb79-template/template/.arc_adapter/trajectory.json",
+      "messages": 183,
+      "bash_calls": 93,
+      "typescript_error_messages": [],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/16cef24/practice/stackoverflow/2026-11-10_23-26-17+0800__144ec237a8ec-template/template/.arc_adapter/trajectory.json",
+      "messages": 93,
+      "bash_calls": 49,
+      "typescript_error_messages": [
+        {
+          "message": 34,
+          "errors": [
+            "src/api/register.ts(314,38): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(317,39): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/16cef24/practice/12306/2026-11-11_00-06-05+0800__6715163bdfe6-template/template/.arc_adapter/trajectory.json",
+      "messages": 149,
+      "bash_calls": 74,
+      "typescript_error_messages": [
+        {
+          "message": 43,
+          "errors": [
+            "src/components.tsx(29,7): error TS2304: Cannot find name 'setToken'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/16cef24/practice/bookstack/2026-11-11_00-06-29+0800__b078d850b546-template/template/.arc_adapter/trajectory.json",
+      "messages": 106,
+      "bash_calls": 54,
+      "typescript_error_messages": [
+        {
+          "message": 25,
+          "errors": [
+            "src/App.tsx(739,129): error TS18049: 'page.chapter' is possibly 'null' or 'undefined'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/16cef24/practice/ctrip/2026-11-10_23-24-12+0800__ae818de65ea5-template/template/.arc_adapter/trajectory.json",
+      "messages": 154,
+      "bash_calls": 75,
+      "typescript_error_messages": [
+        {
+          "message": 71,
+          "errors": [
+            "src/data.ts(17,5): error TS1005: ',' expected.",
+            "src/data.ts(17,44): error TS1002: Unterminated string literal.",
+            "src/data.ts(18,3): error TS1005: ':' expected.",
+            "src/data.ts(18,11): error TS1005: ',' expected.",
+            "src/data.ts(18,13): error TS1136: Property assignment expected.",
+            "src/data.ts(18,21): error TS1003: Identifier expected.",
+            "src/data.ts(18,26): error TS1005: ':' expected.",
+            "src/data.ts(18,35): error TS1003: Identifier expected."
+          ]
+        },
+        {
+          "message": 75,
+          "errors": [
+            "src/db/initialize.ts(73,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(74,5): error TS2322: Type '[string, null, string, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(75,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(76,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(77,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(78,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(79,5): error TS2322: Type '[string, null, null, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'.",
+            "src/db/initialize.ts(80,5): error TS2322: Type '[string, null, string, string, null, null, null, null]' is not assignable to type 'Record<string, string | null>'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/16cef24/practice/keep/2026-11-10_22-57-52+0800__e4ff1ca5ac17-template/template/.arc_adapter/trajectory.json",
+      "messages": 95,
+      "bash_calls": 49,
+      "typescript_error_messages": [
+        {
+          "message": 29,
+          "errors": [
+            "src/api/register.ts(161,31): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(163,47): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/57cc284/practice/12306/2026-11-12_00-55-26+0800__a84c62376499-template/template/.arc_adapter/trajectory.json",
+      "messages": 144,
+      "bash_calls": 73,
+      "typescript_error_messages": [
+        {
+          "message": 47,
+          "errors": [
+            "src/App.tsx(333,15): error TS2554: Expected 1 arguments, but got 2."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/57cc284/practice/bookstack/2026-11-13_22-04-01+0800__8580c6927e39-template/template/.arc_adapter/trajectory.json",
+      "messages": 64,
+      "bash_calls": 31,
+      "typescript_error_messages": [],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/57cc284/practice/ctrip/2026-11-12_13-22-17+0800__135eb769a91b-template/template/.arc_adapter/trajectory.json",
+      "messages": 200,
+      "bash_calls": 101,
+      "typescript_error_messages": [
+        {
+          "message": 25,
+          "errors": [
+            "backend/src/api/register.ts(234,38): error TS7006: Parameter 'id' implicitly has an 'any' type.",
+            "backend/src/api/register.ts(261,38): error TS7006: Parameter 'id' implicitly has an 'any' type.",
+            "backend/src/api/register.ts(290,38): error TS7006: Parameter 'id' implicitly has an 'any' type.",
+            "backend/src/api/register.ts(319,38): error TS7006: Parameter 'id' implicitly has an 'any' type."
+          ]
+        },
+        {
+          "message": 39,
+          "errors": [
+            "frontend/src/pages/ProfilePages.tsx(114,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(115,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(164,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(165,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(233,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(234,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(296,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(297,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'."
+          ]
+        },
+        {
+          "message": 41,
+          "errors": [
+            "frontend/src/pages/ProfilePages.tsx(114,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(115,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(164,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(165,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(233,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(234,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(296,22): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'.",
+            "frontend/src/pages/ProfilePages.tsx(297,23): error TS2741: Property 'confirm' is missing in type '{ name: string; keepLabel: string; onKeep: () => void; onConfirm: () => Promise<void>; }' but required in type '{ name: string; keepLabel: string; confirm: () => void; onKeep: () => void; onConfirm: () => void; }'."
+          ]
+        },
+        {
+          "message": 55,
+          "errors": [
+            "frontend/src/App.tsx(100,72): error TS2322: Type 'User | null' is not assignable to type 'User'.",
+            "frontend/src/App.tsx(103,12): error TS2678: Type '\"address-details\"' is not comparable to type 'Page'.",
+            "frontend/src/App.tsx(106,45): error TS2322: Type 'User | null' is not assignable to type 'User'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/9045fbc/practice/keep/20cc8ed98de6/trajectory.json",
+      "messages": 97,
+      "bash_calls": 52,
+      "typescript_error_messages": [
+        {
+          "message": 28,
+          "errors": [
+            "src/api/register.ts(86,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(101,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(108,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(115,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(122,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'.",
+            "src/api/register.ts(163,42): error TS2345: Argument of type 'string | string[]' is not assignable to parameter of type 'string'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    },
+    {
+      "trajectory": "results/template-study-2026-11-30/head-12306/trajectory.json",
+      "messages": 226,
+      "bash_calls": 113,
+      "typescript_error_messages": [
+        {
+          "message": 152,
+          "errors": [
+            "src/App.tsx(129,8): error TS2304: Cannot find name 'banner'."
+          ]
+        }
+      ],
+      "dev_commands": [],
+      "db_init_commands": []
+    }
+  ]
+}
