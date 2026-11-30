@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "variant": "original-ordered",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 1.63,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "original-ordered",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 1.629,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "original-alone",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 1,
+      "seconds": 2.701,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.3-02 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:49:158)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "original-alone",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 1,
+      "seconds": 2.69,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\nExpected: visible\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 1800ms\n  - waiting for getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.9-03 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:79:182)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "fixed-alone",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 0.944,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "fixed-alone",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 0.956,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "original-hidden-write",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 1.707,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "original-hidden-write",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 1.662,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "count-only-hidden-write",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 1.093,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "count-only-hidden-write",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 1.198,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "fixed-hidden-write",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 1,
+      "seconds": 2.923,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('region', { name: 'Traveler list' }).getByRole('listitem')\nExpected: 0\nReceived: 1\nTimeout:  1800ms\n\nCall log:\n  - Expect \"to.have.count\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Traveler list' }).getByRole('listitem')\n    5 × locator resolved to 1 element\n      - unexpected value \"1\"\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.3-02 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:62:380)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "fixed-hidden-write",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 1,
+      "seconds": 2.804,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('region', { name: 'Invoice title list' }).getByRole('listitem')\nExpected: 0\nReceived: 1\nTimeout:  1800ms\n\nCall log:\n  - Expect \"to.have.count\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Invoice title list' }).getByRole('listitem')\n    5 × locator resolved to 1 element\n      - unexpected value \"1\"\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.9-03 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:92:489)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "fixed-no-validation",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 1,
+      "seconds": 2.775,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('region', { name: 'Add traveler' })\nExpected substring: \"Enter a full name\"\nTimeout: 1800ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.have.text\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Add traveler' })\n    2 × locator resolved to <section role=\"region\" class=\"panel\" aria-label=\"Add traveler\">…</section>\n      - unexpected value \"Add travelerFull nameID numberSave travelerCancel\"\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.3-02 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:62:72)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "fixed-no-validation",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 1,
+      "seconds": 2.798,
+      "result": {
+        "status": "failed",
+        "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('region', { name: 'Invoice title list' }).getByRole('listitem')\nExpected: 0\nReceived: 1\nTimeout:  1800ms\n\nCall log:\n  - Expect \"to.have.count\" with timeout 1800ms\n  - waiting for getByRole('region', { name: 'Invoice title list' }).getByRole('listitem')\n    5 × locator resolved to 1 element\n      - unexpected value \"1\"\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.9-03 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/scenarios/req5.cjs:92:489)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/negative-case-probe-v4/tests/lib.cjs:76:5)"
+      }
+    },
+    {
+      "variant": "fixed-presentation-only",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 0.95,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "fixed-presentation-only",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 0.953,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "fixed-delayed-read",
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 0,
+      "seconds": 2.245,
+      "result": {
+        "status": "passed"
+      }
+    },
+    {
+      "variant": "fixed-delayed-read",
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 0,
+      "seconds": 2.243,
+      "result": {
+        "status": "passed"
+      }
+    }
+  ],
+  "archive_sha256": "79bb7fee33166282a8e7c101ec08d26497fa571894eac59343398f9599a76d2b",
+  "date": "2026-11-30",
+  "scope": "offline original archived self-checks and public requirements; no evaluator tests; no remote run",
+  "source_run": "0bc1c7855707",
+  "artifact_path": "results/a7e0dbc/negative-case-probe-v4/report.json",
+  "cases": [
+    "SCN-REQ-5.3-02",
+    "SCN-REQ-5.9-03"
+  ],
+  "assertion_timeout_ms": 1800,
+  "read_delay_ms": 650,
+  "all_expected_outcomes": true
+}
