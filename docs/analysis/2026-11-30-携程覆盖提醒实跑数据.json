@@ -1,0 +1,123 @@
+{
+  "run": {
+    "id": "0bc1c7855707",
+    "submission_id": "74145dcb907b",
+    "status": "PASSED",
+    "score": 50.7,
+    "passed_count": 77,
+    "failed_count": 75,
+    "run_duration_seconds": 3049,
+    "token_count": 16048065,
+    "token_cost_usd": 2.08695504,
+    "token_cost_currency": "CNY",
+    "cost_complete": true,
+    "started_at": "2026-11-30T11:24:00.893910",
+    "finished_at": "2026-11-30T12:30:02.637148"
+  },
+  "exit_status": "Submitted",
+  "assistant_calls": 78,
+  "tool_calls": 80,
+  "model_http_attempts": 78,
+  "self_check_counts": {
+    "passed": 152,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "independent_coverage": {
+    "total": 152,
+    "supported": 0,
+    "unsupported": 152
+  },
+  "same_requirements": true,
+  "baseline": {
+    "id": "95322019845c",
+    "passed_count": 62,
+    "failed_count": 90,
+    "run_duration_seconds": 2618,
+    "token_count": 13385014,
+    "token_cost_usd": 1.96135976,
+    "cost_complete": true
+  },
+  "feedback_count": 0,
+  "submission_count": 1,
+  "actual_meter": {
+    "currency": "CNY",
+    "amount": "1.043474",
+    "match": "unique input/output/cached token tuple across meter request window",
+    "expected_calls": 78,
+    "matched_calls": 78,
+    "issues": []
+  },
+  "independent_self_reruns": [
+    {
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 1,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 5000ms\n  - waiting for getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.3-02 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/scenarios/req5.cjs:49:158)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/lib.cjs:75:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/lib.cjs:75:5)"
+    },
+    {
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 1,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 5000ms\n  - waiting for getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5.9-03 (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/scenarios/req5.cjs:79:182)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/lib.cjs:75:38\n    at async scenario (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/scripts/scenario.cjs:13:5)\n    at async Object.run (/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/a7e0dbc/runs/0bc1c7855707/isolated-self/tests/lib.cjs:75:5)"
+    }
+  ],
+  "official_local_replay": {
+    "local_passed": 77,
+    "local_failed": 75,
+    "gained": [
+      "REQ-1.1: Show signed-out entry",
+      "REQ-1.13: Require a sent code before SMS authentication",
+      "REQ-1.2: Open password login",
+      "REQ-1.2: Switch login modes",
+      "REQ-1.3: Authenticate by email",
+      "REQ-1.3: Authenticate by username",
+      "REQ-1.3: Authenticate by mobile",
+      "REQ-1.3: Reject missing account",
+      "REQ-1.3: Reject missing password",
+      "REQ-1.3: Reject incorrect password",
+      "REQ-1.3: Require legal acceptance",
+      "REQ-1.4: Authenticate with sent code",
+      "REQ-1.4: Reject sending without mobile",
+      "REQ-1.4: Reject empty verification code",
+      "REQ-1.4: Reject incorrect verification code",
+      "REQ-1.4: Require SMS legal acceptance",
+      "REQ-1.5: Accept from login registration entry",
+      "REQ-1.5: Decline registration",
+      "REQ-1.8: Log out and retain signed-out state",
+      "REQ-3.5: Replace prefilled contact mobile",
+      "REQ-3.9: Pay with simulated Alipay",
+      "REQ-7.5: Clear account search history",
+      "REQ-7.8: Keep status search history private to its account"
+    ],
+    "lost": [
+      "REQ-2.11: Expand and collapse the selected flight fare",
+      "REQ-2.16: Remove airline filter while keeping nonstop preference",
+      "REQ-2.2: Choose a popular origin",
+      "REQ-2.2: Choose destination by pinyin group",
+      "REQ-2.8: Switch to nearby low-fare date",
+      "REQ-2.8: View next week dates",
+      "REQ-2.9: Compose nonstop and airline filters",
+      "REQ-7.3: Show matching route flight statuses"
+    ],
+    "first_failure_locations": {
+      "getByRole('region', { name: 'Flight list', exact: true }).getByRole('listitem', { name: 'Flight JD5162', exact: true }).getByRole('region', { name: 'Fare options', exact: true })": 1,
+      "getByRole('heading', { name: 'Flight results', exact: true })": 5,
+      "getByRole('button', { name: 'Search flights', exact: true }).filter({ visible: true }).or(getByRole('button', { name: 'Update results', exact: true }).filter({ visible: true }))": 1,
+      "getByLabel('Airline', { exact: true })": 2,
+      "getByLabel('Origin', { exact: true })": 1,
+      "getByLabel('Destination', { exact: true })": 1,
+      "getByRole('region', { name: 'Date bar', exact: true }).getByRole('button', { name: '2026-07-22', exact: true })": 1,
+      "getByRole('region', { name: 'Date bar', exact: true }).getByRole('button', { name: '2026-07-28', exact: true })": 1,
+      "getByRole('region', { name: 'Selected passengers', exact: true }).getByRole('listitem', { name: /^Record / }).or(getByRole('region', { name: 'Selected passengers', exact: true }).getByRole('row', { name: /^Record / })).or(getByRole('region', { name: 'Selected passengers', exact: true }).getByRole('group', { name: /^Record / }))": 2,
+      "Error: Time remaining must render a duration: Time remaining: 3229:01:45": 1,
+      "getByRole('menu').filter({ has: getByRole('link', { name: 'Orders', exact: true }) })": 1,
+      "getByRole('link', { name: 'Orders', exact: true })": 10,
+      "getByRole('menu').filter({ has: getByRole('link', { name: 'Personal center', exact: true }) })": 1,
+      "getByRole('link', { name: 'Personal center', exact: true })": 36,
+      "Error: expect(received).toBeGreaterThan(expected)": 5,
+      "getByRole('button', { name: 'More services', exact: true }).or(getByRole('link', { name: 'More services', exact: true }))": 6
+    }
+  }
+}
