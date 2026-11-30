@@ -22,7 +22,7 @@ def main():
         f'{root / "experiments/control/exploration-policy.json"} 和 '
         f'{root / "experiments/control/EXPLORATION.md"}，分析刚完成轨迹并与历史对照；'
         '按总次数限制决定下个分支实验，修改验证后可直接上传付费。'
-        '用户最新要求每20分钟执行一次hook检查状态；运行期间不额外查询日志或轨迹。'
+        '用户最新要求完成事件立即hook，且有20分钟兜底检查；用watch_run.py，运行期间不额外查询日志或轨迹。'
         '上传后启动同样的完成回调并结束等待；完成后再次继续，最终选出证据最好的版本。'
         '不要重复上传已有 run，不要代发消息给别人，不要把诊断副本成绩当正式成绩。'
     )

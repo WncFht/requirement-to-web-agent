@@ -16,7 +16,7 @@
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
-    "Latest user instruction: check status once every 20 minutes using check_every_20m.py",
+    "Latest user instruction: lifecycle event triggers immediate hook, with a 20-minute watchdog using watch_run.py",
     "No additional remote status, log, source or trajectory polling during execution",
     "No official test code, expected selectors or fixture-specific patches in the submitted agent",
     "Download, analyze, and uniquely match meter charges only after completion",

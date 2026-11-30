@@ -80,7 +80,7 @@ def main():
         folder = out / 'runs' / result['run_id']
         folder.mkdir(parents=True, exist_ok=True)
         control = Path(__file__).parent
-        command = [sys.executable, str(control / 'check_every_20m.py'), '--run', result['run_id'],
+        command = [sys.executable, str(control / 'watch_run.py'), '--run', result['run_id'],
                    '--out', str(folder), '--on-complete', sys.executable,
                    str(control / 'resume_exploration.py'), '--run', result['run_id'],
                    '--out', str(folder), '--thread', policy['root_thread']]
