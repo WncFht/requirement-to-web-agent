@@ -37,3 +37,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 新增第 1/10 轮已上传：experiment/ablation-01-timeout-latch，干净提交 6041bf6，run d2acc75a7406，submission d59cfb5d1d57。仅在 c91283c 的 helper 加进程内 TimeoutError 记忆，prompt、runner 和 matcher 检测均不变；72 项回归通过，托管完成 hook 已启动。策略总条目已用 3/12，新增十轮已用 1/10。完成后先核验机制、成绩和费用。下一候选是从 c91283c 出发仅增加 matcherResult.timeout 识别而不加记忆，保持 prompt 不变；根据已完成证据判断是否继续该消融。此后按计划逐轮决定质量审查方案，不自动累积退步修改。不要重复上传当前 run。十轮结束之前 winner 分支仅为暂定参照，最终须比较历史 89 分版本，不能以新版本身份宣称更优。
 
 第 1/10 轮 6041bf6 / d2acc75a7406 已完成分析：46/152，1371.19 秒，实际 0.782965 CNY，65/65 唯一计量匹配。曾执行 25 个登记场景，最新报告只剩 10 passed；不是只曾执行十项。生成包装器已向外传播异常，不能将退步归因于 latch。详情 docs/analysis/2026-12-01-消融01超时记忆付费对照.md。第 2/10 轮准备从 c91283c 仅增加 matcher 超时识别，fc1c3c8，72 项回归通过，保持 prompt 不变。下一步根据这轮完成证据结束等待机制因素拆分，优先验证原始需求与公共导航语义的独立检查；禁止将官方测试具体选择器写进提交。
+
+第 2/10 轮现已上传：experiment/ablation-02-matcher-only，fc1c3c8，run 120c78b037b7，submission 284087faf448；总条目已用 4/12，新增十轮已用 2/10。只增加 matcherResult.timeout 识别，不加 latch，不改 prompt 与 runner。72 项回归及真实浏览器有/无外层捕获对照均完成；托管 hook 已启动。不要重复上传。完成后分析费用、正式质量、实际超时类型及包装器，考虑结束这两项等待机制拆分，下一版优先从当前最佳父版本验证独立的公共需求/导航语义审查，先有能检出损坏的局部实验再付费；不得使用官方选择器作为通用 agent 输入。不要因局部机制生效而自动推广正式质量退步的分支。
