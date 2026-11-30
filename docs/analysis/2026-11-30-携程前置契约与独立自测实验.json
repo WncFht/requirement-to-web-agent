@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "passed": 106,
+    "gained": [
+      "REQ-4.1: Open orders from account menu",
+      "REQ-4.7: Keep order lists scoped to the current account",
+      "REQ-5.1: Open personal center",
+      "REQ-5.1: Expand and collapse reusable information navigation",
+      "REQ-5.10: Delete one traveler after confirmation",
+      "REQ-5.10: Delete only selected traveler records",
+      "REQ-5.11: Delete one address after confirmation",
+      "REQ-5.11: Delete only selected address records",
+      "REQ-5.12: Delete one contact after confirmation",
+      "REQ-5.12: Delete only selected contact records",
+      "REQ-5.13: Delete one invoice title after confirmation",
+      "REQ-5.13: Delete only selected invoice title records",
+      "REQ-5.14: Edit a saved traveler name",
+      "REQ-5.16: Find a traveler created in the current session",
+      "REQ-5.17: Exclude nonmatching notification contacts",
+      "REQ-5.18: Exclude nonmatching invoice titles",
+      "REQ-5.19: Keep a traveler when deletion is declined",
+      "REQ-5.2: Find matching traveler",
+      "REQ-5.2: Show traveler search empty state",
+      "REQ-5.3: Save traveler and retain masked identity",
+      "REQ-5.4: Read recipient and delivery location",
+      "REQ-5.5: Save recipient delivery address",
+      "REQ-5.6: Search a saved contact by name",
+      "REQ-5.7: Save contact with default designation",
+      "REQ-5.8: Find company title by keyword",
+      "REQ-5.9: Save company title and taxpayer identity",
+      "REQ-5.9: Reveal special VAT fields",
+      "REQ-6.7: Reject a password change with an incorrect current password",
+      "REQ-6.9: Reject an incorrect current-email verification code"
+    ],
+    "lost": []
+  },
+  "clock": {
+    "passed": 106,
+    "gained": [],
+    "lost": []
+  },
+  "date": "2026-11-30",
+  "baseline_run": "0bc1c7855707",
+  "baseline_official_passed": 77,
+  "total": 152,
+  "kind": "offline counterfactual; no remote run or generation test",
+  "requirements_sha256": "215f676015e688b37718d2a37091b55bff5464e2bfd7af1375a51aaec1d309be",
+  "evaluator_revision": "e59696bbc68578c3b3da1ad47f9a0ac07e581184",
+  "clock_observation": {
+    "before": "Time remaining: 3229:01:45",
+    "after": "Time remaining: 30:19",
+    "remaining_failure": "REQ-3.8 subsequent exact text assertion",
+    "limitation": "server-start and browser-reset clocks still differ by startup elapsed time"
+  },
+  "isolation_probe": [
+    {
+      "case": "SCN-REQ-5.3-01",
+      "exit_code": 0,
+      "status": "passed",
+      "error": ""
+    },
+    {
+      "case": "SCN-REQ-5.3-02",
+      "exit_code": 1,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 5000ms\n  - waiting for getByRole('listitem', { name: 'Record Wang Wu 53', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwright/lib/matchers/expect.js:224:24)\n    at SCN-REQ-5"
+    },
+    {
+      "case": "SCN-REQ-5.9-03",
+      "exit_code": 1,
+      "status": "failed",
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"to.be.visible\" with timeout 5000ms\n  - waiting for getByRole('listitem', { name: 'Record Shanghai Create Technology Co., Ltd.', exact: true })\n\n    at Proxy.<anonymous> (/private/tmp/three-run-review/node_modules/playwr"
+    }
+  ]
+}
