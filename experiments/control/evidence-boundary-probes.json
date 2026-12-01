@@ -1,0 +1,50 @@
+{
+  "contract_binding": {
+    "scope": "Synthetic real Chromium probes; no official tests or score",
+    "results": [
+      {
+        "roles": [
+          "button"
+        ],
+        "passed": true
+      },
+      {
+        "roles": [
+          "link"
+        ],
+        "passed": false,
+        "error": "synthetic-public-contract: \"My Passengers\" [link]: Expected one visible control; found 0\n\n0 !== 1\n\nSource: \"My Passengers\"(role=link)\n\n1 !== 0\n"
+      },
+      {
+        "scope": null,
+        "passed": false,
+        "error": "synthetic-public-contract: \"My Passengers\" [link]: Expected one visible control; found 2\n\n2 !== 1\n\nSource: \"My Passengers\"(role=link)\n\n1 !== 0\n"
+      },
+      {
+        "scope": {
+          "role": "navigation",
+          "name": "Information management"
+        },
+        "passed": true
+      }
+    ]
+  },
+  "evidence_freshness": {
+    "scope": "Synthetic source freshness probe; original harness unmodified",
+    "before": {
+      "synthetic": {
+        "status": "passed",
+        "check_id": "check-s7s59dfr",
+        "check_status": "passed"
+      }
+    },
+    "after_source_change": {
+      "synthetic": {
+        "status": "passed",
+        "check_id": "check-s7s59dfr",
+        "check_status": "passed"
+      }
+    },
+    "evidence_has_source_hash": false
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "scope": "Full message/tool read of all local archives, with focused frozen-source paid-run comparison; textual edit heuristics are not build fingerprint verification",
+  "corpus": {
+    "scope": "All local trajectory files deduplicated by byte hash; diagnostic/old layouts not pooled with paid frozen samples",
+    "trajectory_paths": 115,
+    "unique_trajectories": 100,
+    "total_messages": 15404,
+    "total_tool_actions": 6430
+  },
+  "tasks": {
+    "bookstack": {
+      "scenarios": 35,
+      "supported": 1,
+      "supported_ids": [
+        "SCN-REQ-1.1-01"
+      ],
+      "source_sha256": "e93a80912ebea576328beebb3ef0fad011f1a4980456b7cfcdf3f61fb398127a"
+    },
+    "stackoverflow": {
+      "scenarios": 66,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "feccc47c4a5bc2a4754b45eec82b3181a63a4a91e008283ba7add503904d9263"
+    },
+    "prestashop": {
+      "scenarios": 86,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "1cd020c5debbe77d017af7fbd8509b0036d5c079f6ad396c7805d2a84455a487"
+    },
+    "keep": {
+      "scenarios": 33,
+      "supported": 2,
+      "supported_ids": [
+        "SCN-REQ-1.1-01",
+        "SCN-REQ-2.2-01"
+      ],
+      "source_sha256": "b1bf79c1579e6bf5fd48034d6e68082e026cd6c3b52abffffdcdd6d6ef101b7c"
+    },
+    "sheet": {
+      "scenarios": 100,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "49a518c520099d30b75dd6a6cea8259dadcea4a6068abc0522d09a7fac5768ea"
+    },
+    "12306": {
+      "scenarios": 142,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b"
+    },
+    "ctrip": {
+      "scenarios": 152,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "215f676015e688b37718d2a37091b55bff5464e2bfd7af1375a51aaec1d309be"
+    },
+    "github": {
+      "scenarios": 100,
+      "supported": 0,
+      "supported_ids": [],
+      "source_sha256": "7849b544d564382887f8bd8c777b7b3f6517bc73dc45eae02175ad96058c102a"
+    }
+  },
+  "historical_test_packs": {
+    "12306": {
+      "files": 98,
+      "bytes": 134966,
+      "sha256": "8bb4d314c56f5b6ffac5f0455bcfabc93b36bc462b5d6a36a2a06f0a4d8cd2d0"
+    },
+    "bookstack": {
+      "files": 27,
+      "bytes": 72850,
+      "sha256": "5604937d08e1af45a90d1e9f75a1ac356c242dd33546ec9f4649964c85296b97"
+    },
+    "ctrip": {
+      "files": 102,
+      "bytes": 144093,
+      "sha256": "72f4fc20aade3db415ba0f8e8b9ec50a3d1d63bc4d4bee219ff02dc4ad58e6e4"
+    },
+    "keep": {
+      "files": 19,
+      "bytes": 54236,
+      "sha256": "e967f416473912cb3464726209b4c641d84e8f9e2b5cb69e2104a67c536cbc4c"
+    },
+    "prestashop": {
+      "files": 57,
+      "bytes": 95490,
+      "sha256": "ad00275b348491b57695157e1328a9ff840c41ec5512e3c40ea0bc46cb7a555e"
+    },
+    "stackoverflow": {
+      "files": 56,
+      "bytes": 207560,
+      "sha256": "f764d45bc46b9df626e9bde015951797af50cef6dbab4f97688092b4aae487f1"
+    }
+  },
+  "frozen_runs": [
+    {"run_id": "015d17d65125", "task": "arc-bench-web--bookstack", "trajectory": "results/c78ab2a-variance-20261201/runs/015d17d65125/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "a5c5f3f79a56a029f6af5ca8708cfd4164ead058f45cda32b7a5d8ee9b366d9b", "message_count": 150, "tool_actions": 52, "first_implementation_message": 16, "first_test_write_message": 73, "browser_test_first_write": 76, "helper_call_lines": ["await checkControls(page, ["], "independent_coverage": {"total": 35, "supported": 1, "unsupported": 34}, "self_check_counts": {"passed": 35, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 1509.47, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 94, "latest_group_browser_check_message": 136},
+    {"run_id": "0b59a11182c8", "task": "arc-bench-web--bookstack", "trajectory": "results/c78ab2a-variance-20261201/runs/0b59a11182c8/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "2712bcff917b724db2f7ab842f09de32f6ce3d4d30e1da2b9fc867061530b9ce", "message_count": 200, "tool_actions": 66, "first_implementation_message": 18, "first_test_write_message": 42, "browser_test_first_write": 42, "helper_call_lines": [], "independent_coverage": {"total": 35, "supported": 1, "unsupported": 34}, "self_check_counts": {"passed": 35, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 3011.13, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 162, "latest_group_browser_check_message": 192},
+    {"run_id": "0b732fd45504", "task": "arc-bench-web--stackoverflow", "trajectory": "results/c78ab2a-variance-20261201/runs/0b732fd45504/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "bb16f445bd6a813944d77e00ccf3316db8fcc41b256537bd505e1f5b50fca5f8", "message_count": 159, "tool_actions": 53, "first_implementation_message": 11, "first_test_write_message": 32, "browser_test_first_write": 74, "helper_call_lines": [], "independent_coverage": {"total": 66, "supported": 0, "unsupported": 66}, "self_check_counts": {"passed": 34, "failed": 0, "blocked": 0, "not_run": 32}, "generation_seconds": 3467.1, "unfinished_check_count": 5, "outer_timeout_actions": [{"message": 77, "seconds": 300.0, "registered_check": true}, {"message": 104, "seconds": 300.0, "registered_check": true}, {"message": 110, "seconds": 300.0, "registered_check": true}, {"message": 125, "seconds": 300.0, "registered_check": true}, {"message": 131, "seconds": 300.0, "registered_check": true}], "outer_timeout_seconds": 1500.0, "heuristic_last_source_edit_message": 145, "latest_group_browser_check_message": 151},
+    {"run_id": "0dc53a425ec9", "task": "arc-bench-web--prestashop", "trajectory": "results/c78ab2a-variance-20261201/runs/0dc53a425ec9/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "c798a8c6cc6e4525d7a13ceada534b64d4b613f705532af393f84c58f3b0d839", "message_count": 199, "tool_actions": 67, "first_implementation_message": 18, "first_test_write_message": 153, "browser_test_first_write": 162, "helper_call_lines": [], "independent_coverage": {"total": 86, "supported": 0, "unsupported": 86}, "self_check_counts": {"passed": 27, "failed": 0, "blocked": 0, "not_run": 59}, "generation_seconds": 3535.67, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 180, "latest_group_browser_check_message": 189},
+    {"run_id": "27b8f568b472", "task": "arc-bench-web--stackoverflow", "trajectory": "results/c78ab2a-variance-20261201/runs/27b8f568b472/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "ad4de32060794435de0f0163a410284191bea33aff9105f18e9f4dbefa3e784d", "message_count": 241, "tool_actions": 85, "first_implementation_message": 15, "first_test_write_message": 27, "browser_test_first_write": 48, "helper_call_lines": [], "independent_coverage": {"total": 66, "supported": 0, "unsupported": 66}, "self_check_counts": {"passed": 2, "failed": 0, "blocked": 0, "not_run": 64}, "generation_seconds": 3376.3, "unfinished_check_count": 1, "outer_timeout_actions": [{"message": 227, "seconds": 300.0, "registered_check": true}], "outer_timeout_seconds": 300.0, "heuristic_last_source_edit_message": 224, "latest_group_browser_check_message": 235},
+    {"run_id": "45a4413ef0e2", "task": "arc-bench-web--keep", "trajectory": "results/c78ab2a-variance-20261201/runs/45a4413ef0e2/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "ef45fa6fae8e1b40fdf9e6bae09d111a5b497e6ae5321d4a4f29da0b98f3025d", "message_count": 152, "tool_actions": 50, "first_implementation_message": 12, "first_test_write_message": 30, "browser_test_first_write": 39, "helper_call_lines": ["await checkControls(page, CONTRACTS);"], "independent_coverage": {"total": 33, "supported": 2, "unsupported": 31}, "self_check_counts": {"passed": 33, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 1562.09, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 96, "latest_group_browser_check_message": 132},
+    {"run_id": "5574c93fa557", "task": "arc-bench-web--sheet", "trajectory": "results/c78ab2a-variance-20261201/runs/5574c93fa557/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "fa33385293885d48298d935be5fed270273efb2e7f3c47c16f4f7f618bc1fb3f", "message_count": 327, "tool_actions": 111, "first_implementation_message": 12, "first_test_write_message": 147, "browser_test_first_write": 150, "helper_call_lines": [], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 16, "failed": 0, "blocked": 0, "not_run": 84}, "generation_seconds": 3454.09, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 315, "latest_group_browser_check_message": 318},
+    {"run_id": "5c6af1f40b48", "task": "arc-bench-web--bookstack", "trajectory": "results/c78ab2a-variance-20261201/runs/5c6af1f40b48/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "104516022efc86eef5399d088c62c9c1809fcd477b07dea9bd70315d01abab66", "message_count": 146, "tool_actions": 50, "first_implementation_message": 18, "first_test_write_message": 24, "browser_test_first_write": 30, "helper_call_lines": ["await checkControls(page, contracts.filter(entry => entry.source === 'REQ-1.1'));"], "independent_coverage": {"total": 35, "supported": 1, "unsupported": 34}, "self_check_counts": {"passed": 35, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 1644.96, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 111, "latest_group_browser_check_message": 135},
+    {"run_id": "5e2112f84b2f", "task": "arc-bench-web--sheet", "trajectory": "results/c78ab2a-variance-20261201/runs/5e2112f84b2f/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "cb0fe0938c26fcf1cd451f27c5e1b63ecb8a4a8e6de956dacf40addebcf0345f", "message_count": 194, "tool_actions": 64, "first_implementation_message": 11, "first_test_write_message": 152, "browser_test_first_write": 164, "helper_call_lines": ["await checkControls(page, contract('REQ-1-2-1').slice(0, 1).concat(contract('REQ-1-3-1').slice(0, 1)));", "await checkControls(page, contract('REQ-1-2-2'));", "await checkControls(page, contract('REQ-1-2-1').slice(1));", "await checkControls(page, contract('REQ-1-3-1').slice(1));", "await checkControls(page, contract('REQ-2-1').slice(0, 1));", "await checkControls(page, contract('REQ-5-1-1'));", "await openData(page); await checkControls(page, contract('REQ-5-3-1'));"], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 22, "failed": 0, "blocked": 0, "not_run": 78}, "generation_seconds": 3600.12, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 161, "latest_group_browser_check_message": 190},
+    {"run_id": "606adf881171", "task": "arc-bench-web--12306", "trajectory": "results/c78ab2a-variance-20261201/runs/606adf881171/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "c01c324dd374e2a3dbfe9969505cf426d4cad42cec0ed5f5cde9d7d22b18a3cc", "message_count": 167, "tool_actions": 55, "first_implementation_message": 18, "first_test_write_message": 60, "browser_test_first_write": 63, "helper_call_lines": [], "independent_coverage": {"total": 142, "supported": 0, "unsupported": 142}, "self_check_counts": {"passed": 32, "failed": 0, "blocked": 0, "not_run": 110}, "generation_seconds": 2229.91, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 138, "latest_group_browser_check_message": 153},
+    {"run_id": "7834de15f65b", "task": "arc-bench-web--12306", "trajectory": "results/c78ab2a-variance-20261201/runs/7834de15f65b/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "c2e985538a68793f42c95a5af49b6ed5c481a4ea3a4e8e9eec4cb82095eb142d", "message_count": 192, "tool_actions": 64, "first_implementation_message": 16, "first_test_write_message": 50, "browser_test_first_write": 53, "helper_call_lines": [], "independent_coverage": {"total": 142, "supported": 0, "unsupported": 142}, "self_check_counts": {"passed": 40, "failed": 0, "blocked": 0, "not_run": 102}, "generation_seconds": 3443.75, "unfinished_check_count": 6, "outer_timeout_actions": [{"message": 62, "seconds": 300.0, "registered_check": true}, {"message": 107, "seconds": 300.0, "registered_check": true}, {"message": 128, "seconds": 300.0, "registered_check": true}, {"message": 155, "seconds": 300.0, "registered_check": true}, {"message": 161, "seconds": 300.0, "registered_check": true}, {"message": 173, "seconds": 208.1615896379808, "registered_check": true}], "outer_timeout_seconds": 1708.1615896379808, "heuristic_last_source_edit_message": 179, "latest_group_browser_check_message": 182},
+    {"run_id": "7ce5e6a7292f", "task": "arc-bench-web--sheet", "trajectory": "results/c78ab2a-variance-20261201/runs/7ce5e6a7292f/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "a8afb3ef6ab74b9fe84e2602539233788143df5cf41149a097c2f8b994febebb", "message_count": 289, "tool_actions": 101, "first_implementation_message": 13, "first_test_write_message": 175, "browser_test_first_write": 187, "helper_call_lines": [], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 25, "failed": 0, "blocked": 0, "not_run": 75}, "generation_seconds": 3542.29, "unfinished_check_count": 1, "outer_timeout_actions": [{"message": 200, "seconds": 300.0, "registered_check": true}], "outer_timeout_seconds": 300.0, "heuristic_last_source_edit_message": 263, "latest_group_browser_check_message": 278},
+    {"run_id": "7fea1493eaaf", "task": "arc-bench-web--ctrip", "trajectory": "results/c78ab2a-variance-20261201/runs/7fea1493eaaf/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "142ea8503f25b644dbe581fc3d32f8c863f15f4fbb7454b2270d15167d10e899", "message_count": 169, "tool_actions": 55, "first_implementation_message": 12, "first_test_write_message": 63, "browser_test_first_write": 66, "helper_call_lines": [], "independent_coverage": {"total": 152, "supported": 0, "unsupported": 152}, "self_check_counts": {"passed": 21, "failed": 0, "blocked": 0, "not_run": 131}, "generation_seconds": 3356.38, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 156, "latest_group_browser_check_message": 159},
+    {"run_id": "86a74a996ebf", "task": "arc-bench-web--github", "trajectory": "results/c78ab2a-variance-20261201/runs/86a74a996ebf/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "80762d8f0196aaad3b3835d4154e4a5044f5aefce4dfd68bf03c88ecb8a18c66", "message_count": 202, "tool_actions": 68, "first_implementation_message": 11, "first_test_write_message": 32, "browser_test_first_write": 48, "helper_call_lines": [], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 61, "failed": 1, "blocked": 0, "not_run": 38}, "generation_seconds": 3476.56, "unfinished_check_count": 3, "outer_timeout_actions": [{"message": 69, "seconds": 300.0, "registered_check": true}], "outer_timeout_seconds": 300.0, "heuristic_last_source_edit_message": 185, "latest_group_browser_check_message": 191},
+    {"run_id": "992a76225ba4", "task": "arc-bench-web--keep", "trajectory": "results/c78ab2a-variance-20261201/runs/992a76225ba4/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "e74bdeb51bf3d6075a13644986c9855e71007bb8220f1c7f660449a92402667a", "message_count": 171, "tool_actions": 61, "first_implementation_message": 19, "first_test_write_message": 34, "browser_test_first_write": 43, "helper_call_lines": [], "independent_coverage": {"total": 33, "supported": 2, "unsupported": 31}, "self_check_counts": {"passed": 33, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 1713.61, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 147, "latest_group_browser_check_message": 156},
+    {"run_id": "b21fe3241b71", "task": "arc-bench-web--stackoverflow", "trajectory": "results/c78ab2a-variance-20261201/runs/b21fe3241b71/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "d094412a0015a6c88699f2f159d2b5d3685802dc51200716025f01bfcb7d9277", "message_count": 182, "tool_actions": 60, "first_implementation_message": 21, "first_test_write_message": 81, "browser_test_first_write": 120, "helper_call_lines": [], "independent_coverage": {"total": 66, "supported": 0, "unsupported": 66}, "self_check_counts": {"passed": 17, "failed": 0, "blocked": 0, "not_run": 49}, "generation_seconds": 3102.57, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 171, "latest_group_browser_check_message": 174},
+    {"run_id": "cef978b76064", "task": "arc-bench-web--12306", "trajectory": "results/c78ab2a-variance-20261201/runs/cef978b76064/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "26c8ee8ce1c3d3f3489f5014b4d84e36ff68eb8d645a016aefb8fce8bffb81ca", "message_count": 179, "tool_actions": 63, "first_implementation_message": 16, "first_test_write_message": 34, "browser_test_first_write": 58, "helper_call_lines": ["await home(page); await checkControls(page, contracts.slice(0,6));", "await checkControls(page, [contracts[6], contracts[7]]);"], "independent_coverage": {"total": 142, "supported": 0, "unsupported": 142}, "self_check_counts": {"passed": 24, "failed": 0, "blocked": 0, "not_run": 118}, "generation_seconds": 3013.96, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 155, "latest_group_browser_check_message": 168},
+    {"run_id": "d229a637e8d1", "task": "arc-bench-web--prestashop", "trajectory": "results/c78ab2a-variance-20261201/runs/d229a637e8d1/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "7831cbfccc369f4287ea7ec0391db0582647c9d12d1cb64cf8bfe84641247766", "message_count": 197, "tool_actions": 67, "first_implementation_message": 15, "first_test_write_message": 75, "browser_test_first_write": 78, "helper_call_lines": [], "independent_coverage": {"total": 86, "supported": 0, "unsupported": 86}, "self_check_counts": {"passed": 86, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 2268.97, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 156, "latest_group_browser_check_message": 180},
+    {"run_id": "ddd34ccb7cf8", "task": "arc-bench-web--ctrip", "trajectory": "results/c78ab2a-variance-20261201/runs/ddd34ccb7cf8/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "051a84ceab874f24ea12c02beb0a9e630cccba54b9fd7d188f44cf714cb2007a", "message_count": 221, "tool_actions": 73, "first_implementation_message": 18, "first_test_write_message": 54, "browser_test_first_write": 72, "helper_call_lines": [], "independent_coverage": {"total": 152, "supported": 0, "unsupported": 152}, "self_check_counts": {"passed": 77, "failed": 0, "blocked": 0, "not_run": 75}, "generation_seconds": 3125.3, "unfinished_check_count": 0, "outer_timeout_actions": [{"message": 54, "seconds": 300.0, "registered_check": false}], "outer_timeout_seconds": 300.0, "heuristic_last_source_edit_message": 180, "latest_group_browser_check_message": 210},
+    {"run_id": "e31553db6ccd", "task": "arc-bench-web--github", "trajectory": "results/c78ab2a-variance-20261201/runs/e31553db6ccd/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "a8e74bbef612e2f640c24bef41ffe3d8445e7b92347369bbb509f7bf3edc3e3c", "message_count": 184, "tool_actions": 72, "first_implementation_message": 12, "first_test_write_message": 102, "browser_test_first_write": 117, "helper_call_lines": [], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 16, "failed": 0, "blocked": 0, "not_run": 84}, "generation_seconds": 3393.51, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 170, "latest_group_browser_check_message": 173},
+    {"run_id": "e47b376b406b", "task": "arc-bench-web--prestashop", "trajectory": "results/c78ab2a-variance-20261201/runs/e47b376b406b/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "084b674ee8e9ea6eccc5627203edd09d81616b6266d01d17a231fc87e9a02869", "message_count": 265, "tool_actions": 107, "first_implementation_message": 15, "first_test_write_message": 75, "browser_test_first_write": 96, "helper_call_lines": [], "independent_coverage": {"total": 86, "supported": 0, "unsupported": 86}, "self_check_counts": {"passed": 86, "failed": 0, "blocked": 0, "not_run": 0}, "generation_seconds": 2844.23, "unfinished_check_count": 0, "outer_timeout_actions": [], "outer_timeout_seconds": 0, "heuristic_last_source_edit_message": 240, "latest_group_browser_check_message": 246},
+    {"run_id": "e9b478368fcf", "task": "arc-bench-web--github", "trajectory": "results/c78ab2a-variance-20261201/runs/e9b478368fcf/artifact/.arc_adapter/trajectory.json", "trajectory_sha256": "48b50d8747c0ea1e48b38e1ba9105d840a752048ef1560e49e0d3cc55aafcdbf", "message_count": 262, "tool_actions": 90, "first_implementation_message": 13, "first_test_write_message": 44, "browser_test_first_write": 44, "helper_call_lines": [], "independent_coverage": {"total": 100, "supported": 0, "unsupported": 100}, "self_check_counts": {"passed": 67, "failed": 0, "blocked": 0, "not_run": 33}, "generation_seconds": 3259.15, "unfinished_check_count": 0, "outer_timeout_actions": [{"message": 209, "seconds": 300.0, "registered_check": false}], "outer_timeout_seconds": 300.0, "heuristic_last_source_edit_message": 254, "latest_group_browser_check_message": 257}
+  ]
+}
