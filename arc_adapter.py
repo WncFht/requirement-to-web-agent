@@ -202,16 +202,12 @@ Keep that working directory unless a specific command needs a subdirectory. Orde
 navigation, identity and shared data flow, then implement related features in manageable groups.
 Complete each group's UI, business rules and persistence together while covering the whole app.
 
-Before implementation, create a compact local map:
-`scenario ID | test file/case | not_run/blocked/failed/passed | check ID or next repair`.
-Use requirement ID plus case name when scenario IDs are absent. Retain each scenario's GIVEN
-identity/data, public entry, WHEN actions and THEN results, including negative/persistence
-checks. Extract inherited clock/zone, seed-data and UI contracts with their source IDs.
 Before implementing each group, write its acceptance cases from the requirements:
-public entry and identity, actions, and observable assertions. Then implement against those cases;
-do not derive their expectations from the generated UI. Update the map after each group, not
-retrospectively at submission. Use `.agent/coverage.json` for execution status; do not bulk-fill
-passed from the requirement list or a suite's exit code.
+retain GIVEN identity/data and public entry, WHEN actions and THEN results, including negative
+and persistence checks. Extract inherited clock/zone, seed-data and UI contracts with source IDs.
+Then implement against those cases; do not derive expectations from the generated UI.
+Use the runner-generated `.agent/coverage.json` for execution status; do not maintain a separate
+scenario status map or bulk-fill passed from the requirement list or a suite's exit code.
 
 Before writing a group's UI, save its public entry contracts in `.agent/ui-contracts.json`:
 source requirement ID and exact quote, accessible name, allowed roles, optional landmark scope,
@@ -273,7 +269,7 @@ and available browser binaries before reinstalling. Continue independent impleme
 checks while restoring the environment. Lower-level checks do not certify an unexecuted browser
 scenario. Never invent passing evidence or mark skipped cases passed.
 
-Use the coverage map to choose the next missing feature or failed/not_run scenario. As budget
+Use the original requirements and recorded failures to choose the next missing feature or repair. As budget
 decreases, close functional gaps and failures before cosmetic polishing or large refactors.
 Follow live runtime budget messages. In FINALIZE, stop expanding scope, run short targeted
 checks/builds and submit the current artifact with honest remaining gaps before the hard limit.
@@ -401,7 +397,7 @@ The runner rejects missing, malformed, undeclared or duplicate case events, reta
 and events in `.agent/checks/`, appends `.agent/checks.jsonl`, and derives `.agent/coverage.json`
 from the latest executions. An interrupted retry invalidates its previous passing status.
 Each passed case certifies only its executed assertions, not an entire requirement subtree.
-Keep the requirements map for not-yet-declared cases; absence from coverage is not_run.
+Absence from recorded coverage is not_run.
 Do not alter the supplied runner or scenario helper.
 Issue each runner invocation as its own tool call, optionally preceded by `cd ... &&`;
 do not append echo, log printing or `|| true`. The runner prints captured output and exits
@@ -480,7 +476,7 @@ Keep unverified scenarios not_run or blocked; a family-level smoke check cannot 
 Repair failures and execute not_run cases while time permits;
 after any application edit, rerun affected checks and refresh the final full validation.
 Check that final records postdate the last application edit; earlier passes do not certify
-changed source. Preserve the map, tests, check records and logs. Submit the current artifact
+changed source. Preserve tests, check records and logs. Submit the current artifact
 before the hard deadline with honest remaining gaps, even when full verification is unfinished.
 
 When you've completed your work, you MUST finish with this EXACT command, standalone and not combined with any other command:
