@@ -1,0 +1,147 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Observed failure symptoms and paired outcomes; no intervention performed",
+  "sample_reports": {
+    "45a4413ef0e2": "results/c78ab2a-variance-20261201/diagnostic-batch/keep/45a4413ef0e2/report.json",
+    "992a76225ba4": "results/c78ab2a-variance-20261201/diagnostic-batch/keep/992a76225ba4/report.json"
+  },
+  "cases_total": 33,
+  "modules": {
+    "REQ-1": {
+      "total": 2,
+      "passed": {
+        "45a4413ef0e2": 2,
+        "992a76225ba4": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    },
+    "REQ-2": {
+      "total": 21,
+      "passed": {
+        "45a4413ef0e2": 17,
+        "992a76225ba4": 19
+      },
+      "stability": {
+        "always_pass": 17,
+        "always_nonpass": 2,
+        "variable": 2
+      }
+    },
+    "REQ-3": {
+      "total": 6,
+      "passed": {
+        "45a4413ef0e2": 6,
+        "992a76225ba4": 6
+      },
+      "stability": {
+        "always_pass": 6
+      }
+    },
+    "REQ-4": {
+      "total": 2,
+      "passed": {
+        "45a4413ef0e2": 2,
+        "992a76225ba4": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    },
+    "REQ-5": {
+      "total": 2,
+      "passed": {
+        "45a4413ef0e2": 2,
+        "992a76225ba4": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    }
+  },
+  "stability": {
+    "always_pass": 29,
+    "always_nonpass": 2,
+    "variable": 2
+  },
+  "failure_symptoms": {
+    "45a4413ef0e2": {
+      "other_wait": 3,
+      "heading_locator": 1
+    },
+    "992a76225ba4": {
+      "other_wait": 1,
+      "heading_locator": 1
+    }
+  },
+  "pairs": {
+    "45a4413ef0e2->992a76225ba4": {
+      "both_pass": 29,
+      "both_nonpass": 2,
+      "gain": 2
+    }
+  },
+  "report_sha256": {
+    "45a4413ef0e2": "2b4b8034ae0b13ee77e9463383804e0f17b5814a06ee3064738e5caf854e99a6",
+    "992a76225ba4": "68004cc55e57693445ef95f025f9b24c371ac643ef6fe0120e17efce74d1d54a"
+  },
+  "formal_vs_diagnostic": {
+    "45a4413ef0e2": {
+      "formal": 31,
+      "diagnostic": 29
+    },
+    "992a76225ba4": {
+      "formal": 31,
+      "diagnostic": 31
+    }
+  },
+  "first_failure_clusters": {
+    "45a4413ef0e2": {
+      "Locator:  getByRole('region', { name: 'Field e9d686b2df332fd0', exact: true }).or(getByRole('group', { name: 'Field e9d686b2df332fd0', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1,
+      "Locator:  getByRole('region', { name: 'Field 0a2afe92fa7bc22a', exact: true }).or(getByRole('group', { name: 'Field 0a2afe92fa7bc22a', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1,
+      "Locator:  getByRole('region', { name: 'Field ac966fec8dd2fea2', exact: true }).or(getByRole('group', { name: 'Field ac966fec8dd2fea2', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1,
+      "Locator:  getByRole('region', { name: 'Field 16d95e7b946a85a5', exact: true }).or(getByRole('group', { name: 'Field 16d95e7b946a85a5', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1
+    },
+    "992a76225ba4": {
+      "Locator:  getByRole('region', { name: 'Field 8cb42ae81d66d17f', exact: true }).or(getByRole('group', { name: 'Field 8cb42ae81d66d17f', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1,
+      "Locator:  getByRole('region', { name: 'Field f1bca5bbacb7e175', exact: true }).or(getByRole('group', { name: 'Field f1bca5bbacb7e175', exact: true })).or(locator('article, li, tr, [role=\"article\"], [role=\"listitem\"], [role=\"row\"]').filter({": 1
+    }
+  },
+  "evidence_limit": "Diagnostic replay only. Counts matching formal results do not prove identical per-case official outcomes; differing counts forbid official per-case attribution. Full first errors remain in hashed local reports.",
+  "cases": [
+    {"title": "REQ-1.1: Collapse and expand the sidebar", "module": "REQ-1", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-1.1: Open the workspace", "module": "REQ-1", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Separate pinned and regular notes", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Autosave on closing the editor", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Keep a created note after reload", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.3: Save an edited note", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Dismiss deletion notifications", "module": "REQ-2", "stability": "always_nonpass", "observations": {"45a4413ef0e2": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.4.spec.ts", "error_sha256": "2b02a802662b8dbd38d5becd408fdc97fe4f47d6d0c082c440c85695c99f1e00"}, "992a76225ba4": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.4.spec.ts", "error_sha256": "3a914fb84b6589f725ad5dad90a5c0eda2685253daf1daa05606b9562f00a2ef"}}},
+    {"title": "REQ-2.4: Move a deleted note to Trash", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Undo deletion", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5: Empty Trash without deleting active notes", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5: Keep a deleted note in Trash after reload", "module": "REQ-2", "stability": "always_nonpass", "observations": {"45a4413ef0e2": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.5.spec.ts", "error_sha256": "f1a496634aee180e290ab15a616436ed38cf9dae92f0183e019b1ba0a6ab89d3"}, "992a76225ba4": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.5.spec.ts", "error_sha256": "bc27b8600413342ddbbb94e9970c1e9b6fd1c3548b60e45f234374bdd3c38f77"}}},
+    {"title": "REQ-2.5: Show deleted notes separately", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Archive a note into its separate list", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Unarchive the selected note", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Undo archiving", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.7: Color an existing note", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.7: Create a colored note", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Assign multiple labels and filter by either", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Create a note with Reminders", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Remove an assigned label", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Create a pinned note", "module": "REQ-2", "stability": "variable", "observations": {"45a4413ef0e2": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.9.spec.ts", "error_sha256": "de12f04510ebf4424eeef8701abf95ec2d63d4ed207a8f3582a59bf0293ab96b"}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Pin an existing note", "module": "REQ-2", "stability": "variable", "observations": {"45a4413ef0e2": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.9.spec.ts", "error_sha256": "05c2e810895d680887fafcdc4326f12c933a62f2cbc558160c80d949d71d3bea"}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Unpin an existing note", "module": "REQ-2", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1: Create a user label", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Filter by a user label", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Filter by the default Reminders label", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Return to the complete notes list", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Delete a label without deleting its note", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Rename a label and retain membership", "module": "REQ-3", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Choose a suggested label filter", "module": "REQ-4", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Search title and content with highlights", "module": "REQ-4", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1: Save settings and discard canceled changes", "module": "REQ-5", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2: Switch grid to list and back", "module": "REQ-5", "stability": "always_pass", "observations": {"45a4413ef0e2": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}, "992a76225ba4": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}}}
+  ]
+}

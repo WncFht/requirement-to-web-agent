@@ -429,12 +429,19 @@
       "task_id": "arc-bench-web--keep",
       "replication": 3,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T09:38:39.599248+00:00",
       "run_id": "992a76225ba4",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/992a76225ba4",
-      "started_requested_at": "2026-12-01T09:38:44.690117+00:00"
+      "started_requested_at": "2026-12-01T09:38:44.690117+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 31,
+      "failed_count": 2,
+      "finished_at": "2026-12-01T10:09:06.024871",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-Keep与商店第三次复测.md"
     },
     {
       "job_id": "prestashop-r3",
@@ -442,12 +449,19 @@
       "task_id": "arc-bench-web--prestashop",
       "replication": 3,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T09:39:17.248527+00:00",
       "run_id": "d229a637e8d1",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/d229a637e8d1",
-      "started_requested_at": "2026-12-01T09:39:18.746338+00:00"
+      "started_requested_at": "2026-12-01T09:39:18.746338+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 5,
+      "failed_count": 81,
+      "finished_at": "2026-12-01T10:33:03.432090",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-Keep与商店第三次复测.md"
     },
     {
       "job_id": "stackoverflow-r3",
@@ -455,7 +469,12 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T11:13:30.663750+00:00",
+      "run_id": "0b732fd45504",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/0b732fd45504",
+      "started_requested_at": "2026-12-01T11:13:31.305913+00:00"
     },
     {
       "job_id": "github-r3",
@@ -463,7 +482,12 @@
       "task_id": "arc-bench-web--github",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T11:14:06.775473+00:00",
+      "run_id": "86a74a996ebf",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/86a74a996ebf",
+      "started_requested_at": "2026-12-01T11:14:07.423602+00:00"
     },
     {
       "job_id": "sheet-r3",

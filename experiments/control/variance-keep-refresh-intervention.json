@@ -1,0 +1,144 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Diagnostic worker control and one behavior intervention on copied application; original source/server/tests unchanged; one execution per condition",
+  "sample_reports": {
+    "parallel": "results/c78ab2a-variance-20261201/diagnostic-batch/keep/992a76225ba4/report.json",
+    "serial": "results/c78ab2a-variance-20261201/diagnostic-serial/keep/992a76225ba4/report.json",
+    "persist_view": "results/c78ab2a-variance-20261201/diagnostic-view-persistence/keep/992a76225ba4/report.json"
+  },
+  "cases_total": 33,
+  "modules": {
+    "REQ-1": {
+      "total": 2,
+      "passed": {
+        "parallel": 2,
+        "serial": 2,
+        "persist_view": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    },
+    "REQ-2": {
+      "total": 21,
+      "passed": {
+        "parallel": 19,
+        "serial": 19,
+        "persist_view": 21
+      },
+      "stability": {
+        "always_pass": 19,
+        "variable": 2
+      }
+    },
+    "REQ-3": {
+      "total": 6,
+      "passed": {
+        "parallel": 6,
+        "serial": 6,
+        "persist_view": 6
+      },
+      "stability": {
+        "always_pass": 6
+      }
+    },
+    "REQ-4": {
+      "total": 2,
+      "passed": {
+        "parallel": 2,
+        "serial": 2,
+        "persist_view": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    },
+    "REQ-5": {
+      "total": 2,
+      "passed": {
+        "parallel": 2,
+        "serial": 2,
+        "persist_view": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    }
+  },
+  "stability": {
+    "always_pass": 31,
+    "variable": 2
+  },
+  "failure_symptoms": {
+    "parallel": {
+      "other_wait": 1,
+      "heading_locator": 1
+    },
+    "serial": {
+      "other_wait": 1,
+      "heading_locator": 1
+    },
+    "persist_view": {}
+  },
+  "pairs": {
+    "parallel->serial": {
+      "both_pass": 31,
+      "both_nonpass": 2
+    },
+    "parallel->persist_view": {
+      "both_pass": 31,
+      "gain": 2
+    },
+    "serial->persist_view": {
+      "both_pass": 31,
+      "gain": 2
+    }
+  },
+  "report_sha256": {
+    "parallel": "68004cc55e57693445ef95f025f9b24c371ac643ef6fe0120e17efce74d1d54a",
+    "serial": "c655bdd4ec5ee909a47293fda5ba16648658eabed686ed3099e9142a9eb36142",
+    "persist_view": "8796ec33b2d32ff80ece8bd37f2a67bf91ca311f2f0e0003aebf4edb5402239f"
+  },
+  "intervention": {
+    "scope": "Diagnostic copy only; not paid score",
+    "change": "Persist current view across refresh using sessionStorage; server/tests unchanged",
+    "original_app_sha256": "96e444d6c6d26c458757f25a467135714f02843c5dd212b65180d618c76e1f34",
+    "patched_app_sha256": "98e8ab3a7ee3bda77dac0b8c1997aa88e6ebfbff8e55bcce442a09a0d53e5163"
+  },
+  "result": "Parallel=31, serial=31, serial+view persistence=33. Two expected refresh failures pass after current-view persistence; official score remains31/33.",
+  "cases": [
+    {"title": "REQ-1.1: Collapse and expand the sidebar", "module": "REQ-1", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-1.1: Open the workspace", "module": "REQ-1", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Separate pinned and regular notes", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Autosave on closing the editor", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Keep a created note after reload", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.3: Save an edited note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Dismiss deletion notifications", "module": "REQ-2", "stability": "variable", "observations": {"parallel": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.4.spec.ts", "error_sha256": "3a914fb84b6589f725ad5dad90a5c0eda2685253daf1daa05606b9562f00a2ef"}, "serial": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.4.spec.ts", "error_sha256": "6dc9a39a2933c7e87f33e08258f49a6bb67c30277c81d325d141ff052304b20c"}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Move a deleted note to Trash", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Undo deletion", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5: Empty Trash without deleting active notes", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5: Keep a deleted note in Trash after reload", "module": "REQ-2", "stability": "variable", "observations": {"parallel": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.5.spec.ts", "error_sha256": "bc27b8600413342ddbbb94e9970c1e9b6fd1c3548b60e45f234374bdd3c38f77"}, "serial": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.5.spec.ts", "error_sha256": "f8c45906d1352a7947893e8f063b85a774eb6a5ac2060cbb07207395b751aeba"}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5: Show deleted notes separately", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Archive a note into its separate list", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Unarchive the selected note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Undo archiving", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.7: Color an existing note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.7: Create a colored note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Assign multiple labels and filter by either", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Create a note with Reminders", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.8: Remove an assigned label", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Create a pinned note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Pin an existing note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.9: Unpin an existing note", "module": "REQ-2", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-2.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1: Create a user label", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Filter by a user label", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Filter by the default Reminders label", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Return to the complete notes list", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Delete a label without deleting its note", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Rename a label and retain membership", "module": "REQ-3", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Choose a suggested label filter", "module": "REQ-4", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Search title and content with highlights", "module": "REQ-4", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1: Save settings and discard canceled changes", "module": "REQ-5", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2: Switch grid to list and back", "module": "REQ-5", "stability": "always_pass", "observations": {"parallel": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}, "serial": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}, "persist_view": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}}}
+  ]
+}
