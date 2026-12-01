@@ -61,3 +61,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 7/10 轮已上传：experiment/ablation-07-failure-source，edae9ec，run d8d9fe19e474，submission 1d5d17d9afef。总条目已用 9/12，新增十轮已用 7/10。托管服务 local.arcbench.watch.d8d9fe19e474 已启动；完成事件回调及独立二十分钟兜底已登记。运行期间不额外访问状态/日志/轨迹。完成后在 trajectory 工具结果搜索 Public source for self-check，核对触发次数、注入源是否原文、后续实现/期待变化和正式结果/费用，再决定第 8/10 轮，不重复上传。最佳仍 c78ab2a 正式 94。
 
 第 7/10 轮 edae9ec / d8d9fe19e474 已分析：正式与固定重放 82/152，1530.02 秒，实扣 1.093893 CNY，80/80 唯一匹配。原文反馈实际为零：started 账本快照提前消费 check ID，最终失败被去重。旧/新逻辑按真实完整账本重放为 0/12 次注入，不重发；不能据此判断反馈策略有效性。下一轮从 edae9ec 仅跳过 started 记录，71e93eb，78 全回归及真实运行器→环境→观察模板集成测试通过。详情 docs/analysis/2026-12-01-消融07失败反馈投递漏洞.md。当前最佳仍 c78ab2a/94；第 8/10 轮完成后核对实际工具消息是否含原文、是否裁剪、实现/期待修复顺序，再比较正式质量和费用。
+
+第 8/10 轮已上传：experiment/ablation-08-final-failure，71e93eb，run b30586bbbfb4，submission 3665cc534a9c。总条目已用 10/12，新增十轮已用 8/10。托管服务 local.arcbench.watch.b30586bbbfb4 已核验 running，scheduled-check.json 已登记独立二十分钟检查；完成事件回调启动同一 root_thread。运行期间不额外查询状态/日志/轨迹。完成后同时查 raw_output 与呈现文本中的 Public source for self-check，核对真实触发、裁剪、原文保真以及实现/期待修复，再比较正式分数和费用；不能只看最终自测数量。不要重复上传。剩余新增授权版本两轮，需串行分析后决定；最佳仍 c78ab2a 正式 94。
