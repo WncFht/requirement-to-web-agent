@@ -7,6 +7,12 @@
 - [Mini6 以来的演进图与有效性](docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md)、[分支与提交索引](docs/2026-12-01-实验分支与提交索引.md)、[全任务方差复测计划](docs/analysis/2026-12-01-c78ab2a全任务方差复测.md)。
 - 上游来源、许可证与修改范围：[UPSTREAM.json](vendor/mini-swe-agent/UPSTREAM.json)、[LICENSE.md](vendor/mini-swe-agent/LICENSE.md)。
 
+## Markdown 预览
+
+本机使用 Markdown Preview Enhanced，与其他仓库共享主题、外观切换和伪代码渲染。运行 `bash scripts/crossnote-links.sh` 接入 `~/src/agent-maintenance/assets/.crossnote`（可用 `CROSSNOTE_SRC` 覆盖），再将 `.vscode/settings.example.json` 复制为 `.vscode/settings.json`。已有本地设置时只合并示例中的预览选项。`.crossnote/` 和实际 settings.json 是机器本地配置，不进入 Git 或 agent 上传包；主题由 agent-maintenance 维护。
+
+在 VS Code 中用命令 `Markdown Preview Enhanced: Open Preview to the Side` 打开。首次接入后关闭旧预览再打开；右下角可切换跟随系统、暖纸、深色等外观。`bash scripts/crossnote-links.sh --check` 校验共享链接，主题更新造成运行脚本硬链过期时重跑不带参数的命令修复。
+
 ## 执行与验证
 
 `main.py → arc_adapter.py → 仓内 DefaultAgent/LitellmModel → LocalEnvironment → Bash`。入口显式选择 `vendor/mini-swe-agent/src`，避免环境里另一个已安装版本覆盖本仓修改；requirements 安装同一份本地源码。模型参数和总 step/time 配置沿用 bash 基线，默认 reasoning effort 为 `low`。

@@ -23,3 +23,7 @@ experiments/control/*.lock
 *.egg-info/
 .ruff_cache/
 build/
+
+# Machine-local Markdown Preview Enhanced links and workspace settings
+/.crossnote/
+/.vscode/settings.json

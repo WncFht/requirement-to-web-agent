@@ -1,0 +1,9 @@
+{
+  "markdown-preview-enhanced.previewTheme": "none.css",
+  "markdown-preview-enhanced.previewColorScheme": "systemColorScheme",
+  "markdown-preview-enhanced.mermaidTheme": "default",
+  "markdown-preview-enhanced.mathRenderingOption": "KaTeX",
+  "markdown-preview-enhanced.enablePreviewScripts": true,
+  "markdown-preview-enhanced.enableWikiLinkSyntax": false,
+  "markdown-preview-enhanced.breakOnSingleNewLine": false
+}
