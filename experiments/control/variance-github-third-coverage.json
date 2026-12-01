@@ -1,0 +1,637 @@
+{
+  "scope": "Public-source scenarios and latest agent ledger only; not official per-case outcomes",
+  "run_id": "86a74a996ebf",
+  "formal_passed": 24,
+  "public_scenario_count": 100,
+  "modules": {
+    "REQ-1": {
+      "passed": 7,
+      "not_run": 8
+    },
+    "REQ-2": {
+      "passed": 11,
+      "not_run": 4
+    },
+    "REQ-3": {
+      "passed": 8,
+      "not_run": 6
+    },
+    "REQ-4": {
+      "passed": 13,
+      "not_run": 2
+    },
+    "REQ-5": {
+      "passed": 13,
+      "not_run": 3
+    },
+    "REQ-6": {
+      "not_run": 15,
+      "passed": 9,
+      "failed": 1
+    }
+  },
+  "historical_test_pack_matches_formal": false,
+  "requirements_sha256": "7849b544d564382887f8bd8c777b7b3f6517bc73dc45eae02175ad96058c102a",
+  "cases": [
+    {
+      "scenario_id": "SCN-REQ-1-1-1-01",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-1-02",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-1-03",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-2-01",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-2-02",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-2-03",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-2-04",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-3-01",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-3-02",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-1-3-03",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-2-01",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-2-02",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-3-01",
+      "module": "REQ-1",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-3-02",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-1-3-03",
+      "module": "REQ-1",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-1-1-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-1-1-02",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-1-2-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-1-2-02",
+      "module": "REQ-2",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-1-2-03",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-1-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-1-02",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-2-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-2-02",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-3-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-3-02",
+      "module": "REQ-2",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-4-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-2-4-02",
+      "module": "REQ-2",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-3-01",
+      "module": "REQ-2",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-2-3-02",
+      "module": "REQ-2",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-1-01",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-1-02",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-1-03",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-1-04",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-1-01",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-1-02",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-1-03",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-2-01",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-2-02",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-3-01",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-2-3-02",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-3-01",
+      "module": "REQ-3",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-4-01",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-3-4-02",
+      "module": "REQ-3",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-1-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-1-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-2-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-3-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-3-02",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-3-03",
+      "module": "REQ-4",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-2-3-04",
+      "module": "REQ-4",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-1-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-1-02",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-2-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-2-02",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-3-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-3-3-02",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-4-01",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-4-4-02",
+      "module": "REQ-4",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-1-1-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-1-1-02",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-1-2-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-1-2-02",
+      "module": "REQ-5",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-1-2-03",
+      "module": "REQ-5",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-1-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-1-02",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-2-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-2-02",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-3-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-2-3-02",
+      "module": "REQ-5",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-3-1-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-3-2-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-3-3-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-4-01",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-5-4-02",
+      "module": "REQ-5",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-1-01",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-1-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-1-03",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-1-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-1-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-1-03",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-2-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-2-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-3-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-3-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-4-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-2-4-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-1-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-1-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-1-03",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-2-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-3-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-3-02",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-4-01",
+      "module": "REQ-6",
+      "self_check_status": "passed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-3-4-02",
+      "module": "REQ-6",
+      "self_check_status": "failed",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-4-01",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-5-01",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-5-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-6-01",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    },
+    {
+      "scenario_id": "SCN-REQ-6-6-02",
+      "module": "REQ-6",
+      "self_check_status": "not_run",
+      "formal_case_status": null
+    }
+  ]
+}

@@ -497,12 +497,19 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 3,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T11:13:30.663750+00:00",
       "run_id": "0b732fd45504",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/0b732fd45504",
-      "started_requested_at": "2026-12-01T11:13:31.305913+00:00"
+      "started_requested_at": "2026-12-01T11:13:31.305913+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 59,
+      "failed_count": 7,
+      "finished_at": "2026-12-01T12:15:02.899492",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-问答与代码托管第三次复测.md"
     },
     {
       "job_id": "github-r3",
@@ -510,12 +517,19 @@
       "task_id": "arc-bench-web--github",
       "replication": 3,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T11:14:06.775473+00:00",
       "run_id": "86a74a996ebf",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/86a74a996ebf",
-      "started_requested_at": "2026-12-01T11:14:07.423602+00:00"
+      "started_requested_at": "2026-12-01T11:14:07.423602+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 24,
+      "failed_count": 76,
+      "finished_at": "2026-12-01T12:16:34.670567",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-问答与代码托管第三次复测.md"
     },
     {
       "job_id": "sheet-r3",
