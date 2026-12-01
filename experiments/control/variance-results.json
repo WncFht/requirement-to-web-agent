@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 4,
+  "new_completed": 5,
   "new_authorized": 24,
   "records": [
     {
@@ -124,6 +124,46 @@
         "not_run": 152
       },
       "formal_test_details_available": false
+    },
+    {
+      "job_id": "prestashop-r1",
+      "task": "prestashop",
+      "run_id": "0dc53a425ec9",
+      "status": "PASSED",
+      "passed": 61,
+      "total": 86,
+      "generation_seconds": 3535.67,
+      "total_seconds": 3860.911726,
+      "actual_matched_cny": "0.762883",
+      "meter_matched_calls": 64,
+      "model_attempts": 65,
+      "cost_complete": false,
+      "actual_cost_complete": false,
+      "platform_cost_complete": true,
+      "unmatched_failed_attempts": 1,
+      "unmatched_failure": {
+        "request": 60,
+        "type": "ReadTimeout",
+        "duration_seconds": 38.452,
+        "usage_available": false
+      },
+      "platform_cny": 1.53806816,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "1cd020c5debbe77d017af7fbd8509b0036d5c079f6ad396c7805d2a84455a487",
+      "self_check_counts": {
+        "passed": 27,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 59
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 86
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": true
     }
   ],
   "sample_statistics": {
@@ -148,6 +188,12 @@
     "ctrip": {
       "n": 1,
       "passed_mean": 63,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
+    },
+    "prestashop": {
+      "n": 1,
+      "passed_mean": 61,
       "passed_sample_variance": null,
       "passed_sample_standard_deviation": null
     }
