@@ -609,6 +609,10 @@ def run_agent(
                 and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
                 and output["returncode"] == 0
             ):
+                feedback = reviewer.feedback()
+                if feedback and not budget.finishing:
+                    output.update(output=feedback, returncode=1)
+                    return
                 feedback = acceptance.submission_feedback()
                 if feedback and not budget.finishing:
                     output.update(output=feedback, returncode=1)
@@ -656,6 +660,8 @@ def run_agent(
         output_dir.resolve(), checked["browser_checks"], budget.deadline
     )
     acceptance.report()
+    from scripts.isolated_review import IsolatedReview
+    reviewer = IsolatedReview(output_dir.resolve(), yaml.safe_load(checked["raw_yaml"]), model, budget)
 
     class RuntimeAgent(BudgetAgent, DefaultAgent):
         pass
