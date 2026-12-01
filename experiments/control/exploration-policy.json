@@ -157,16 +157,23 @@
       "source_sha256": "512bfac4a0981abcfa96fd6a90cfc34d377b4d64e6aa84f0bffb65d64d538b25",
       "hypothesis": "New authorization version 7/10: return to best c78ab2a (94), exclude prior submit-review, extra navigation reminder and source-inventory factors. Add one loop execution feedback factor: after a command creates a new failed/blocked self-check ledger record, append one actually failed scenario and its inherited original public requirement descriptions to the tool result, at most 8000 chars, once per check_id. Do not run extra model calls/tests, alter coverage or return codes, infer independent verdicts, or supply official selectors. All 152 public source contexts fit (max 6186 chars); full 75 regressions, related 28 after real-shell integration, and final four source tests passed. Inspect injection/adoption, implementation versus expectation repairs, formal score/time/uniquely matched cost; falsely passing or unregistered probes remain outside its scope.",
       "created_at": "2026-12-01T00:22:40.886202+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "d8d9fe19e474",
-      "submission_id": "1d5d17d9afef"
+      "submission_id": "1d5d17d9afef",
+      "passed_count": 82,
+      "failed_count": 70,
+      "agent_seconds": 1530.02,
+      "meter_cny": "1.093893",
+      "meter_matched_calls": 80,
+      "self_check_final_passed": 142,
+      "mechanism_observation": "No source feedback delivered: started ledger snapshot consumed check_id before final failed snapshot. Original archived ledger replay proves old 0 injections, corrected 12 without duplicates. Fixed historical replay 82 with 21 gains/33 losses vs c78ab2a. Cannot assess source-feedback effectiveness from this run; next isolate the started-record deduplication fix."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "ready_for_next_experiment",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
