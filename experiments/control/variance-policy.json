@@ -437,6 +437,20 @@
     "65b30f6eeb80",
     "cb7a7b4c1c95"
   ],
-  "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions.",
-  "results_file": "experiments/control/variance-results.json"
+  "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions. Apply analysis_requirements: case-level classification and evidence-graded mechanisms, official cost-adjusted score (with upstream scoring denominator and CNY), audited actual cost, all-attempt reliability, and aggregate recomputation after upstream run selection; never treat raw run.score as final score.",
+  "results_file": "experiments/control/variance-results.json",
+  "analysis_requirements": {
+    "protocol": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md",
+    "case_summary": "experiments/control/variance-case-analysis.json",
+    "score_audit": "experiments/control/variance-score-audit.json",
+    "mandatory": [
+      "Align case IDs and source/test hashes; separate official outcomes, historical diagnostic replay and agent self-checks",
+      "Classify business module, positive/negative/persistence/permission/clock behavior and observed first failure; record shared prerequisites and unknowns",
+      "Report per-case stability, paired gains/losses and co-failing clusters; distinguish correlation, traced mechanism and single-factor intervention",
+      "Read completed submission task_scores for official score, denominator and scoring cost; raw run.score may be pass rate",
+      "Report upstream cost-adjusted score, platform scoring CNY, matched actual CNY/completeness, elapsed time and all failures",
+      "Keep all repeats and report distribution/Pareto tradeoffs; separate upstream best-run selection from repeatability",
+      "No formal cases injected into agent; no changes to frozen ZIP; no extra polling of active runs"
+    ]
+  }
 }

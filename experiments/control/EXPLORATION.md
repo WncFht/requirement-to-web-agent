@@ -2,6 +2,8 @@
 
 ## 当前优先任务：c78ab2a 全任务方差复测
 
+后续每次完成回调必须遵循docs/analysis/2026-12-01-测试分类因果证据与成本计分.md：逐项分类/共同失败依赖/轨迹与干预证据/上游成本调整分数/实扣与计分费用分列。不能只比较通过率。variance-case-analysis.json已有携程三个样本152项对齐，92项切换；第三次80项首先受同一登录入口阻断，不作为80个独立业务根因。variance-score-audit.json核对当前八项及提交综合分数。上游Stack Overflow用51/67计分（运行实际51/66），Sheet超时仍上游0/100、S=0；两套口径分列。原始run.score不能代替上游task_scores.score。冻结源码和剩余队列不变。
+
 阶段进度：24次新复测已有7个正式样本、1个启动前容量失败、1个生成超时，共9个终态。正式成绩Keep31/33、Bookstack29/35、12306为103/142、携程63/152、PrestaShop61/86、Stack Overflow51/66、GitHub33/100；Sheet未计分。携程同源码三次94/107/63，均值88、样本标准差22.6053。已匹配实际金额5.826445 CNY，另PrestaShop一次、GitHub一次和Sheet两次超时费用未知。详情docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md与variance-results.json。
 
 GitHube31553db6ccd正常提交，但登记自测仅16/100，入口helper未调用。Sheet5e2112f84b2f生成TimeExceeded，最后30秒模型请求超时未提交；不把0/0记零分。两项运行归档的需求已可读并固定SHA，预检404不代表agent缺需求。冻结源码继续保持，不启动新代码变体。

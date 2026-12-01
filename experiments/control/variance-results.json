@@ -33,7 +33,19 @@
         "blocked": 0,
         "not_run": 31
       },
-      "formal_test_details_available": false
+      "formal_test_details_available": false,
+      "upstream_scoring": {
+        "task": "keep",
+        "run_id": "45a4413ef0e2",
+        "status": "PASSED",
+        "passed": 31,
+        "total": 33,
+        "scoring_cost_cny": 0.91766624,
+        "official_score": 121.87691341539113,
+        "recomputed_score": 121.87691341539113,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "bookstack-r1",
@@ -63,7 +75,19 @@
         "blocked": 0,
         "not_run": 34
       },
-      "formal_test_details_available": false
+      "formal_test_details_available": false,
+      "upstream_scoring": {
+        "task": "bookstack",
+        "run_id": "5c6af1f40b48",
+        "status": "PASSED",
+        "passed": 29,
+        "total": 35,
+        "scoring_cost_cny": 1.03383504,
+        "official_score": 105.5189905086807,
+        "recomputed_score": 105.5189905086807,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "12306-r1",
@@ -93,7 +117,19 @@
         "blocked": 0,
         "not_run": 142
       },
-      "formal_test_details_available": false
+      "formal_test_details_available": false,
+      "upstream_scoring": {
+        "task": "12306",
+        "run_id": "606adf881171",
+        "status": "PASSED",
+        "passed": 103,
+        "total": 142,
+        "scoring_cost_cny": 1.76283608,
+        "official_score": 99.40710103855726,
+        "recomputed_score": 99.40710103855726,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "ctrip-r3",
@@ -123,7 +159,19 @@
         "blocked": 0,
         "not_run": 152
       },
-      "formal_test_details_available": false
+      "formal_test_details_available": false,
+      "upstream_scoring": {
+        "task": "ctrip",
+        "run_id": "ddd34ccb7cf8",
+        "status": "PASSED",
+        "passed": 63,
+        "total": 152,
+        "scoring_cost_cny": 2.07184864,
+        "official_score": 53.210974561952085,
+        "recomputed_score": 53.210974561952085,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "prestashop-r1",
@@ -163,7 +211,19 @@
         "not_run": 86
       },
       "formal_test_details_available": false,
-      "finalization_entered": true
+      "finalization_entered": true,
+      "upstream_scoring": {
+        "task": "prestashop",
+        "run_id": "0dc53a425ec9",
+        "status": "PASSED",
+        "passed": 61,
+        "total": 86,
+        "scoring_cost_cny": 1.53806816,
+        "official_score": 93.5131762099995,
+        "recomputed_score": 93.5131762099995,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "stackoverflow-r1",
@@ -194,7 +254,19 @@
         "blocked": 0,
         "not_run": 66
       },
-      "formal_test_details_available": false
+      "formal_test_details_available": false,
+      "upstream_scoring": {
+        "task": "stackoverflow",
+        "run_id": "b21fe3241b71",
+        "status": "PASSED",
+        "passed": 51,
+        "total": 67,
+        "scoring_cost_cny": 1.5157928,
+        "official_score": 98.71755858662372,
+        "recomputed_score": 98.71755858662372,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "keep-r2",
@@ -245,7 +317,19 @@
         "not_run": 100
       },
       "formal_test_details_available": false,
-      "finalization_entered": true
+      "finalization_entered": true,
+      "upstream_scoring": {
+        "task": "github",
+        "run_id": "e31553db6ccd",
+        "status": "PASSED",
+        "passed": 33,
+        "total": 100,
+        "scoring_cost_cny": 1.497386,
+        "official_score": 41.02399552856286,
+        "recomputed_score": 41.023995528562864,
+        "score_regime": "reward",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     },
     {
       "job_id": "sheet-r1",
@@ -284,7 +368,19 @@
       "excluded_from_score_variance": true,
       "replacement_created": false,
       "failure_reason": "Command '['python3', '/workspace/submission/main.py', '/tmp/arcbench/requirements-source', '--output-dir', '/workspace/template']' returned non-zero exit status 1.",
-      "agent_status": "TimeExceeded"
+      "agent_status": "TimeExceeded",
+      "upstream_scoring": {
+        "task": "sheet",
+        "run_id": "5e2112f84b2f",
+        "status": "FAILED",
+        "passed": 0,
+        "total": 100,
+        "scoring_cost_cny": 1.36556008,
+        "official_score": 0,
+        "recomputed_score": 0.0,
+        "score_regime": "zero",
+        "source": "competition submission task_scores snapshot; not raw run.score"
+      }
     }
   ],
   "sample_statistics": {
