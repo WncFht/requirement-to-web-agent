@@ -85,3 +85,57 @@ exit 1'''})
     assert 'Then: rejected save creates no record' in output['output']
     with pytest.raises(Submitted):
         env.execute({'command': 'echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT'})
+
+
+def test_real_runner_started_snapshot_does_not_hide_final_failure(tmp_path):
+    import shlex
+    import sys
+    from pathlib import Path
+    from minisweagent.environments.local import LocalEnvironment
+    from minisweagent.models.utils.actions_toolcall import format_toolcall_observation_messages
+
+    class Environment(FailureSourceFeedback, LocalEnvironment):
+        pass
+    env = Environment(cwd=str(tmp_path))
+    env.failure_sources = {'CASE': 'Then: rejected save creates no record'}
+    runner = Path(__file__).resolve().parents[1] / 'web_template/scripts/run_check.py'
+    probe = tmp_path / 'fail.py'
+    probe.write_text("""import os,json
+with open(os.environ['ARC_CHECK_RESULTS'],'a') as f:
+ for status in ['started','failed']:
+  f.write(json.dumps({'case':'CASE','status':status,'error':'actual mismatch'})+'\\n')
+raise SystemExit(1)
+""")
+    action = {'command': f'{shlex.quote(sys.executable)} {shlex.quote(str(runner))} --case CASE -- {shlex.quote(sys.executable)} {shlex.quote(str(probe))}',
+              'tool_call_id': 'integration'}
+    output = env.execute(action)
+    records = [json.loads(line) for line in (tmp_path / '.agent/checks.jsonl').read_text().splitlines()]
+    assert [r['status'] for r in records] == ['started', 'failed']
+    assert records[0]['check_id'] == records[1]['check_id']
+    assert records[1]['case_results']['CASE']['status'] == 'failed'
+    assert output['returncode'] == 1
+    import yaml
+    template = yaml.safe_load((runner.parents[2] / 'vendor/mini-swe-agent/src/minisweagent/config/default.yaml').read_text())['model']['observation_template']
+    observation = format_toolcall_observation_messages(actions=[action], outputs=[output],
+                    observation_template=template)[0]
+    assert 'Then: rejected save creates no record' in observation['content']
+    assert 'Public source for self-check' in observation['content']
+    assert 'Public source for self-check' not in env.execute({'command': 'true'})['output']
+
+
+def test_started_snapshot_can_be_completed_in_later_command(tmp_path):
+    from minisweagent.environments.local import LocalEnvironment
+    class Environment(FailureSourceFeedback, LocalEnvironment):
+        pass
+    env = Environment(cwd=str(tmp_path))
+    env.failure_sources = {'CASE': 'Original source'}
+    folder = tmp_path / '.agent'
+    folder.mkdir()
+    ledger = folder / 'checks.jsonl'
+    record = {'check_id': 'later', 'status': 'started', 'case_results': {'CASE': {'status': 'not_run'}}}
+    ledger.write_text(json.dumps(record) + '\n')
+    assert 'Public source' not in env.execute({'command': 'true'})['output']
+    record.update(status='failed', case_results={'CASE': {'status': 'failed'}})
+    with ledger.open('a') as stream:
+        stream.write(json.dumps(record) + '\n')
+    assert 'Original source' in env.execute({'command': 'true'})['output']

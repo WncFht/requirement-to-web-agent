@@ -38,6 +38,10 @@ class FailureSourceFeedback:
                 continue
             if not isinstance(record, dict):
                 continue
+            # The runner appends started and final snapshots with the same ID.
+            # A started snapshot must not consume the final result's delivery.
+            if record.get('status') == 'started':
+                continue
             check_id = record.get('check_id')
             if not isinstance(check_id, str) or check_id in seen:
                 continue
