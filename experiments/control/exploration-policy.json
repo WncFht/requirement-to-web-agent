@@ -274,9 +274,16 @@
       "source_sha256": "d9bd152174d6c77664538d9faeab1a9fa986d3e74a809f11836384954d653991",
       "hypothesis": "New parallel authorization 3/20; refill analyzed run4440d5a0f00b slot, keep run46d62f09bff5 untouched. Return to best c78ab2a (formal94 and107), exclude source spotchecks and independent-review factors. Add only one first-submission continuation showing at most three inherited original public scenarios without completed execution evidence, spanning missing-source order and distinct requirement groups; WORK >=180 seconds only. Not a coverage-count gate: failed/blocked count executed; second submission allowed, FINALIZE skipped, no fabricated pass. The preceding source-spotcheck run scored62 with47 self-passes and105 unexecuted at1775s; all six reminders delivered but only sampled already registered cases. Fixed historical replay62,80 failures at known public combined-login versus historical separate-label conflict; no causal attribution to spotchecks. 75 full regressions passed incl real LocalEnvironment first submit returns source/second Submitted, latest started invalidates old pass, budget/case selection. Inspect actual adoption, new source-faithful tests/repairs, early submission, full trajectory/formal score/time/unique meter cost. No official selectors/tests supplied. Analyze completion before refilling; maximum two concurrent unanalysed entries.",
       "created_at": "2026-12-01T05:14:44.818530+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "54895b9c1cfe",
-      "submission_id": "60f15e8dbf28"
+      "submission_id": "60f15e8dbf28",
+      "passed_count": 78,
+      "failed_count": 74,
+      "agent_seconds": 2291.97,
+      "meter_cny": "1.082627",
+      "meter_matched_calls": 70,
+      "self_check_final_passed": 152,
+      "mechanism_observation": "Only submit at message 217 had 152 completed passed scenarios; missing frontier empty, no feedback/artifact emitted. Target intervention not exercised. Formal 78, no causal attribution; retain frozen c78ab2a variance priority."
     },
     {
       "phase": "parallel-20-20261201",

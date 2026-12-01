@@ -21,13 +21,13 @@
 
 ## 新并行阶段当前运行
 
-2026-12-01 新授权已提交 4/20，其中两项已分析、两项占用槽位：
+2026-12-01 新授权已提交 4/20，其中三项已分析，一项仍占槽位；9c96c7e 已结束并用同一个全局空位补 c78ab2a 的 Prestashop 复测 0dc53a425ec9。实时复测队列以 variance-policy.json 为准：
 
 | 序号 | 源提交与分支 | run / submission | 状态 |
 | --- | --- | --- | --- |
 | 1 | e0e367d / experiment/parallel-01-pass-source | 4440d5a0f00b / 16a362a944b2 | 已分析 62/152，1775.21s，实际 0.780042 CNY；未替换最佳 |
 | 2 | cfde7a0 / experiment/parallel-02-isolated-review | 46d62f09bff5 / 1315a0665d5d | 已分析 61/152，2137.87s，实际 1.066477 CNY；审查正文为空 |
-| 3 | 9c96c7e / experiment/parallel-03-unrun-frontier | 54895b9c1cfe / 60f15e8dbf28 | 等待完成，保留 started |
+| 3 | 9c96c7e / experiment/parallel-03-unrun-frontier | 54895b9c1cfe / 60f15e8dbf28 | 已分析 78/152，2291.97s，实际 1.082627 CNY；首次提交前已自测 152 过，新增 frontier 提示未触发 |
 | 4 | 75b4d46 / experiment/parallel-04-review-output | 3d762b23628a / 8016d177bd8c | 等待完成，审查请求单独 none |
 
 两项都基于 c78ab2a，均已注册同一个 local.arcbench.watch-service，启动时 PID 85583，无新增每 run Python 进程。A 全回归 75 项；B 全回归 76 项，后增真实本地 HTTP 测试后 focused 五项通过；控制与 hook 22 项通过。完成回调只分析对应归档，保留另一运行 started；详细计划 docs/analysis/2026-12-01-二十轮并行探索计划.md。不能重复上传这两个版本，也不能在两槽未释放时提交第三个。补槽前更新已完成条目的真实成绩、机制采用、耗时和费用，再提交新的独立干净版本。

@@ -136,7 +136,12 @@
       "task_id": "arc-bench-web--prestashop",
       "replication": 1,
       "sample_number": 1,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T06:13:08.822377+00:00",
+      "run_id": "0dc53a425ec9",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/0dc53a425ec9",
+      "started_requested_at": "2026-12-01T06:13:09.550206+00:00"
     },
     {
       "job_id": "stackoverflow-r1",
@@ -295,7 +300,7 @@
     {
       "run_id": "54895b9c1cfe",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/9c96c7e/runs/54895b9c1cfe",
-      "status": "started"
+      "status": "completed"
     },
     {
       "run_id": "3d762b23628a",
