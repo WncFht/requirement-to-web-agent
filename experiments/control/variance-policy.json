@@ -69,15 +69,19 @@
       "id": "arc-bench-web--github",
       "total_tests": 100,
       "type": "competition",
-      "requirements_sha256": null,
-      "requirements_visibility": "unavailable_404"
+      "requirements_sha256": "7849b544d564382887f8bd8c777b7b3f6517bc73dc45eae02175ad96058c102a",
+      "requirements_visibility": "available_in_runtime_archive",
+      "requirements_fingerprint_origin_run": "e31553db6ccd",
+      "public_preflight_visibility": "unavailable_404"
     },
     "sheet": {
       "id": "arc-bench-web--sheet",
       "total_tests": 100,
       "type": "competition",
-      "requirements_sha256": null,
-      "requirements_visibility": "unavailable_404"
+      "requirements_sha256": "49a518c520099d30b75dd6a6cea8259dadcea4a6068abc0522d09a7fac5768ea",
+      "requirements_visibility": "available_in_runtime_archive",
+      "requirements_fingerprint_origin_run": "5e2112f84b2f",
+      "public_preflight_visibility": "unavailable_404"
     }
   },
   "jobs": [
@@ -201,12 +205,16 @@
       "task_id": "arc-bench-web--github",
       "replication": 1,
       "sample_number": 1,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T06:29:21.517279+00:00",
       "run_id": "e31553db6ccd",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/e31553db6ccd",
-      "started_requested_at": "2026-12-01T06:29:22.054118+00:00"
+      "started_requested_at": "2026-12-01T06:29:22.054118+00:00",
+      "terminal_status": "PASSED",
+      "classification": "formal_sample",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "sheet-r1",
@@ -214,12 +222,16 @@
       "task_id": "arc-bench-web--sheet",
       "replication": 1,
       "sample_number": 1,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T06:34:48.327459+00:00",
       "run_id": "5e2112f84b2f",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5e2112f84b2f",
-      "started_requested_at": "2026-12-01T06:34:49.495934+00:00"
+      "started_requested_at": "2026-12-01T06:34:49.495934+00:00",
+      "terminal_status": "FAILED",
+      "classification": "generation_time_limit",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "ctrip-r4",
@@ -285,7 +297,12 @@
       "task_id": "arc-bench-web--prestashop",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T07:37:24.903716+00:00",
+      "run_id": "e47b376b406b",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/e47b376b406b",
+      "started_requested_at": "2026-12-01T07:37:26.281171+00:00"
     },
     {
       "job_id": "stackoverflow-r2",
@@ -293,7 +310,12 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T07:37:26.307556+00:00",
+      "run_id": "27b8f568b472",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/27b8f568b472",
+      "started_requested_at": "2026-12-01T07:37:26.814015+00:00"
     },
     {
       "job_id": "github-r2",
