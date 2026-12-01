@@ -79,3 +79,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 
 
 第 10/10 轮 ee2b5d0 / 1acf1de0c2de 已分析：正式与固定重放 107/152，3332.08 秒，FINALIZE 正常收尾。88/89 次请求匹配实扣 1.008003 CNY，一次失败无 usage。与 c78ab2a 的 172 个打包源文件逐字相同、源指纹相同；26 改善/13 退步，不能称代码修改收益。最终 winner 指向 c78ab2a，旧历史版本另存 winner-ctrip-historical-89；机器选择与完整总结已落盘。全部条目 analyzed、策略 completed，停止付费提交，无待运行实验。后续即使收到重复完成回调，也应按终态幂等处理，不创建新运行。
+
+2026-12-01 后续维护：用户要求简化 hook，现 install_watcher 注册到单个 local.arcbench.watch-service，watch_service.py 管理本地持久 run 登记与活动线程，归档/唤醒在进程内执行。已迁移十二条完成记录并清理对应旧 per-run launchd 配置；保留完成事件和独立二十分钟兜底。20 回归通过，真实服务已 running，未创建新付费运行、未测试发送会话消息。新任务使用原 install 接口即可；不再为每个 run 部署新进程。说明见 docs/analysis/2026-12-01-Hook共享服务与演进回顾.md。既有 completed 策略和付费上限保持有效。

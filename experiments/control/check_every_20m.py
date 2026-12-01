@@ -36,12 +36,20 @@ def tick(client, run_id, folder, callback, *, trigger='20-minute-hook'):
         if not finished(run):
             return False
         result = {'run_id': run_id, 'status': run['status'], 'trigger': trigger,
-                  'callback': list(callback)}
+                  'callback': 'in-process' if callable(callback) else list(callback)}
     result['callback_status'] = 'starting' if callback else 'none'
     save(receipt, result)
     if callback:
-        with (folder / 'completion-callback.log').open('ab') as log:
-            code = subprocess.run(callback, stdout=log, stderr=subprocess.STDOUT).returncode
+        try:
+            if callable(callback):
+                code = callback() or 0
+            else:
+                with (folder / 'completion-callback.log').open('ab') as log:
+                    code = subprocess.run(callback, stdout=log, stderr=subprocess.STDOUT).returncode
+        except Exception as error:
+            result.update(callback_status='failed', callback_error=type(error).__name__)
+            save(receipt, result)
+            raise
         result.update(callback_exit_code=code, callback_status='completed' if code == 0 else 'failed')
         save(receipt, result)
     return result['callback_status'] in {'completed', 'none'}
