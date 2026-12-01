@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 2,
+  "new_completed": 3,
   "new_authorized": 24,
   "records": [
     {
@@ -64,6 +64,36 @@
         "not_run": 34
       },
       "formal_test_details_available": false
+    },
+    {
+      "job_id": "12306-r1",
+      "task": "12306",
+      "run_id": "606adf881171",
+      "status": "PASSED",
+      "passed": 103,
+      "total": 142,
+      "generation_seconds": 2229.91,
+      "total_seconds": 2760.986198,
+      "actual_matched_cny": "0.881420",
+      "meter_matched_calls": 55,
+      "model_attempts": 55,
+      "cost_complete": true,
+      "platform_cny": 1.76283608,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b",
+      "self_check_counts": {
+        "passed": 32,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 110
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 142
+      },
+      "formal_test_details_available": false
     }
   ],
   "sample_statistics": {
@@ -76,6 +106,12 @@
     "bookstack": {
       "n": 1,
       "passed_mean": 29,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
+    },
+    "12306": {
+      "n": 1,
+      "passed_mean": 103,
       "passed_sample_variance": null,
       "passed_sample_standard_deviation": null
     }
