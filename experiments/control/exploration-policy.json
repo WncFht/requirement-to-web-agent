@@ -185,13 +185,24 @@
       "meter_matched_calls": 68,
       "self_check_final_passed": 92,
       "mechanism_observation": "Seven source injections are fully visible and exact in both raw and rendered tool messages. Reasonable async/scoping repairs coexist with deletion of duplicate airport data and test changes; source delivery is not independent acceptance. Fixed replay 90 with 28 gains/32 losses versus c78ab2a; 46 shared account-entry failures remain. No causal quality claim from this single sample. Next return to best c78ab2a and isolate removal of duplicate manual scenario-status bookkeeping."
+    },
+    {
+      "commit": "1cddc0c5bdd47dffc91a92d4aa18f3ee6b8c7770",
+      "branch": "experiment/ablation-09-lean-tracking",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-09-lean-tracking",
+      "source_sha256": "2936b7521f25091899436a2b781df33329a49118528054944b567e803422781e",
+      "hypothesis": "New authorization version 9/10: return to highest formal candidate c78ab2a (94), exclude submit-review, extra role reminder, source inventory and failure-source factors. Isolate removal of duplicate manually maintained scenario status map from the initial workflow. Preserve source-derived GIVEN/WHEN/THEN, identity, public journeys, negative and persistence checks, pre-implementation acceptance cases, inherited clock/seed/UI contracts, actual run_check/scenario events, automatic coverage.json, honest not_run and final validation. Choose next repair from original requirements and actual failures. Only arc_adapter.py prompt changes (8 added/12 removed lines), model/budgets/template/acceptance unchanged, 72 regressions pass. Test whether less bookkeeping changes real behavior, formal score/time/uniquely matched cost; prior trajectories did not establish sustained manual-map adoption, so no promised benefit or causal claim. No official selectors or tests supplied. Compare completed trajectory before deciding final version 10.",
+      "created_at": "2026-12-01T01:50:06.202094+00:00",
+      "status": "started",
+      "run_id": "74eacf9f545d",
+      "submission_id": "36ef37e7f55c"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "ready_for_next_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",

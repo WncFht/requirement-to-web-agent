@@ -65,3 +65,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 8/10 轮已上传：experiment/ablation-08-final-failure，71e93eb，run b30586bbbfb4，submission 3665cc534a9c。总条目已用 10/12，新增十轮已用 8/10。托管服务 local.arcbench.watch.b30586bbbfb4 已核验 running，scheduled-check.json 已登记独立二十分钟检查；完成事件回调启动同一 root_thread。运行期间不额外查询状态/日志/轨迹。完成后同时查 raw_output 与呈现文本中的 Public source for self-check，核对真实触发、裁剪、原文保真以及实现/期待修复，再比较正式分数和费用；不能只看最终自测数量。不要重复上传。剩余新增授权版本两轮，需串行分析后决定；最佳仍 c78ab2a 正式 94。
 
 第 8/10 轮 71e93eb / b30586bbbfb4 已分析：正式及固定重放 90/152，1259 秒，实扣 1.020617 CNY，68/68 唯一匹配。7 次原文反馈全部真实呈现且原文完整；合理异步修复与删重复机场数据/修改自测并存，不能当独立验收。对照最佳 28 改善/32 退步，账户入口 46 项失败仍在。最佳继续 c78ab2a/94。第 9/10 轮从 c78ab2a 仅去除重复手工场景状态表，保留源需求验收与 runner 自动记录，1cddc0c，72 回归通过。详情 docs/analysis/2026-12-01-消融08原文反馈与重复记账.md。完成后检查行为是否实际变化，最后一轮据证据决定，不累积退步因素。
+
+第 9/10 轮已上传：experiment/ablation-09-lean-tracking，1cddc0c，run 74eacf9f545d，submission 36ef37e7f55c。总条目已用 11/12，新增十轮已用 9/10。托管服务 local.arcbench.watch.74eacf9f545d 已启动，完成事件立即回调同一线程，并保留独立二十分钟检查；运行期间不额外查询状态/日志/轨迹。完成后分析精简后的实际工作流、共享入口和原文期待、自测与正式差距及唯一费用匹配，再决定最后一版，不重复上传。当前最高正式分数仍 c78ab2a/94；最后一版完成后给出最终 winner 引用和限制。
