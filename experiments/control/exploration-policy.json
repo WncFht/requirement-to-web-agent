@@ -149,13 +149,24 @@
       "meter_matched_calls": 82,
       "self_check_final_passed": 152,
       "mechanism_observation": "Inventory matches all 416 source declarations and is read at 6/11/14/17 before implementation, reused at 221/224/227. Yet account destinations remain menuitem buttons; helper not invoked. Fixed historical replay 85 with 26 gains/35 losses vs c78ab2a. Source availability did not establish compliance. Keep c78ab2a best; next isolate automatic original-scenario context on registered failure."
+    },
+    {
+      "commit": "edae9ec38d1d243a27a92fe191459a3d45df2cc9",
+      "branch": "experiment/ablation-07-failure-source",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-07-failure-source",
+      "source_sha256": "512bfac4a0981abcfa96fd6a90cfc34d377b4d64e6aa84f0bffb65d64d538b25",
+      "hypothesis": "New authorization version 7/10: return to best c78ab2a (94), exclude prior submit-review, extra navigation reminder and source-inventory factors. Add one loop execution feedback factor: after a command creates a new failed/blocked self-check ledger record, append one actually failed scenario and its inherited original public requirement descriptions to the tool result, at most 8000 chars, once per check_id. Do not run extra model calls/tests, alter coverage or return codes, infer independent verdicts, or supply official selectors. All 152 public source contexts fit (max 6186 chars); full 75 regressions, related 28 after real-shell integration, and final four source tests passed. Inspect injection/adoption, implementation versus expectation repairs, formal score/time/uniquely matched cost; falsely passing or unregistered probes remain outside its scope.",
+      "created_at": "2026-12-01T00:22:40.886202+00:00",
+      "status": "started",
+      "run_id": "d8d9fe19e474",
+      "submission_id": "1d5d17d9afef"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "preparing_next_experiment",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
