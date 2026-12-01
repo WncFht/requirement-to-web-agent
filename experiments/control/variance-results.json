@@ -1,0 +1,83 @@
+{
+  "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
+  "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+  "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
+  "new_completed": 2,
+  "new_authorized": 24,
+  "records": [
+    {
+      "job_id": "keep-r1",
+      "task": "keep",
+      "run_id": "45a4413ef0e2",
+      "status": "PASSED",
+      "passed": 31,
+      "total": 33,
+      "generation_seconds": 1562.09,
+      "total_seconds": 1673.809499,
+      "actual_matched_cny": "0.458832",
+      "meter_matched_calls": 50,
+      "model_attempts": 50,
+      "cost_complete": true,
+      "platform_cny": 0.91766624,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "b1bf79c1579e6bf5fd48034d6e68082e026cd6c3b52abffffdcdd6d6ef101b7c",
+      "self_check_counts": {
+        "passed": 33,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "independent_acceptance": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 31
+      },
+      "formal_test_details_available": false
+    },
+    {
+      "job_id": "bookstack-r1",
+      "task": "bookstack",
+      "run_id": "5c6af1f40b48",
+      "status": "PASSED",
+      "passed": 29,
+      "total": 35,
+      "generation_seconds": 1644.96,
+      "total_seconds": 1794.35748,
+      "actual_matched_cny": "0.516918",
+      "meter_matched_calls": 47,
+      "model_attempts": 47,
+      "cost_complete": true,
+      "platform_cny": 1.03383504,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "e93a80912ebea576328beebb3ef0fad011f1a4980456b7cfcdf3f61fb398127a",
+      "self_check_counts": {
+        "passed": 35,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "independent_acceptance": {
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 34
+      },
+      "formal_test_details_available": false
+    }
+  ],
+  "sample_statistics": {
+    "keep": {
+      "n": 1,
+      "passed_mean": 31,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
+    },
+    "bookstack": {
+      "n": 1,
+      "passed_mean": 29,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
+    }
+  }
+}

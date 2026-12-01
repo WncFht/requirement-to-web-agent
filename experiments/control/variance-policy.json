@@ -110,12 +110,18 @@
       "task_id": "arc-bench-web--bookstack",
       "replication": 1,
       "sample_number": 1,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T05:57:25.769018+00:00",
       "run_id": "5c6af1f40b48",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5c6af1f40b48",
-      "started_requested_at": "2026-12-01T05:57:26.281201+00:00"
+      "started_requested_at": "2026-12-01T05:57:26.281201+00:00",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "terminal_status": "PASSED",
+      "passed_count": 29,
+      "failed_count": 6,
+      "finished_at": "2026-12-01T06:27:20.386762"
     },
     {
       "job_id": "keep-r1",
@@ -123,12 +129,18 @@
       "task_id": "arc-bench-web--keep",
       "replication": 1,
       "sample_number": 1,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T05:57:26.301139+00:00",
       "run_id": "45a4413ef0e2",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/45a4413ef0e2",
-      "started_requested_at": "2026-12-01T05:57:26.777183+00:00"
+      "started_requested_at": "2026-12-01T05:57:26.777183+00:00",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "terminal_status": "PASSED",
+      "passed_count": 31,
+      "failed_count": 2,
+      "finished_at": "2026-12-01T06:25:20.350337"
     },
     {
       "job_id": "prestashop-r1",
@@ -149,7 +161,12 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 1,
       "sample_number": 1,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T06:29:19.137897+00:00",
+      "run_id": "b21fe3241b71",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/b21fe3241b71",
+      "started_requested_at": "2026-12-01T06:29:21.492454+00:00"
     },
     {
       "job_id": "github-r1",
@@ -157,7 +174,12 @@
       "task_id": "arc-bench-web--github",
       "replication": 1,
       "sample_number": 1,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T06:29:21.517279+00:00",
+      "run_id": "e31553db6ccd",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/e31553db6ccd",
+      "started_requested_at": "2026-12-01T06:29:22.054118+00:00"
     },
     {
       "job_id": "sheet-r1",
@@ -327,5 +349,6 @@
     "65b30f6eeb80",
     "cb7a7b4c1c95"
   ],
-  "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions."
+  "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions.",
+  "results_file": "experiments/control/variance-results.json"
 }
