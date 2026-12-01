@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 17,
+  "new_completed": 21,
   "new_authorized": 24,
   "records": [
     {
@@ -806,6 +806,311 @@
         "recomputed_score": 5.963732907168746,
         "source": "Recomputed documented defaults from completed-run platform cost; not returned official selected score"
       }
+    },
+    {
+      "job_id": "12306-r3",
+      "task": "12306",
+      "run_id": "7834de15f65b",
+      "status": "PASSED",
+      "classification": "formal_sample",
+      "passed": 78,
+      "total": 142,
+      "generation_seconds": 3443.75,
+      "total_seconds": 4137.617993,
+      "actual_matched_cny": "0.646996",
+      "meter_matched_calls": 63,
+      "model_attempts": 64,
+      "cost_complete": false,
+      "actual_cost_complete": false,
+      "platform_cost_complete": true,
+      "platform_cny": 1.29400256,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b",
+      "self_check_counts": {
+        "passed": 40,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 102
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 142
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": true,
+      "finished_checks": 12,
+      "finished_check_seconds": 19.500586,
+      "fresh_app_checks": 1,
+      "meter_issues": [
+        {
+          "request": 23,
+          "duration_seconds": 0.301,
+          "error": [
+            {
+              "type": "BadGatewayError",
+              "message": "litellm.BadGatewayError: BadGatewayError: OpenAIException - Error code: 502"
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "InternalServerError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "HTTPStatusError",
+              "message": "Server error '502 Bad Gateway' for url '[API_ENDPOINT]/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+            }
+          ]
+        }
+      ],
+      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md",
+      "upstream_scoring": {
+        "passed": 78,
+        "total": 142,
+        "scoring_cost_cny": 1.29400256,
+        "recomputed_score": 75.51412668131071,
+        "source": "Recomputed documented defaults from completed run platform cost; official selected snapshot not refreshed"
+      }
+    },
+    {
+      "job_id": "sheet-r2",
+      "task": "sheet",
+      "run_id": "5574c93fa557",
+      "status": "PASSED",
+      "classification": "formal_sample",
+      "passed": 56,
+      "total": 100,
+      "generation_seconds": 3454.09,
+      "total_seconds": 3981.64906,
+      "actual_matched_cny": "1.032533",
+      "meter_matched_calls": 106,
+      "model_attempts": 109,
+      "cost_complete": false,
+      "actual_cost_complete": false,
+      "platform_cost_complete": true,
+      "platform_cny": 2.07643128,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "49a518c520099d30b75dd6a6cea8259dadcea4a6068abc0522d09a7fac5768ea",
+      "self_check_counts": {
+        "passed": 16,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 84
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 100
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": true,
+      "finished_checks": 32,
+      "finished_check_seconds": 434.761539,
+      "fresh_app_checks": 7,
+      "meter_issues": [
+        {
+          "request": 68,
+          "duration_seconds": 1.294,
+          "error": [
+            {
+              "type": "BadGatewayError",
+              "message": "litellm.BadGatewayError: BadGatewayError: OpenAIException - Error code: 502"
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "InternalServerError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "HTTPStatusError",
+              "message": "Server error '502 Bad Gateway' for url '[API_ENDPOINT]/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+            }
+          ]
+        },
+        {
+          "request": 69,
+          "duration_seconds": 2.618,
+          "error": [
+            {
+              "type": "BadGatewayError",
+              "message": "litellm.BadGatewayError: BadGatewayError: OpenAIException - Error code: 502"
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "InternalServerError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "HTTPStatusError",
+              "message": "Server error '502 Bad Gateway' for url '[API_ENDPOINT]/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+            }
+          ]
+        },
+        {
+          "request": 103,
+          "duration_seconds": 9.191,
+          "error": [
+            {
+              "type": "Timeout",
+              "message": "litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed out."
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Request timed out."
+            },
+            {
+              "type": "APITimeoutError",
+              "message": "Request timed out."
+            },
+            {
+              "type": "ReadTimeout",
+              "message": "The read operation timed out"
+            },
+            {
+              "type": "ReadTimeout",
+              "message": "The read operation timed out"
+            },
+            {
+              "type": "TimeoutError",
+              "message": "The read operation timed out"
+            }
+          ]
+        }
+      ],
+      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md",
+      "upstream_scoring": {
+        "passed": 56,
+        "total": 100,
+        "scoring_cost_cny": 2.07643128,
+        "recomputed_score": 71.03642102378271,
+        "source": "Recomputed documented defaults from completed run platform cost; official selected snapshot not refreshed"
+      }
+    },
+    {
+      "job_id": "github-r2",
+      "task": "github",
+      "run_id": "e9b478368fcf",
+      "status": "PASSED",
+      "classification": "formal_sample",
+      "passed": 17,
+      "total": 100,
+      "generation_seconds": 3259.15,
+      "total_seconds": 3519.162002,
+      "actual_matched_cny": "0.804916",
+      "meter_matched_calls": 85,
+      "model_attempts": 85,
+      "cost_complete": true,
+      "actual_cost_complete": true,
+      "platform_cost_complete": true,
+      "platform_cny": 1.60983264,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "7849b544d564382887f8bd8c777b7b3f6517bc73dc45eae02175ad96058c102a",
+      "self_check_counts": {
+        "passed": 67,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 33
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 100
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": false,
+      "finished_checks": 37,
+      "finished_check_seconds": 732.000527,
+      "fresh_app_checks": 4,
+      "meter_issues": [],
+      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md",
+      "upstream_scoring": {
+        "passed": 17,
+        "total": 100,
+        "scoring_cost_cny": 1.60983264,
+        "recomputed_score": 19.63458560605229,
+        "source": "Recomputed documented defaults from completed run platform cost; official selected snapshot not refreshed"
+      }
+    },
+    {
+      "job_id": "bookstack-r3",
+      "task": "bookstack",
+      "run_id": "015d17d65125",
+      "status": "PASSED",
+      "classification": "formal_sample",
+      "passed": 35,
+      "total": 35,
+      "generation_seconds": 1509.47,
+      "total_seconds": 1606.653824,
+      "actual_matched_cny": "0.481785",
+      "meter_matched_calls": 48,
+      "model_attempts": 49,
+      "cost_complete": false,
+      "actual_cost_complete": false,
+      "platform_cost_complete": true,
+      "platform_cny": 0.9635684,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "e93a80912ebea576328beebb3ef0fad011f1a4980456b7cfcdf3f61fb398127a",
+      "self_check_counts": {
+        "passed": 35,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0
+      },
+      "independent_acceptance": {
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 34
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": false,
+      "finished_checks": 16,
+      "finished_check_seconds": 51.714795,
+      "fresh_app_checks": 5,
+      "meter_issues": [
+        {
+          "request": 29,
+          "duration_seconds": 4.076,
+          "error": [
+            {
+              "type": "BadGatewayError",
+              "message": "litellm.BadGatewayError: BadGatewayError: OpenAIException - Error code: 502"
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "InternalServerError",
+              "message": "Error code: 502"
+            },
+            {
+              "type": "HTTPStatusError",
+              "message": "Server error '502 Bad Gateway' for url '[API_ENDPOINT]/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+            }
+          ]
+        }
+      ],
+      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md",
+      "upstream_scoring": {
+        "passed": 35,
+        "total": 35,
+        "scoring_cost_cny": 0.9635684,
+        "recomputed_score": 130.68464085115923,
+        "source": "Recomputed documented defaults from completed run platform cost; official selected snapshot not refreshed"
+      }
     }
   ],
   "sample_statistics": {
@@ -858,98 +1163,100 @@
       }
     },
     "12306": {
-      "n": 2,
-      "passed_mean": 97.5,
-      "passed_sample_variance": 60.5,
-      "passed_sample_standard_deviation": 7.7781745930520225,
+      "n": 3,
+      "passed_mean": 91,
+      "passed_sample_variance": 157,
+      "passed_sample_standard_deviation": 12.529964086141668,
       "run_ids": [
         "606adf881171",
-        "cef978b76064"
+        "cef978b76064",
+        "7834de15f65b"
       ],
       "metrics": {
         "generation_seconds": {
-          "mean": 2621.935,
-          "sample_variance": 307367.20125000016,
-          "sample_standard_deviation": 554.4070717893127,
+          "mean": 2895.8733333333334,
+          "sample_variance": 378810.23203333345,
+          "sample_standard_deviation": 615.4756144912108,
           "min": 2229.91,
-          "max": 3013.96
+          "max": 3443.75
         },
         "total_seconds": {
-          "mean": 3219.382638,
-          "sample_variance": 420254.5924093472,
-          "sample_standard_deviation": 648.2704623915447,
+          "mean": 3525.461089666667,
+          "sample_variance": 491179.3519286655,
+          "sample_standard_deviation": 700.841887966655,
           "min": 2760.986198,
-          "max": 3677.779078
+          "max": 4137.617993
         },
         "actual_matched_cny": {
-          "mean": 0.7896974999999999,
-          "sample_variance": 0.016826034012499994,
-          "sample_standard_deviation": 0.1297152034747662,
-          "min": 0.697975,
+          "mean": 0.7421303333333333,
+          "sample_variance": 0.015200923040333329,
+          "sample_standard_deviation": 0.12329202342541601,
+          "min": 0.646996,
           "max": 0.88142,
-          "scope": "Matched amounts; incomplete calls are unknown, never treat as exact total cost"
+          "scope": "Matched amounts only, missing failed usage unknown"
         },
         "platform_cny": {
-          "mean": 1.57939392,
-          "sample_variance": 0.06730205213093121,
-          "sample_standard_deviation": 0.2594263905830153,
-          "min": 1.39595176,
+          "mean": 1.4842634666666668,
+          "sample_variance": 0.06080043551968214,
+          "sample_standard_deviation": 0.24657744324994965,
+          "min": 1.29400256,
           "max": 1.76283608
         },
         "cost_adjusted_score": {
-          "mean": 94.6367380350334,
-          "sample_variance": 45.51272637077826,
-          "sample_standard_deviation": 6.746312057026288,
-          "min": 89.86637503150955,
+          "mean": 88.26253425045917,
+          "sample_variance": 144.64778484723044,
+          "sample_standard_deviation": 12.02696074855283,
+          "min": 75.51412668131071,
           "max": 99.40710103855726
         }
       }
     },
     "bookstack": {
-      "n": 2,
-      "passed_mean": 29,
-      "passed_sample_variance": 0,
-      "passed_sample_standard_deviation": 0.0,
+      "n": 3,
+      "passed_mean": 31,
+      "passed_sample_variance": 12,
+      "passed_sample_standard_deviation": 3.4641016151377544,
       "run_ids": [
         "5c6af1f40b48",
-        "0b59a11182c8"
+        "0b59a11182c8",
+        "015d17d65125"
       ],
       "metrics": {
         "generation_seconds": {
-          "mean": 2328.045,
-          "sample_variance": 933210.2344500001,
-          "sample_standard_deviation": 966.0280712536257,
-          "min": 1644.96,
+          "mean": 2055.1866666666665,
+          "sample_variance": 689960.1274333334,
+          "sample_standard_deviation": 830.6383854803084,
+          "min": 1509.47,
           "max": 3011.13
         },
         "total_seconds": {
-          "mean": 2481.6232569999997,
-          "sample_variance": 944668.4964708274,
-          "sample_standard_deviation": 971.9405827882831,
-          "min": 1794.35748,
+          "mean": 2189.9667793333333,
+          "sample_variance": 727524.751130194,
+          "sample_standard_deviation": 852.9506147076712,
+          "min": 1606.653824,
           "max": 3168.889034
         },
         "actual_matched_cny": {
-          "mean": 0.4964115,
-          "sample_variance": 0.0008410330844999986,
-          "sample_standard_deviation": 0.029000570416803848,
+          "mean": 0.49153600000000003,
+          "sample_variance": 0.0004918280429999992,
+          "sample_standard_deviation": 0.022177196463935633,
           "min": 0.475905,
           "max": 0.516918,
-          "scope": "Matched amounts; incomplete calls are unknown, never treat as exact total cost"
+          "scope": "Matched amounts only, missing failed usage unknown"
         },
         "platform_cny": {
-          "mean": 0.9928237200000001,
-          "sample_variance": 0.003363856736284803,
-          "sample_standard_deviation": 0.057998764954822986,
+          "mean": 0.9830719466666666,
+          "sample_variance": 0.0019672196175765356,
+          "sample_standard_deviation": 0.04435334956433996,
           "min": 0.9518124,
           "max": 1.03383504
         },
         "cost_adjusted_score": {
-          "mean": 105.95692148103043,
-          "sample_variance": 0.3835670730863526,
-          "sample_standard_deviation": 0.6193279204802191,
+          "mean": 114.1994946044067,
+          "sample_variance": 204.01181861915757,
+          "sample_standard_deviation": 14.283270585519185,
           "min": 105.5189905086807,
-          "max": 106.39485245338015
+          "max": 130.68464085115923
         }
       }
     },
@@ -1099,49 +1406,97 @@
       }
     },
     "github": {
-      "n": 1,
-      "passed_mean": 33,
-      "passed_sample_variance": null,
-      "passed_sample_standard_deviation": null,
+      "n": 2,
+      "passed_mean": 25,
+      "passed_sample_variance": 128,
+      "passed_sample_standard_deviation": 11.313708498984761,
       "run_ids": [
-        "e31553db6ccd"
+        "e31553db6ccd",
+        "e9b478368fcf"
       ],
       "metrics": {
         "generation_seconds": {
-          "mean": 3393.51,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
-          "min": 3393.51,
+          "mean": 3326.33,
+          "sample_variance": 9026.304800000016,
+          "sample_standard_deviation": 95.00686712022461,
+          "min": 3259.15,
           "max": 3393.51
         },
         "total_seconds": {
-          "mean": 3795.161977,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
-          "min": 3795.161977,
+          "mean": 3657.1619895000003,
+          "sample_variance": 38087.99310000036,
+          "sample_standard_deviation": 195.16145392981772,
+          "min": 3519.162002,
           "max": 3795.161977
         },
         "actual_matched_cny": {
-          "mean": 0.743074,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
+          "mean": 0.773995,
+          "sample_variance": 0.001912216481999997,
+          "sample_standard_deviation": 0.043728897562138436,
           "min": 0.743074,
-          "max": 0.743074,
-          "scope": "Matched amounts; incomplete calls are unknown, never treat as exact total cost"
+          "max": 0.804916,
+          "scope": "Matched amounts only, missing failed usage unknown"
         },
         "platform_cny": {
-          "mean": 1.497386,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
+          "mean": 1.55360932,
+          "sample_variance": 0.006322123423644793,
+          "sample_standard_deviation": 0.07951178166564243,
           "min": 1.497386,
-          "max": 1.497386
+          "max": 1.60983264
         },
         "cost_adjusted_score": {
-          "mean": 41.023995528562864,
+          "mean": 30.329290567307577,
+          "sample_variance": 228.75342841659688,
+          "sample_standard_deviation": 15.124596801786053,
+          "min": 19.63458560605229,
+          "max": 41.023995528562864
+        }
+      }
+    },
+    "sheet": {
+      "n": 1,
+      "passed_mean": 56,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null,
+      "run_ids": [
+        "5574c93fa557"
+      ],
+      "metrics": {
+        "generation_seconds": {
+          "mean": 3454.09,
           "sample_variance": null,
           "sample_standard_deviation": null,
-          "min": 41.023995528562864,
-          "max": 41.023995528562864
+          "min": 3454.09,
+          "max": 3454.09
+        },
+        "total_seconds": {
+          "mean": 3981.64906,
+          "sample_variance": null,
+          "sample_standard_deviation": null,
+          "min": 3981.64906,
+          "max": 3981.64906
+        },
+        "actual_matched_cny": {
+          "mean": 1.032533,
+          "sample_variance": null,
+          "sample_standard_deviation": null,
+          "min": 1.032533,
+          "max": 1.032533,
+          "scope": "Matched amounts only, missing failed usage unknown"
+        },
+        "platform_cny": {
+          "mean": 2.07643128,
+          "sample_variance": null,
+          "sample_standard_deviation": null,
+          "min": 2.07643128,
+          "max": 2.07643128
+        },
+        "cost_adjusted_score": {
+          "mean": 71.03642102378271,
+          "sample_variance": null,
+          "sample_standard_deviation": null,
+          "min": 71.03642102378271,
+          "max": 71.03642102378271
         }
       }
     }
@@ -1167,9 +1522,134 @@
     "passed_max": 107,
     "scope": "Verified same source and public requirements. Planned fifth attempt failed capacity before generation, leaving four valid samples; no automatic replacement."
   },
-  "formal_samples_completed": 14,
+  "formal_samples_completed": 18,
   "infrastructure_failures": 2,
   "generation_failures": 1,
-  "actual_matched_cny_sum": "10.594378",
-  "actual_unmatched_attempts": 7
+  "actual_matched_cny_sum": "13.560608",
+  "actual_unmatched_attempts": 12,
+  "attempt_score_statistics": {
+    "ctrip": {
+      "n": 2,
+      "run_ids": [
+        "ddd34ccb7cf8",
+        "7fea1493eaaf"
+      ],
+      "cost_adjusted_score": {
+        "mean": 47.58571319947008,
+        "sample_variance": 63.287130792465774,
+        "sample_standard_deviation": 7.955320910715405,
+        "min": 41.96045183698808,
+        "max": 53.210974561952085
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "12306": {
+      "n": 3,
+      "run_ids": [
+        "606adf881171",
+        "cef978b76064",
+        "7834de15f65b"
+      ],
+      "cost_adjusted_score": {
+        "mean": 88.26253425045917,
+        "sample_variance": 144.64778484723044,
+        "sample_standard_deviation": 12.02696074855283,
+        "min": 75.51412668131071,
+        "max": 99.40710103855726
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "bookstack": {
+      "n": 3,
+      "run_ids": [
+        "5c6af1f40b48",
+        "0b59a11182c8",
+        "015d17d65125"
+      ],
+      "cost_adjusted_score": {
+        "mean": 114.1994946044067,
+        "sample_variance": 204.01181861915757,
+        "sample_standard_deviation": 14.283270585519185,
+        "min": 105.5189905086807,
+        "max": 130.68464085115923
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "keep": {
+      "n": 2,
+      "run_ids": [
+        "45a4413ef0e2",
+        "992a76225ba4"
+      ],
+      "cost_adjusted_score": {
+        "mean": 121.1242494187924,
+        "sample_variance": 1.133006183551959,
+        "sample_standard_deviation": 1.064427631899867,
+        "min": 120.37158542219366,
+        "max": 121.87691341539113
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "prestashop": {
+      "n": 3,
+      "run_ids": [
+        "0dc53a425ec9",
+        "e47b376b406b",
+        "d229a637e8d1"
+      ],
+      "cost_adjusted_score": {
+        "mean": 45.24584550578284,
+        "sample_variance": 1976.7768639628305,
+        "sample_standard_deviation": 44.460958873632386,
+        "min": 5.963732907168746,
+        "max": 93.5131762099995
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "stackoverflow": {
+      "n": 2,
+      "run_ids": [
+        "b21fe3241b71",
+        "27b8f568b472"
+      ],
+      "cost_adjusted_score": {
+        "mean": 111.58155215626388,
+        "sample_variance": 330.9646611194863,
+        "sample_standard_deviation": 18.192434172465386,
+        "min": 98.71755858662372,
+        "max": 124.44554572590403
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "github": {
+      "n": 2,
+      "run_ids": [
+        "e31553db6ccd",
+        "e9b478368fcf"
+      ],
+      "cost_adjusted_score": {
+        "mean": 30.329290567307577,
+        "sample_variance": 228.75342841659688,
+        "sample_standard_deviation": 15.124596801786053,
+        "min": 19.63458560605229,
+        "max": 41.023995528562864
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    },
+    "sheet": {
+      "n": 2,
+      "run_ids": [
+        "5e2112f84b2f",
+        "5574c93fa557"
+      ],
+      "cost_adjusted_score": {
+        "mean": 35.518210511891354,
+        "sample_variance": 2523.086555934059,
+        "sample_standard_deviation": 50.23033501713938,
+        "min": 0.0,
+        "max": 71.03642102378271
+      },
+      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+    }
+  }
 }

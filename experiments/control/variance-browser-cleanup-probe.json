@@ -1,0 +1,31 @@
+{
+  "scope": "Local process-lifecycle mechanism probe, no official tests or score",
+  "conditions": [
+    {
+      "fixed": false,
+      "seconds": 3.020915083005093,
+      "harness_timeout": true,
+      "returncode": 1,
+      "stderr": "diagnostic scenario failure"
+    },
+    {
+      "fixed": true,
+      "seconds": 0.2738530409988016,
+      "harness_timeout": false,
+      "returncode": 1,
+      "stderr": "diagnostic scenario failure"
+    }
+  ],
+  "trajectory_run": "7834de15f65b",
+  "outer_timeout_seconds": 1708.1615896379808,
+  "outer_timeouts": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    208.1615896379808
+  ],
+  "mechanism": "Generated check closes browser only on success; scenario rethrows exhausted waits, outer catch sets exitCode but open browser keeps process alive.",
+  "causal_limit": "Synthetic local lifecycle reproduction only, not a rerun of archived suite or proof of formal score gain"
+}
