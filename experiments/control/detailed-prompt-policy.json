@@ -47,12 +47,21 @@
     {
       "job_id": "12306-detailed-r1",
       "task_id": "arc-bench-web--12306",
-      "status": "started",
+      "status": "analyzed",
       "write_stage": "done",
       "intent_at": "2026-12-01T14:07:34.198172+00:00",
       "run_id": "158fed7c0b52",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/runs/158fed7c0b52",
-      "started_requested_at": "2026-12-01T14:07:35.324948+00:00"
+      "started_requested_at": "2026-12-01T14:07:35.324948+00:00",
+      "analysis_status": "analyzed",
+      "terminal_status": "PASSED",
+      "passed_count": 78,
+      "failed_count": 64,
+      "platform_cost_cny": 1.95414784,
+      "cost_adjusted_score": 72.46461280526471,
+      "actual_matched_cny": "0.977071",
+      "actual_unmatched_attempts": 2,
+      "analysis_report": "docs/analysis/2026-12-01-详细Prompt三任务实验.md"
     },
     {
       "job_id": "ctrip-detailed-r1",
@@ -84,7 +93,7 @@
       "analysis_report": "docs/analysis/2026-12-01-详细Prompt三任务实验.md"
     }
   ],
-  "analysis_status": "1_of_3_analyzed",
+  "analysis_status": "2_of_3_analyzed",
   "iteration_barrier": "Analyze all three terminal results and trajectories; no additional/replacement paid runs authorized by this campaign.",
   "local_validation": {
     "pytest": "72 passed in 27.28s",

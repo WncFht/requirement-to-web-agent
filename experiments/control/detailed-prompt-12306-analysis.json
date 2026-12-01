@@ -1,0 +1,218 @@
+{
+  "run_id": "158fed7c0b52",
+  "task": "12306",
+  "source_commit": "cc045163b1f0d7d76e6fe7ef042a5f0c1874c46d",
+  "runtime_source_matches_build": true,
+  "public_source_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b",
+  "official": {
+    "status": "PASSED",
+    "passed": 78,
+    "total": 142,
+    "failed": 64,
+    "platform_cost_cny": 1.95414784,
+    "cost_complete": true,
+    "cost_adjusted_score": 72.46461280526471,
+    "case_results_available": false
+  },
+  "actual_meter": {
+    "amount_cny": "0.977071",
+    "matched": 69,
+    "attempts": 71
+  },
+  "unknown_attempts": [
+    {
+      "request": 5,
+      "reason": "connection reset",
+      "duration_seconds": 45.91
+    },
+    {
+      "request": 27,
+      "reason": "connection reset",
+      "duration_seconds": 18.402
+    }
+  ],
+  "generation_seconds": 3239.25,
+  "wall_seconds": 3945.680063,
+  "historical_same_source": [
+    {
+      "run_id": "606adf881171",
+      "passed": 103,
+      "total": 142,
+      "platform_cost_cny": 1.76283608,
+      "cost_complete": true,
+      "cost_adjusted_score": 99.40710103855726,
+      "generation_seconds": 2229.91,
+      "recorded_self_passed": 32,
+      "public_source_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b"
+    },
+    {
+      "run_id": "cef978b76064",
+      "passed": 92,
+      "total": 142,
+      "platform_cost_cny": 1.39595176,
+      "cost_complete": true,
+      "cost_adjusted_score": 89.86637503150955,
+      "generation_seconds": 3013.96,
+      "recorded_self_passed": 24,
+      "public_source_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b"
+    },
+    {
+      "run_id": "7834de15f65b",
+      "passed": 78,
+      "total": 142,
+      "platform_cost_cny": 1.29400256,
+      "cost_complete": true,
+      "cost_adjusted_score": 75.51412668131071,
+      "generation_seconds": 3443.75,
+      "recorded_self_passed": 40,
+      "public_source_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b"
+    }
+  ],
+  "mechanism": {
+    "trajectory_messages": 214,
+    "tool_actions": 74,
+    "ordinary_action_returns": 73,
+    "first_backend_implementation_message": 13,
+    "first_frontend_implementation_message": 19,
+    "first_registered_browser_test_message": 167,
+    "acceptance_cards_written_message": 170,
+    "acceptance_cards": 6,
+    "specific_cards": true,
+    "cards_have_test_locations": false,
+    "ui_contracts": 10,
+    "helper_invoked": false,
+    "unique_registered_browser_scenarios": 8,
+    "finished_registered_browser_executions": 9,
+    "unique_finished_checks": 13,
+    "self_check_counts": {
+      "passed": 8,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 134
+    },
+    "independent_acceptance": {
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 142
+    },
+    "outer_command_timeouts": 0,
+    "finalization_entered": false,
+    "last_app_edit_message": 194,
+    "last_browser_checks_message": 197,
+    "full_recorded_browser_suite_rerun_after_last_app_edit": false,
+    "final_build_message": 203,
+    "final_backend_message": 206,
+    "backend_tests": 5
+  },
+  "scenario_fidelity": {
+    "SCN-REQ-1.1-01": "Banner and main controls checked; Home/Booking/Travel guide visibility Then is not asserted.",
+    "SCN-REQ-2.1.3-01": "Main error/form/no-success assertions retained; registration opened by chosen URL instead of homepage link.",
+    "SCN-REQ-3.2-01": "Main source search journey retained; checks each train count but no complete row-set assertion excluding extra trains.",
+    "SCN-REQ-3.5.1-01": "Both departure orders asserted; source homepage search prerequisite replaced with direct results URL.",
+    "SCN-REQ-7.2-01": "Passport count and reload checked, but row-associated Added Passenger not checked. Uses Female/2027 expiry/2000 birth/default email/mobile instead of source Male/2028 expiry/1999 birth/added email/mobile; direct passenger URL replaces prescribed navigation.",
+    "SCN-REQ-8.3.3.1-01": "Confirms UI-created passenger/order and checks train/name; login and search entry shortcuts remain; Payment information/amount are extra supported adjacent checks, not proof of countdown/payment scenarios.",
+    "SCN-REQ-3.3.2-01": "Main empty-results Then asserted; chosen results URL bypasses source From/To/Date/Search journey.",
+    "SCN-REQ-4.1-01": "Checks article count/order, one wait/total and fares; omits no-direct-rows, both stations/times/second segment Z21, enabled Book, and D2002 two-hour wait; results URL bypasses specified search."
+  },
+  "capability_groups": {
+    "REQ-1": {
+      "source_scenarios": 1,
+      "recorded_browser_scenarios": 1,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-2": {
+      "source_scenarios": 26,
+      "recorded_browser_scenarios": 1,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-3": {
+      "source_scenarios": 23,
+      "recorded_browser_scenarios": 3,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-4": {
+      "source_scenarios": 4,
+      "recorded_browser_scenarios": 1,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-5": {
+      "source_scenarios": 32,
+      "recorded_browser_scenarios": 0,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-6": {
+      "source_scenarios": 15,
+      "recorded_browser_scenarios": 0,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-7": {
+      "source_scenarios": 11,
+      "recorded_browser_scenarios": 1,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-8": {
+      "source_scenarios": 21,
+      "recorded_browser_scenarios": 1,
+      "formal_passed": null,
+      "formal_failed": null
+    },
+    "REQ-9": {
+      "source_scenarios": 9,
+      "recorded_browser_scenarios": 0,
+      "formal_passed": null,
+      "formal_failed": null
+    }
+  },
+  "observed_repairs": [
+    {
+      "message": 44,
+      "finding": "Duplicate seeded mobile unique constraint prevented initialization; removed unique constraint."
+    },
+    {
+      "message": 74,
+      "finding": "Quick-login registration link only covered trailing text; full source link text restored."
+    },
+    {
+      "message": 101,
+      "finding": "Masked mobile missing space corrected."
+    },
+    {
+      "message": 107,
+      "finding": "Several account-holder passports collided with scenario-created extra passenger passports; source-compatible holder identities separated."
+    },
+    {
+      "message": 125,
+      "finding": "Duplicate refund success message consolidated."
+    },
+    {
+      "message": 152,
+      "finding": "Quick-login redirect token readiness race repaired and original diagnostic rerun."
+    },
+    {
+      "message": 158,
+      "finding": "Invalid July 32-35 picker dates replaced with valid August dates."
+    },
+    {
+      "message": 161,
+      "finding": "Server today corrected from UTC date to Shanghai date."
+    },
+    {
+      "message": 194,
+      "finding": "Duplicate zero-results summary removed."
+    }
+  ],
+  "counterexample": {
+    "script": "experiments/control/probe_detailed_prompt_obligations.cjs",
+    "result": "Generated post-add passport assertions accept wrong passenger name",
+    "scope": "Synthetic assertion-strength counterexample only; not formal/app/persistence replay"
+  },
+  "conclusion": "No demonstrated improvement: equals historical minimum passed, higher platform cost than all three baselines. Specific cards are better than generic GitHub cards but late and incomplete; required execution order/helper adoption still absent. One sample cannot estimate variant variance or attribute all formal failures. Wait for Ctrip before selection."
+}
