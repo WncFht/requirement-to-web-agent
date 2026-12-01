@@ -175,16 +175,23 @@
       "source_sha256": "5376a56a9dee44564659749703643b9938cd077f8cf582ba3d60a023398feb3e",
       "hypothesis": "New authorization version 8/10: isolate the failure-source delivery bug fix on edae9ec, keeping prompt, model, budgets, template and source policy unchanged. Ignore started ledger snapshots before consuming check_id, so the final failed/blocked snapshot can deliver original public source. Version 7 formally scored 82 but delivered zero feedback because each real check appends started then final; full archived ledger replay proves old 0 vs fixed 12 injections without repeats. Real run_check.py to LocalEnvironment to model observation template regression and delayed completion regression pass; full 78 regressions pass. Inspect actual rendered and raw feedback, output truncation, source-faithful implementation versus expectation repairs, formal score, time and uniquely matched cost. No official selectors supplied; self-check false passes and unregistered diagnostics remain outside this mechanism. Current candidate remains c78ab2a at 94.",
       "created_at": "2026-12-01T01:12:24.702221+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "b30586bbbfb4",
-      "submission_id": "3665cc534a9c"
+      "submission_id": "3665cc534a9c",
+      "passed_count": 90,
+      "failed_count": 62,
+      "agent_seconds": 1259.0,
+      "meter_cny": "1.020617",
+      "meter_matched_calls": 68,
+      "self_check_final_passed": 92,
+      "mechanism_observation": "Seven source injections are fully visible and exact in both raw and rendered tool messages. Reasonable async/scoping repairs coexist with deletion of duplicate airport data and test changes; source delivery is not independent acceptance. Fixed replay 90 with 28 gains/32 losses versus c78ab2a; 46 shared account-entry failures remain. No causal quality claim from this single sample. Next return to best c78ab2a and isolate removal of duplicate manual scenario-status bookkeeping."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "ready_for_next_experiment",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
