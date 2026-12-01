@@ -18,6 +18,20 @@ from wait_run import save
 from install_watcher import install
 
 
+def check_capacity(policy):
+    """Analyzing a completion releases its slot; ambiguous writes block all writes."""
+    if not policy.get('authorized_by_user') or policy.get('status') == 'completed':
+        raise RuntimeError('Paid exploration is not active or authorized')
+    history = policy['additional_paid_runs']
+    if len(history) >= policy['additional_paid_run_limit']:
+        raise RuntimeError('Authorized paid experiment limit reached')
+    if any(row['status'] == 'intent' for row in history):
+        raise RuntimeError('Unresolved submission intent: inspect server state before proceeding')
+    active = sum(row['status'] != 'analyzed' for row in history)
+    if active >= policy.get('max_concurrent_runs', 1):
+        raise RuntimeError('Concurrent experiment slots are full; analyze a completion first')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
@@ -29,12 +43,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         policy = json.loads(policy_path.read_text())
         history = policy['additional_paid_runs']
-        if len(history) >= policy['additional_paid_run_limit']:
-            raise RuntimeError('Authorized paid experiment limit reached')
-        if any(row['status'] == 'intent' for row in history):
-            raise RuntimeError('Unresolved submission intent: inspect server state before proceeding')
-        if any(row['status'] == 'started' for row in history):
-            raise RuntimeError('Serial experiments require analyzing the previous run before submission')
+        check_capacity(policy)
         source = args.source.resolve()
         sys.path.insert(0, str(source))
         spec = importlib.util.spec_from_file_location('experiment_package', source / 'scripts/package_agent.py')
@@ -57,7 +66,7 @@ def main():
         client = ArcBenchClient()
         task = client.call('task', {'id': policy['task'], 'catalog': 'competition'})
         (out / 'requirements.yaml').write_text(task['requirements_yaml'])
-        intent = {'commit': commit, 'branch': info['branch'], 'source': str(source),
+        intent = {'phase': policy.get('phase', 'legacy'), 'commit': commit, 'branch': info['branch'], 'source': str(source),
                   'source_sha256': info['source_sha256'], 'hypothesis': args.hypothesis,
                   'created_at': datetime.now(timezone.utc).isoformat(), 'status': 'intent'}
         history.append(intent)

@@ -6,7 +6,7 @@
   "current_submission": "40198f6b2162",
   "task": "arc-bench-web--ctrip",
   "competition": "arc-bench-web",
-  "additional_paid_run_limit": 12,
+  "additional_paid_run_limit": 32,
   "additional_paid_runs": [
     {
       "commit": "c91283c47e70c7a908a27e3bc240b70a96a65536",
@@ -229,7 +229,7 @@
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "completed",
+  "status": "active",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -238,16 +238,10 @@
     "No official test code, expected selectors or fixture-specific patches in the submitted agent",
     "Download, analyze, and uniquely match meter charges only after completion",
     "Never select a version based on self-check count alone",
-    "Latest explicit authorization: two prior runs plus ten more versions, at most twelve entries total; serial execution, analyze each before next upload",
     "Use existing Codex app-server turn/start with durable wakeup reconciliation; never spawn a competing local thread writer",
-    "Independent watchdog deadline is never postponed by lifecycle events; launchd restarts crashes; failed callbacks remain pending"
+    "Independent watchdog deadline is never postponed by lifecycle events; launchd restarts crashes; failed callbacks remain pending",
+    "Latest authorization: 20 additional paid experiments after 12 historical entries; 32 total, at most two started/unanalysed runs. Analyze each completion before refilling its slot; retain the other running experiment without polling."
   ],
-  "authorization_extension": {
-    "date": "2026-12-01",
-    "additional_versions": 10,
-    "completed_before_extension": 2,
-    "instruction": "用户新增授权：再做 10 个版本，串行、逐步消融，最终选最好版本。"
-  },
   "provisional_best": {
     "current_loop_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
     "current_loop_run": "1acf1de0c2de",
@@ -255,7 +249,7 @@
     "historical_ctrip_commit": "4dcaa54f2670823bc5535d9bc05a96a5574b8972",
     "historical_ctrip_run": "a7d6b0695873",
     "historical_ctrip_passed": 89,
-    "final": true
+    "final": false
   },
   "selection": {
     "commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
@@ -285,6 +279,23 @@
       "Same-agent checks are not independent acceptance; helper not executed in either selected-source sample",
       "Actual billed totals include only uniquely matched calls; two failed attempts across authorization lack usage"
     ],
-    "paid_submissions_closed": true
-  }
+    "paid_submissions_closed": false
+  },
+  "authorization_history": [
+    {
+      "date": "2026-12-01",
+      "additional_versions": 10,
+      "completed_before_extension": 2,
+      "instruction": "用户新增授权：再做 10 个版本，串行、逐步消融，最终选最好版本。"
+    }
+  ],
+  "authorization_extension": {
+    "date": "2026-12-01",
+    "additional_versions": 20,
+    "completed_before_extension": 12,
+    "max_concurrent_runs": 2,
+    "instruction": "用户新增授权 20 个实验，同时最多两个；每个完成分析后补充空位，最终选择最佳版本。"
+  },
+  "max_concurrent_runs": 2,
+  "phase": "parallel-20-20261201"
 }

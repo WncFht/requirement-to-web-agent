@@ -1,5 +1,7 @@
 # 自主实验执行约定
 
+最新授权（2026-12-01，覆盖下文旧串行限制）：已完成历史 12 条，新增最多 20 个付费实验，总条目上限 32；最多同时 2 个未分析条目。每个结束后先完整分析再补空位，另一运行不额外查询。当前候选仍 c78ab2a（正式 94、107），历史最终选择保留作参照。所有提交使用 submit_experiment.py 的共享锁、持久意图和容量检查。共享单进程 watch_service 承担两个运行的即时完成事件及各自独立二十分钟兜底；回调只处理完成的 run，不能将仍在运行的另一 run 标记 analyzed。授权和进行中条目以 exploration-policy.json 为准。新阶段 phase=parallel-20-20261201。
+
 最终状态（2026-12-01）：新增十轮及此前两轮全部完成并分析，12/12 付费条目已用完，禁止额外上传。最终选择 experiment/winner-ctrip → c78ab2a，固定标签 arcbench-ctrip-selected-20261201；同源码正式两次 94/152 与 107/152，耗时 1164.04 与 3332.08 秒，不能宣称稳定 107。最佳单次应用归档 results/ee2b5d0/runs/1acf1de0c2de/artifact。机器记录 selected-version.json，最终报告 docs/analysis/2026-12-01-十轮串行实验最终选择.md。下文为按时间追加的历史记录，旧的“当前/下一轮”状态已被本段和策略 status=completed 覆盖。
 
 
