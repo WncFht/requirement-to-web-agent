@@ -406,5 +406,11 @@
     "comparison": "Do not average task S as official aggregate; sum K,N,C and recompute, while retaining per-task results and regressions",
     "concurrency": "Prefer baseline and one-factor variant triplets together within the previously stated six-run global capacity, only when a future campaign authorizes those runs; do not silently change existing campaign limits",
     "authorization_effect": "Records task selection and analysis preferences only; completed campaigns remain closed and no new paid run is created by this update"
+  },
+  "current_campaign": {
+    "policy": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/experiments/control/detailed-prompt-policy.json",
+    "status": "active",
+    "authorized_paid_attempts": 3,
+    "instruction": "Detailed prompt campaign: analyze three tasks as one variant; do not reopen old exploration or create replacement/extra runs."
   }
 }

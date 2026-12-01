@@ -1,0 +1,97 @@
+{
+  "authorized_by_user": true,
+  "authorization": "用户要求写超级详细 prompt 然后测一次；遵循固定任务组三项各一次。",
+  "status": "waiting_for_runs",
+  "root_thread": "01a22b63-7428-7a50-9d5f-c2b5abadfcfb",
+  "competition": "arc-bench-web",
+  "global_concurrency_limit": 6,
+  "new_run_limit": 3,
+  "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/detailed-acceptance-prompt",
+  "source_commit": "cc045163b1f0d7d76e6fe7ef042a5f0c1874c46d",
+  "source_sha256": "877c88039b296eaf4e8a2299ef2d67195f0033fd428f3ab0f534ba0348bec34d",
+  "zip": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/agent.zip",
+  "zip_sha256": "b720bf014c6566073810f37df563956b10112f79d17c6f9c6614f0facc4d4c0a",
+  "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201",
+  "submission_id": "12ca21e0ebcc",
+  "display_name": "mini6-detailed-prompt-cc04516",
+  "model": "deepseek-flash",
+  "reasoning_effort": "low",
+  "max_steps": 250,
+  "max_seconds": 3600,
+  "finalize_seconds": 300,
+  "baseline_commit": "c78ab2a",
+  "hypothesis": "Replace baseline workflow prompt with detailed source-faithful atomic acceptance obligations, lifecycle and repair instructions; runtime changed only arc_adapter.py prompt. Measure actual adoption, test fidelity, formal K/N and cost-adjusted score, cost completeness and full trajectories across all three tasks. One sample/task cannot establish variance reduction.",
+  "existing_runs": [
+    {
+      "run_id": "09254b0e1832",
+      "status": "started",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/capacity-only/09254b0e1832"
+    },
+    {
+      "run_id": "5de0bb9c6945",
+      "status": "started",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/capacity-only/5de0bb9c6945"
+    },
+    {
+      "run_id": "bbfe2e6ecb09",
+      "status": "started",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/capacity-only/bbfe2e6ecb09"
+    }
+  ],
+  "paused_not_executing": [
+    "f71d33846279",
+    "65b30f6eeb80",
+    "cb7a7b4c1c95"
+  ],
+  "jobs": [
+    {
+      "job_id": "12306-detailed-r1",
+      "task_id": "arc-bench-web--12306",
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T14:07:34.198172+00:00",
+      "run_id": "158fed7c0b52",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/runs/158fed7c0b52",
+      "started_requested_at": "2026-12-01T14:07:35.324948+00:00"
+    },
+    {
+      "job_id": "ctrip-detailed-r1",
+      "task_id": "arc-bench-web--ctrip",
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T14:07:35.350179+00:00",
+      "run_id": "f5c80e1b5f38",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/runs/f5c80e1b5f38",
+      "started_requested_at": "2026-12-01T14:07:35.996814+00:00"
+    },
+    {
+      "job_id": "github-detailed-r1",
+      "task_id": "arc-bench-web--github",
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T14:07:36.017528+00:00",
+      "run_id": "894ad1a6ca46",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/detailed-acceptance-prompt-20261201/runs/894ad1a6ca46",
+      "started_requested_at": "2026-12-01T14:07:36.522330+00:00"
+    }
+  ],
+  "analysis_status": "pending",
+  "iteration_barrier": "Analyze all three terminal results and trajectories; no additional/replacement paid runs authorized by this campaign.",
+  "local_validation": {
+    "pytest": "72 passed in 27.28s",
+    "jinja_render": "passed StrictUndefined",
+    "runtime_diff": [
+      "arc_adapter.py"
+    ]
+  },
+  "created_at": "2026-12-01T14:07:33.968619+00:00",
+  "prompt_document": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/detailed-acceptance-prompt/docs/2026-12-01-detailed-acceptance-prompt.md",
+  "analysis_checklist": [
+    "Read full trajectory, generated tests and current public source for each task",
+    "Measure acceptance-card timing and actual use, UI-contract helper execution, all required actions and atomic Then assertions",
+    "Classify shared first failures, missing features, navigation/semantics, permissions, persistence, time/identity, self-test omissions and source conflicts",
+    "Report formal K/N, cost-adjusted S and platform C alongside actual uniquely matched API spend/completeness",
+    "Compare against all frozen same-task samples; distinguish single-sample movement from causal or variance claims",
+    "Wait for all three task outcomes before any version selection; no more paid attempts authorized"
+  ]
+}
