@@ -85,3 +85,5 @@ python -m pytest -q   # 本地回环 HTTP mock：CLI 成功/断连、calls.jsonl
 ## 安全
 
 仓内 bash 工具会在输出目录执行模型生成的任意 shell 命令；请在隔离的可信工作区运行。
+
+After a command records a new failed/blocked scenario in `.agent/checks.jsonl`, the adapter appends one failing scenario's original public requirement ancestry and GIVEN/WHEN/THEN to its tool result. This bounded source excerpt helps diagnose self-check failures; it does not execute independent tests or change coverage/return codes. Each check record is considered once. Truncated excerpts point back to the unchanged original YAML.
