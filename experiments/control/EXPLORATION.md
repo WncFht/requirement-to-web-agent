@@ -15,7 +15,7 @@
 
 | 序号 | 源提交与分支 | run / submission | 状态 |
 | --- | --- | --- | --- |
-| 1 | e0e367d / experiment/parallel-01-pass-source | 4440d5a0f00b / 16a362a944b2 | 已提交，等待完成原文抽查实验 |
+| 1 | e0e367d / experiment/parallel-01-pass-source | 4440d5a0f00b / 16a362a944b2 | 已分析 62/152，1775.21s，实际 0.780042 CNY；未替换最佳 |
 | 2 | cfde7a0 / experiment/parallel-02-isolated-review | 46d62f09bff5 / 1315a0665d5d | 已提交，等待完成独立上下文审查实验 |
 
 两项都基于 c78ab2a，均已注册同一个 local.arcbench.watch-service，启动时 PID 85583，无新增每 run Python 进程。A 全回归 75 项；B 全回归 76 项，后增真实本地 HTTP 测试后 focused 五项通过；控制与 hook 22 项通过。完成回调只分析对应归档，保留另一运行 started；详细计划 docs/analysis/2026-12-01-二十轮并行探索计划.md。不能重复上传这两个版本，也不能在两槽未释放时提交第三个。补槽前更新已完成条目的真实成绩、机制采用、耗时和费用，再提交新的独立干净版本。
@@ -94,3 +94,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 第 10/10 轮 ee2b5d0 / 1acf1de0c2de 已分析：正式与固定重放 107/152，3332.08 秒，FINALIZE 正常收尾。88/89 次请求匹配实扣 1.008003 CNY，一次失败无 usage。与 c78ab2a 的 172 个打包源文件逐字相同、源指纹相同；26 改善/13 退步，不能称代码修改收益。最终 winner 指向 c78ab2a，旧历史版本另存 winner-ctrip-historical-89；机器选择与完整总结已落盘。全部条目 analyzed、策略 completed，停止付费提交，无待运行实验。后续即使收到重复完成回调，也应按终态幂等处理，不创建新运行。
 
 2026-12-01 后续维护：用户要求简化 hook，现 install_watcher 注册到单个 local.arcbench.watch-service，watch_service.py 管理本地持久 run 登记与活动线程，归档/唤醒在进程内执行。已迁移十二条完成记录并清理对应旧 per-run launchd 配置；保留完成事件和独立二十分钟兜底。20 回归通过，真实服务已 running，未创建新付费运行、未测试发送会话消息。新任务使用原 install 接口即可；不再为每个 run 部署新进程。说明见 docs/analysis/2026-12-01-Hook共享服务与演进回顾.md。既有 completed 策略和付费上限保持有效。
+
+新阶段 1/20 已分析：4440d5a0f00b 正式 62/152，自测 47/152，六次原文反馈全部送达，但未形成完整复核；历史重放同分，80 项停于已知组合登录入口契约冲突，不归因为抽查造成退步。报告 docs/analysis/2026-12-01-并行01原文抽查结果与未测场景实验.md。下一项从 c78ab2a 单独测试一次性首次提交未执行场景原文反馈；另一项 46d62f09bff5 保留 started，不额外查询。

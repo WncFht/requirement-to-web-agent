@@ -232,9 +232,18 @@
       "source_sha256": "1db0d3761d44a0783b39d6c0d83a1369258d657b0b44c70436849ceba802f7d3",
       "hypothesis": "New parallel authorization 1/20, base best c78ab2a (94 and 107): add only bounded original-public-source spot checks after completed self-check evidence, including passed cases, at most six unique scenarios and none in FINALIZE. Initial prompt, template, wait handling, model and budgets unchanged. Unlike failure-only delivery, test whether source reminders expose false passing expectations. This is not independent acceptance and not a clean one-factor comparison to 71e93eb. 75 regressions including real LocalEnvironment passed; 22 control/hook regressions passed. Inspect actual delivery, adopted evidence, test weakening versus implementation repairs, full trajectory, formal score/time and uniquely matched billed cost. No official tests/selectors injected. Keep at most two unanalysed experiments and analyze this completion before refilling its slot.",
       "created_at": "2026-12-01T04:22:12.286173+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "4440d5a0f00b",
-      "submission_id": "16a362a944b2"
+      "submission_id": "16a362a944b2",
+      "passed_count": 62,
+      "failed_count": 90,
+      "agent_seconds": 1775.21,
+      "meter_cny": "0.780042",
+      "meter_matched_calls": 58,
+      "meter_unmatched_attempts": 0,
+      "self_check_final_passed": 47,
+      "self_check_not_run": 105,
+      "mechanism_observation": "All six raw/rendered source spot checks delivered (one failed, five passed), messages 116/119/122/125/128/131. App and test repairs occur, but no systematic source/code/assertion review; helper never called, contracts late at109. 10 registered checks, 91.675s, three fresh-app cases, 47 self-passes/105 unexecuted, early normal submission1775.21s without FINALIZE. Fixed historical replay62, 21 gains53 losses vs c78 and13 gains58 losses vs replication. 80 historical failures stop at separate Log in versus public combined-label conflict; no causal attribution of decline to spot checks. Keep c78 best; isolate a once-only source-grounded unexecuted-frontier continuation on first submit, without count gate."
     },
     {
       "phase": "parallel-20-20261201",
@@ -253,7 +262,7 @@
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "active",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
