@@ -1,7 +1,7 @@
 {
   "submission_id": "51d65ccf3e31",
   "source_api": "/competitions/arc-bench-web/submissions",
-  "source_snapshot": "results/_analysis/scoring-20261201/submission-five-completions.json",
+  "source_snapshot": "results/_analysis/scoring-20261201/submission-final.json",
   "formula_source": "https://arc-bench.com/docs/overview",
   "formula_defaults": {
     "cost_floor_cny": 0.1,
@@ -17,7 +17,6 @@
     {
       "task": "12306",
       "run_id": "606adf881171",
-      "status": "PASSED",
       "passed": 103,
       "total": 142,
       "scoring_cost_cny": 1.76283608,
@@ -27,19 +26,17 @@
     },
     {
       "task": "bookstack",
-      "run_id": "0b59a11182c8",
-      "status": "PASSED",
-      "passed": 29,
+      "run_id": "015d17d65125",
+      "passed": 35,
       "total": 35,
-      "scoring_cost_cny": 0.9518124,
-      "official_score": 106.39485245338015,
-      "recomputed_score": 106.39485245338015,
+      "scoring_cost_cny": 0.9635684,
+      "official_score": 130.68464085115923,
+      "recomputed_score": 130.68464085115923,
       "score_regime": "reward"
     },
     {
       "task": "ctrip",
       "run_id": "ddd34ccb7cf8",
-      "status": "PASSED",
       "passed": 63,
       "total": 152,
       "scoring_cost_cny": 2.07184864,
@@ -50,7 +47,6 @@
     {
       "task": "github",
       "run_id": "e31553db6ccd",
-      "status": "PASSED",
       "passed": 33,
       "total": 100,
       "scoring_cost_cny": 1.497386,
@@ -61,7 +57,6 @@
     {
       "task": "keep",
       "run_id": "45a4413ef0e2",
-      "status": "PASSED",
       "passed": 31,
       "total": 33,
       "scoring_cost_cny": 0.91766624,
@@ -72,7 +67,6 @@
     {
       "task": "prestashop",
       "run_id": "0dc53a425ec9",
-      "status": "PASSED",
       "passed": 61,
       "total": 86,
       "scoring_cost_cny": 1.53806816,
@@ -82,19 +76,17 @@
     },
     {
       "task": "sheet",
-      "run_id": "5e2112f84b2f",
-      "status": "FAILED",
-      "passed": 0,
+      "run_id": "7ce5e6a7292f",
+      "passed": 57,
       "total": 100,
-      "scoring_cost_cny": 1.36556008,
-      "official_score": 0,
-      "recomputed_score": 0.0,
-      "score_regime": "zero"
+      "scoring_cost_cny": 1.53112656,
+      "official_score": 74.67362446258046,
+      "recomputed_score": 74.67362446258046,
+      "score_regime": "reward"
     },
     {
       "task": "stackoverflow",
       "run_id": "27b8f568b472",
-      "status": "PASSED",
       "passed": 63,
       "total": 67,
       "scoring_cost_cny": 1.52849648,
@@ -104,10 +96,10 @@
     }
   ],
   "submission_aggregate": {
-    "passed": 383,
+    "passed": 446,
     "total": 715,
-    "scoring_cost_cny": 11.633674079999999,
-    "official_score": 69.3181429623441
+    "scoring_cost_cny": 11.810996560000001,
+    "official_score": 81.83510568451369
   },
   "scope_note": "Submission detail aggregates 715 catalog tests; public leaderboard grouping may differ. Do not pool regular and competition leaderboards without explicit scope.",
   "snapshot_history": [
@@ -209,9 +201,109 @@
         "scoring_cost_cny": 11.70299304,
         "official_score": 66.89313704045867
       }
+    },
+    {
+      "observed_at": null,
+      "tasks": [
+        {
+          "task": "12306",
+          "run_id": "606adf881171",
+          "status": "PASSED",
+          "passed": 103,
+          "total": 142,
+          "scoring_cost_cny": 1.76283608,
+          "official_score": 99.40710103855726,
+          "recomputed_score": 99.40710103855726,
+          "score_regime": "reward"
+        },
+        {
+          "task": "bookstack",
+          "run_id": "0b59a11182c8",
+          "status": "PASSED",
+          "passed": 29,
+          "total": 35,
+          "scoring_cost_cny": 0.9518124,
+          "official_score": 106.39485245338015,
+          "recomputed_score": 106.39485245338015,
+          "score_regime": "reward"
+        },
+        {
+          "task": "ctrip",
+          "run_id": "ddd34ccb7cf8",
+          "status": "PASSED",
+          "passed": 63,
+          "total": 152,
+          "scoring_cost_cny": 2.07184864,
+          "official_score": 53.210974561952085,
+          "recomputed_score": 53.210974561952085,
+          "score_regime": "reward"
+        },
+        {
+          "task": "github",
+          "run_id": "e31553db6ccd",
+          "status": "PASSED",
+          "passed": 33,
+          "total": 100,
+          "scoring_cost_cny": 1.497386,
+          "official_score": 41.02399552856286,
+          "recomputed_score": 41.023995528562864,
+          "score_regime": "reward"
+        },
+        {
+          "task": "keep",
+          "run_id": "45a4413ef0e2",
+          "status": "PASSED",
+          "passed": 31,
+          "total": 33,
+          "scoring_cost_cny": 0.91766624,
+          "official_score": 121.87691341539113,
+          "recomputed_score": 121.87691341539113,
+          "score_regime": "reward"
+        },
+        {
+          "task": "prestashop",
+          "run_id": "0dc53a425ec9",
+          "status": "PASSED",
+          "passed": 61,
+          "total": 86,
+          "scoring_cost_cny": 1.53806816,
+          "official_score": 93.5131762099995,
+          "recomputed_score": 93.5131762099995,
+          "score_regime": "reward"
+        },
+        {
+          "task": "sheet",
+          "run_id": "5e2112f84b2f",
+          "status": "FAILED",
+          "passed": 0,
+          "total": 100,
+          "scoring_cost_cny": 1.36556008,
+          "official_score": 0,
+          "recomputed_score": 0.0,
+          "score_regime": "zero"
+        },
+        {
+          "task": "stackoverflow",
+          "run_id": "27b8f568b472",
+          "status": "PASSED",
+          "passed": 63,
+          "total": 67,
+          "scoring_cost_cny": 1.52849648,
+          "official_score": 124.44554572590403,
+          "recomputed_score": 124.44554572590403,
+          "score_regime": "reward"
+        }
+      ],
+      "submission_aggregate": {
+        "passed": 383,
+        "total": 715,
+        "scoring_cost_cny": 11.633674079999999,
+        "official_score": 69.3181429623441
+      }
     }
   ],
   "observed_at_precision": "Exact snapshot request time unavailable; analyzed_at is local analysis time, not collection time",
   "analyzed_at": "2026-12-01T09:39:44.876462+00:00",
-  "observed_at": null
+  "observed_at": "2026-12-01T12:40:37.087493+00:00",
+  "selection_scope": "Per-task best official runs within frozen-source submission; not unbiased replicate performance, and excludes two prior Ctrip submissions"
 }

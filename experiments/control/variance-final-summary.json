@@ -1,0 +1,612 @@
+{
+  "scope": "24 new paid attempts, plus two verified same-source prior Ctrip samples only in per-task performance summaries",
+  "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
+  "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+  "new_attempts": 24,
+  "formal_samples": 21,
+  "capacity_failures": 2,
+  "generation_failures": 1,
+  "known_new_actual_cny": "15.757327",
+  "unknown_new_api_attempts": 20,
+  "tasks": {
+    "ctrip": {
+      "run_ids": [
+        "ddd34ccb7cf8",
+        "7fea1493eaaf",
+        "e077c276ce78",
+        "1acf1de0c2de"
+      ],
+      "passed": [
+        63,
+        49,
+        94,
+        107
+      ],
+      "execution_total": 152,
+      "scoring_total": 152,
+      "passed_statistics": {
+        "n": 4,
+        "mean": 78.25,
+        "sample_variance": 720.9166666666666,
+        "sample_standard_deviation": 26.849891371599004,
+        "min": 49,
+        "max": 107
+      },
+      "pass_rate_percent": {
+        "n": 4,
+        "mean": 51.48026315789474,
+        "sample_variance": 312.0311057248384,
+        "sample_standard_deviation": 17.66440221815724,
+        "min": 32.23684210526316,
+        "max": 70.39473684210526
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 4,
+          "mean": 2744.45,
+          "sample_variance": 1120836.6108000001,
+          "sample_standard_deviation": 1058.6957120910618,
+          "min": 1164.04,
+          "max": 3356.38
+        },
+        "total_seconds": {
+          "n": 4,
+          "mean": 3587.497086,
+          "sample_variance": 1361173.0910160276,
+          "sample_standard_deviation": 1166.6932291806736,
+          "min": 1880.792552,
+          "max": 4485.281077
+        },
+        "actual_matched_cny": {
+          "n": 4,
+          "mean": 0.90377625,
+          "sample_variance": 0.024124953632916668,
+          "sample_standard_deviation": 0.1553220964090965,
+          "min": 0.695836,
+          "max": 1.035927
+        },
+        "platform_cny": {
+          "n": 4,
+          "mean": 1.81711524,
+          "sample_variance": 0.096819986053297,
+          "sample_standard_deviation": 0.31115910086850584,
+          "min": 1.40403984,
+          "max": 2.07184864
+        }
+      },
+      "score": {
+        "n": 4,
+        "mean": 68.65997889976217,
+        "sample_variance": 634.8835475321965,
+        "sample_standard_deviation": 25.19689559315188,
+        "min": 41.96045183698808,
+        "max": 95.429190279255
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "12306": {
+      "run_ids": [
+        "606adf881171",
+        "cef978b76064",
+        "7834de15f65b"
+      ],
+      "passed": [
+        103,
+        92,
+        78
+      ],
+      "execution_total": 142,
+      "scoring_total": 142,
+      "passed_statistics": {
+        "n": 3,
+        "mean": 91,
+        "sample_variance": 157,
+        "sample_standard_deviation": 12.529964086141668,
+        "min": 78,
+        "max": 103
+      },
+      "pass_rate_percent": {
+        "n": 3,
+        "mean": 64.08450704225352,
+        "sample_variance": 77.8615354096409,
+        "sample_standard_deviation": 8.823918370522298,
+        "min": 54.929577464788736,
+        "max": 72.53521126760563
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 3,
+          "mean": 2895.8733333333334,
+          "sample_variance": 378810.23203333345,
+          "sample_standard_deviation": 615.4756144912108,
+          "min": 2229.91,
+          "max": 3443.75
+        },
+        "total_seconds": {
+          "n": 3,
+          "mean": 3525.461089666667,
+          "sample_variance": 491179.3519286655,
+          "sample_standard_deviation": 700.841887966655,
+          "min": 2760.986198,
+          "max": 4137.617993
+        },
+        "actual_matched_cny": {
+          "n": 3,
+          "mean": 0.7421303333333333,
+          "sample_variance": 0.015200923040333329,
+          "sample_standard_deviation": 0.12329202342541601,
+          "min": 0.646996,
+          "max": 0.88142
+        },
+        "platform_cny": {
+          "n": 3,
+          "mean": 1.4842634666666668,
+          "sample_variance": 0.06080043551968214,
+          "sample_standard_deviation": 0.24657744324994965,
+          "min": 1.29400256,
+          "max": 1.76283608
+        }
+      },
+      "score": {
+        "n": 3,
+        "mean": 88.26253425045917,
+        "sample_variance": 144.64778484723044,
+        "sample_standard_deviation": 12.02696074855283,
+        "min": 75.51412668131071,
+        "max": 99.40710103855726
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "bookstack": {
+      "run_ids": [
+        "5c6af1f40b48",
+        "0b59a11182c8",
+        "015d17d65125"
+      ],
+      "passed": [
+        29,
+        29,
+        35
+      ],
+      "execution_total": 35,
+      "scoring_total": 35,
+      "passed_statistics": {
+        "n": 3,
+        "mean": 31,
+        "sample_variance": 12,
+        "sample_standard_deviation": 3.4641016151377544,
+        "min": 29,
+        "max": 35
+      },
+      "pass_rate_percent": {
+        "n": 3,
+        "mean": 88.57142857142857,
+        "sample_variance": 97.95918367346934,
+        "sample_standard_deviation": 9.897433186107868,
+        "min": 82.85714285714286,
+        "max": 100.0
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 3,
+          "mean": 2055.1866666666665,
+          "sample_variance": 689960.1274333334,
+          "sample_standard_deviation": 830.6383854803084,
+          "min": 1509.47,
+          "max": 3011.13
+        },
+        "total_seconds": {
+          "n": 3,
+          "mean": 2189.9667793333333,
+          "sample_variance": 727524.751130194,
+          "sample_standard_deviation": 852.9506147076712,
+          "min": 1606.653824,
+          "max": 3168.889034
+        },
+        "actual_matched_cny": {
+          "n": 3,
+          "mean": 0.49153600000000003,
+          "sample_variance": 0.0004918280429999992,
+          "sample_standard_deviation": 0.022177196463935633,
+          "min": 0.475905,
+          "max": 0.516918
+        },
+        "platform_cny": {
+          "n": 3,
+          "mean": 0.9830719466666666,
+          "sample_variance": 0.0019672196175765356,
+          "sample_standard_deviation": 0.04435334956433996,
+          "min": 0.9518124,
+          "max": 1.03383504
+        }
+      },
+      "score": {
+        "n": 3,
+        "mean": 114.1994946044067,
+        "sample_variance": 204.01181861915757,
+        "sample_standard_deviation": 14.283270585519185,
+        "min": 105.5189905086807,
+        "max": 130.68464085115923
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "keep": {
+      "run_ids": [
+        "45a4413ef0e2",
+        "992a76225ba4"
+      ],
+      "passed": [
+        31,
+        31
+      ],
+      "execution_total": 33,
+      "scoring_total": 33,
+      "passed_statistics": {
+        "n": 2,
+        "mean": 31,
+        "sample_variance": 0,
+        "sample_standard_deviation": 0.0,
+        "min": 31,
+        "max": 31
+      },
+      "pass_rate_percent": {
+        "n": 2,
+        "mean": 93.93939393939394,
+        "sample_variance": 0.0,
+        "sample_standard_deviation": 0.0,
+        "min": 93.93939393939394,
+        "max": 93.93939393939394
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 2,
+          "mean": 1637.85,
+          "sample_variance": 11479.155199999997,
+          "sample_standard_deviation": 107.14081948538566,
+          "min": 1562.09,
+          "max": 1713.61
+        },
+        "total_seconds": {
+          "n": 2,
+          "mean": 1749.3037694999998,
+          "sample_variance": 11398.769756654332,
+          "sample_standard_deviation": 106.76502122256302,
+          "min": 1673.809499,
+          "max": 1824.79804
+        },
+        "actual_matched_cny": {
+          "n": 2,
+          "mean": 0.489193,
+          "sample_variance": 0.0018435806419999966,
+          "sample_standard_deviation": 0.0429369379672095,
+          "min": 0.458832,
+          "max": 0.519554
+        },
+        "platform_cny": {
+          "n": 2,
+          "mean": 0.9783856,
+          "sample_variance": 0.0073736813576192,
+          "sample_standard_deviation": 0.08587014241061441,
+          "min": 0.91766624,
+          "max": 1.03910496
+        }
+      },
+      "score": {
+        "n": 2,
+        "mean": 121.1242494187924,
+        "sample_variance": 1.133006183551959,
+        "sample_standard_deviation": 1.064427631899867,
+        "min": 120.37158542219366,
+        "max": 121.87691341539113
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "prestashop": {
+      "run_ids": [
+        "0dc53a425ec9",
+        "e47b376b406b",
+        "d229a637e8d1"
+      ],
+      "passed": [
+        61,
+        26,
+        5
+      ],
+      "execution_total": 86,
+      "scoring_total": 86,
+      "passed_statistics": {
+        "n": 3,
+        "mean": 30.666666666666668,
+        "sample_variance": 800.3333333333334,
+        "sample_standard_deviation": 28.29016319029166,
+        "min": 5,
+        "max": 61
+      },
+      "pass_rate_percent": {
+        "n": 3,
+        "mean": 35.65891472868217,
+        "sample_variance": 1082.116459347395,
+        "sample_standard_deviation": 32.895538593362396,
+        "min": 5.813953488372093,
+        "max": 70.93023255813954
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 3,
+          "mean": 2882.9566666666665,
+          "sample_variance": 402257.0385333335,
+          "sample_standard_deviation": 634.2373676576724,
+          "min": 2268.97,
+          "max": 3535.67
+        },
+        "total_seconds": {
+          "n": 3,
+          "mean": 3541.517065,
+          "sample_variance": 101084.87465051092,
+          "sample_standard_deviation": 317.93847620335436,
+          "min": 3225.055062,
+          "max": 3860.911726
+        },
+        "actual_matched_cny": {
+          "n": 3,
+          "mean": 0.794135,
+          "sample_variance": 0.0019123007320000004,
+          "sample_standard_deviation": 0.043729860873320876,
+          "min": 0.762883,
+          "max": 0.844109
+        },
+        "platform_cny": {
+          "n": 3,
+          "mean": 1.5923722666666666,
+          "sample_variance": 0.00693086439939414,
+          "sample_standard_deviation": 0.08325181318982873,
+          "min": 1.53806816,
+          "max": 1.68822048
+        }
+      },
+      "score": {
+        "n": 3,
+        "mean": 45.24584550578284,
+        "sample_variance": 1976.7768639628305,
+        "sample_standard_deviation": 44.460958873632386,
+        "min": 5.963732907168746,
+        "max": 93.5131762099995
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "stackoverflow": {
+      "run_ids": [
+        "b21fe3241b71",
+        "27b8f568b472",
+        "0b732fd45504"
+      ],
+      "passed": [
+        51,
+        63,
+        59
+      ],
+      "execution_total": 66,
+      "scoring_total": 67,
+      "passed_statistics": {
+        "n": 3,
+        "mean": 57.666666666666664,
+        "sample_variance": 37.333333333333336,
+        "sample_standard_deviation": 6.110100926607787,
+        "min": 51,
+        "max": 63
+      },
+      "pass_rate_percent": {
+        "n": 3,
+        "mean": 87.37373737373737,
+        "sample_variance": 85.70554025099484,
+        "sample_standard_deviation": 9.257728676678468,
+        "min": 77.27272727272727,
+        "max": 95.45454545454545
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 3,
+          "mean": 3315.3233333333333,
+          "sample_variance": 36009.1456333333,
+          "sample_standard_deviation": 189.76075893960083,
+          "min": 3102.57,
+          "max": 3467.1
+        },
+        "total_seconds": {
+          "n": 3,
+          "mean": 3549.8854013333334,
+          "sample_variance": 21162.70226533897,
+          "sample_standard_deviation": 145.47406045525426,
+          "min": 3401.182954,
+          "max": 3691.900418
+        },
+        "actual_matched_cny": {
+          "n": 3,
+          "mean": 0.699685,
+          "sample_variance": 0.010385057316000002,
+          "sample_standard_deviation": 0.1019071014012272,
+          "min": 0.582015,
+          "max": 0.759141
+        },
+        "platform_cny": {
+          "n": 3,
+          "mean": 1.4083808533333333,
+          "sample_variance": 0.03886694334160214,
+          "sample_standard_deviation": 0.1971470094665454,
+          "min": 1.18085328,
+          "max": 1.52849648
+        }
+      },
+      "score": {
+        "n": 3,
+        "mean": 113.99065353737019,
+        "sample_variance": 182.89363895308819,
+        "sample_standard_deviation": 13.523817469675054,
+        "min": 98.71755858662372,
+        "max": 124.44554572590403
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    },
+    "github": {
+      "run_ids": [
+        "e31553db6ccd",
+        "e9b478368fcf",
+        "86a74a996ebf"
+      ],
+      "passed": [
+        33,
+        17,
+        24
+      ],
+      "execution_total": 100,
+      "scoring_total": 100,
+      "passed_statistics": {
+        "n": 3,
+        "mean": 24.666666666666668,
+        "sample_variance": 64.33333333333333,
+        "sample_standard_deviation": 8.020806277010642,
+        "min": 17,
+        "max": 33
+      },
+      "pass_rate_percent": {
+        "n": 3,
+        "mean": 24.666666666666668,
+        "sample_variance": 64.33333333333333,
+        "sample_standard_deviation": 8.020806277010642,
+        "min": 17.0,
+        "max": 33.0
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 3,
+          "mean": 3376.4066666666668,
+          "sample_variance": 12036.170033333321,
+          "sample_standard_deviation": 109.70948014339199,
+          "min": 3259.15,
+          "max": 3476.56
+        },
+        "total_seconds": {
+          "n": 3,
+          "mean": 3687.286943,
+          "sample_variance": 21766.535020131658,
+          "sample_standard_deviation": 147.53486035555005,
+          "min": 3519.162002,
+          "max": 3795.161977
+        },
+        "actual_matched_cny": {
+          "n": 3,
+          "mean": 0.8003906666666667,
+          "sample_variance": 0.003046301897333332,
+          "sample_standard_deviation": 0.05519331388251055,
+          "min": 0.743074,
+          "max": 0.853182
+        },
+        "platform_cny": {
+          "n": 3,
+          "mean": 1.6101700266666668,
+          "sample_variance": 0.012758402327720509,
+          "sample_standard_deviation": 0.11295309791112641,
+          "min": 1.497386,
+          "max": 1.72329144
+        }
+      },
+      "score": {
+        "n": 3,
+        "mean": 29.718600307248696,
+        "sample_variance": 115.49554198949079,
+        "sample_standard_deviation": 10.746885222681538,
+        "min": 19.63458560605229,
+        "max": 41.023995528562864
+      },
+      "cost_limit": "Matched actual costs are lower bounds where usage absent; GitHub third platform cost incomplete, score is provisional upper bound"
+    },
+    "sheet": {
+      "run_ids": [
+        "5574c93fa557",
+        "7ce5e6a7292f"
+      ],
+      "passed": [
+        56,
+        57
+      ],
+      "execution_total": 100,
+      "scoring_total": 100,
+      "passed_statistics": {
+        "n": 2,
+        "mean": 56.5,
+        "sample_variance": 0.5,
+        "sample_standard_deviation": 0.7071067811865476,
+        "min": 56,
+        "max": 57
+      },
+      "pass_rate_percent": {
+        "n": 2,
+        "mean": 56.5,
+        "sample_variance": 0.5,
+        "sample_standard_deviation": 0.7071067811865476,
+        "min": 56.0,
+        "max": 57.0
+      },
+      "metrics": {
+        "generation_seconds": {
+          "n": 2,
+          "mean": 3498.19,
+          "sample_variance": 3889.619999999984,
+          "sample_standard_deviation": 62.36681810065336,
+          "min": 3454.09,
+          "max": 3542.29
+        },
+        "total_seconds": {
+          "n": 2,
+          "mean": 4063.8618175,
+          "sample_variance": 13517.874991507522,
+          "sample_standard_deviation": 116.26639665659,
+          "min": 3981.64906,
+          "max": 4146.074575
+        },
+        "actual_matched_cny": {
+          "n": 2,
+          "mean": 0.8970275,
+          "sample_variance": 0.03672348106049997,
+          "sample_standard_deviation": 0.19163371587614736,
+          "min": 0.761522,
+          "max": 1.032533
+        },
+        "platform_cny": {
+          "n": 2,
+          "mean": 1.80377892,
+          "sample_variance": 0.14867861882713923,
+          "sample_standard_deviation": 0.3855886653250316,
+          "min": 1.53112656,
+          "max": 2.07643128
+        }
+      },
+      "score": {
+        "n": 2,
+        "mean": 72.85502274318159,
+        "sample_variance": 6.6146244276011075,
+        "sample_standard_deviation": 2.5718912161289222,
+        "min": 71.03642102378271,
+        "max": 74.67362446258046
+      },
+      "cost_limit": "Matched actual costs can be incomplete; platform cost used for score"
+    }
+  },
+  "sheet_scored_attempts": {
+    "n": 3,
+    "run_ids": [
+      "5e2112f84b2f",
+      "5574c93fa557",
+      "7ce5e6a7292f"
+    ],
+    "cost_adjusted_score": {
+      "n": 3,
+      "mean": 48.57001516212106,
+      "sample_variance": 1772.5920918503025,
+      "sample_standard_deviation": 42.10216255550661,
+      "min": 0.0,
+      "max": 74.67362446258046
+    },
+    "scope": "Generation timeout included as scored zero; capacity failures excluded"
+  }
+}

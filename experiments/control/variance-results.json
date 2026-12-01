@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 23,
+  "new_completed": 24,
   "new_authorized": 24,
   "records": [
     {
@@ -1355,6 +1355,106 @@
         "source": "Recomputed defaults; Stack Overflow scoring denominator 67 versus execution 66; GitHub cost incomplete, S provisional upper bound",
         "cost_complete": false
       }
+    },
+    {
+      "job_id": "sheet-r3",
+      "task": "sheet",
+      "run_id": "7ce5e6a7292f",
+      "status": "PASSED",
+      "classification": "formal_sample",
+      "passed": 57,
+      "total": 100,
+      "generation_seconds": 3542.29,
+      "total_seconds": 4146.074575,
+      "actual_matched_cny": "0.761522",
+      "meter_matched_calls": 92,
+      "model_attempts": 94,
+      "cost_complete": false,
+      "actual_cost_complete": false,
+      "platform_cost_complete": true,
+      "platform_cny": 1.53112656,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "49a518c520099d30b75dd6a6cea8259dadcea4a6068abc0522d09a7fac5768ea",
+      "self_check_counts": {
+        "passed": 25,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 75
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 100
+      },
+      "formal_test_details_available": false,
+      "finalization_entered": true,
+      "finished_checks": 16,
+      "finished_check_seconds": 89.085782,
+      "fresh_app_checks": 4,
+      "meter_issues": [
+        {
+          "request": 87,
+          "duration_seconds": 30.779,
+          "error": [
+            {
+              "type": "Timeout",
+              "message": "litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed out."
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Request timed out."
+            },
+            {
+              "type": "APITimeoutError",
+              "message": "Request timed out."
+            },
+            {
+              "type": "ReadTimeout",
+              "message": "The read operation timed out"
+            },
+            {
+              "type": "ReadTimeout",
+              "message": "The read operation timed out"
+            },
+            {
+              "type": "TimeoutError",
+              "message": "The read operation timed out"
+            }
+          ]
+        },
+        {
+          "request": 92,
+          "duration_seconds": 54.02,
+          "error": [
+            {
+              "type": "BadRequestError",
+              "message": "litellm.BadRequestError: OpenAIException - Upstream HTTP 400: Post \"https://api.taotoken.net/v1/chat/completions\": read tcp 192.168.0.12:54866->119.3.253.96:443: read: connection reset by peer (request id: 2026120120271726945415375008)"
+            },
+            {
+              "type": "OpenAIError",
+              "message": "Error code: 400 - {'error': {'message': 'Upstream HTTP 400: Post \"https://api.taotoken.net/v1/chat/completions\": read tcp 192.168.0.12:54866->119.3.253.96:443: read: connection reset by peer (request id: 2026120120271726945415375008)', 'type': 'model_proxy_error', 'request_id': '4867569176ee4a9eb50fd3325eb75ee5', 'upstream': {'message': 'Post \"https://api.taotoken.net/v1/chat/completions\": read tcp 192.168.0.12:54866->119.3.253.96:443: read: connection reset by peer (request id: 2026120120271726945415375008)', 'type': 'invalid_request_error', 'code': 'proxy_error'}}}"
+            },
+            {
+              "type": "BadRequestError",
+              "message": "Error code: 400 - {'error': {'message': 'Upstream HTTP 400: Post \"https://api.taotoken.net/v1/chat/completions\": read tcp 192.168.0.12:54866->119.3.253.96:443: read: connection reset by peer (request id: 2026120120271726945415375008)', 'type': 'model_proxy_error', 'request_id': '4867569176ee4a9eb50fd3325eb75ee5', 'upstream': {'message': 'Post \"https://api.taotoken.net/v1/chat/completions\": read tcp 192.168.0.12:54866->119.3.253.96:443: read: connection reset by peer (request id: 2026120120271726945415375008)', 'type': 'invalid_request_error', 'code': 'proxy_error'}}}"
+            },
+            {
+              "type": "HTTPStatusError",
+              "message": "Client error '400 Bad Request' for url '[API_ENDPOINT]/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400"
+            }
+          ]
+        }
+      ],
+      "analysis_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+      "upstream_scoring": {
+        "passed": 57,
+        "total": 100,
+        "scoring_cost_cny": 1.53112656,
+        "recomputed_score": 74.67362446258046,
+        "cost_complete": true,
+        "source": "Recomputed defaults verified against final submission task score"
+      }
     }
   ],
   "sample_statistics": {
@@ -1702,49 +1802,55 @@
       }
     },
     "sheet": {
-      "n": 1,
-      "passed_mean": 56,
-      "passed_sample_variance": null,
-      "passed_sample_standard_deviation": null,
+      "n": 2,
+      "passed_mean": 56.5,
+      "passed_sample_variance": 0.5,
+      "passed_sample_standard_deviation": 0.7071067811865476,
       "run_ids": [
-        "5574c93fa557"
+        "5574c93fa557",
+        "7ce5e6a7292f"
       ],
       "metrics": {
         "generation_seconds": {
-          "mean": 3454.09,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
+          "n": 2,
+          "mean": 3498.19,
+          "sample_variance": 3889.619999999984,
+          "sample_standard_deviation": 62.36681810065336,
           "min": 3454.09,
-          "max": 3454.09
+          "max": 3542.29
         },
         "total_seconds": {
-          "mean": 3981.64906,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
+          "n": 2,
+          "mean": 4063.8618175,
+          "sample_variance": 13517.874991507522,
+          "sample_standard_deviation": 116.26639665659,
           "min": 3981.64906,
-          "max": 3981.64906
+          "max": 4146.074575
         },
         "actual_matched_cny": {
-          "mean": 1.032533,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
-          "min": 1.032533,
+          "n": 2,
+          "mean": 0.8970275,
+          "sample_variance": 0.03672348106049997,
+          "sample_standard_deviation": 0.19163371587614736,
+          "min": 0.761522,
           "max": 1.032533,
-          "scope": "Matched amounts only, missing failed usage unknown"
+          "scope": "Matched amounts only; missing failure usage unknown"
         },
         "platform_cny": {
-          "mean": 2.07643128,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
-          "min": 2.07643128,
+          "n": 2,
+          "mean": 1.80377892,
+          "sample_variance": 0.14867861882713923,
+          "sample_standard_deviation": 0.3855886653250316,
+          "min": 1.53112656,
           "max": 2.07643128
         },
         "cost_adjusted_score": {
-          "mean": 71.03642102378271,
-          "sample_variance": null,
-          "sample_standard_deviation": null,
+          "n": 2,
+          "mean": 72.85502274318159,
+          "sample_variance": 6.6146244276011075,
+          "sample_standard_deviation": 2.5718912161289222,
           "min": 71.03642102378271,
-          "max": 71.03642102378271
+          "max": 74.67362446258046
         }
       }
     }
@@ -1770,11 +1876,11 @@
     "passed_max": 107,
     "scope": "Verified same source and public requirements. Planned fifth attempt failed capacity before generation, leaving four valid samples; no automatic replacement."
   },
-  "formal_samples_completed": 20,
+  "formal_samples_completed": 21,
   "infrastructure_failures": 2,
   "generation_failures": 1,
-  "actual_matched_cny_sum": "14.995805",
-  "actual_unmatched_attempts": 18,
+  "actual_matched_cny_sum": "15.757327",
+  "actual_unmatched_attempts": 20,
   "attempt_score_statistics": {
     "ctrip": {
       "n": 2,
@@ -1889,19 +1995,21 @@
       "scope": "Includes upstream-scored failures; startup capacity failures excluded"
     },
     "sheet": {
-      "n": 2,
+      "n": 3,
       "run_ids": [
         "5e2112f84b2f",
-        "5574c93fa557"
+        "5574c93fa557",
+        "7ce5e6a7292f"
       ],
       "cost_adjusted_score": {
-        "mean": 35.518210511891354,
-        "sample_variance": 2523.086555934059,
-        "sample_standard_deviation": 50.23033501713938,
+        "n": 3,
+        "mean": 48.57001516212106,
+        "sample_variance": 1772.5920918503025,
+        "sample_standard_deviation": 42.10216255550661,
         "min": 0.0,
-        "max": 71.03642102378271
+        "max": 74.67362446258046
       },
-      "scope": "Includes upstream-scored generation failure as zero; excludes startup capacity failures with no evaluation"
+      "scope": "Generation timeout included as scored zero; capacity failures excluded"
     }
   }
 }

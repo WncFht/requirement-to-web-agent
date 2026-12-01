@@ -1,7 +1,7 @@
 {
   "authorized_by_user": true,
   "authorization": "2026-12-01: c78ab2a Ctrip three new runs, every other bench task three runs; maximum six globally",
-  "status": "waiting_for_runs",
+  "status": "completed",
   "root_thread": "01a22b63-7428-7a50-9d5f-c2b5abadfcfb",
   "competition": "arc-bench-web",
   "global_concurrency_limit": 6,
@@ -537,12 +537,19 @@
       "task_id": "arc-bench-web--sheet",
       "replication": 3,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T11:28:56.217859+00:00",
       "run_id": "7ce5e6a7292f",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/7ce5e6a7292f",
-      "started_requested_at": "2026-12-01T11:28:56.812441+00:00"
+      "started_requested_at": "2026-12-01T11:28:56.812441+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 57,
+      "failed_count": 43,
+      "finished_at": "2026-12-01T12:38:02.593541",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md"
     }
   ],
   "existing_runs": [
@@ -627,5 +634,16 @@
       "Keep all repeats and report distribution/Pareto tradeoffs; separate upstream best-run selection from repeatability",
       "No formal cases injected into agent; no changes to frozen ZIP; no extra polling of active runs"
     ]
+  },
+  "analysis_status": "completed",
+  "final_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+  "completion_summary": {
+    "attempts": 24,
+    "formal_samples": 21,
+    "capacity_failures": 2,
+    "generation_failures": 1,
+    "no_pending": true,
+    "no_active": true,
+    "automatic_replacements": false
   }
 }

@@ -314,7 +314,7 @@
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "variance_priority",
+  "status": "variance_completed",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -385,5 +385,7 @@
   "phase": "parallel-20-20261201",
   "submissions_suspended_for_variance": true,
   "variance_policy": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/experiments/control/variance-policy.json",
-  "analysis_protocol": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md"
+  "analysis_protocol": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md",
+  "variance_final_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+  "continuation_note": "Frozen variance task complete; do not auto-resume older variants or create replacement runs from stale callbacks."
 }
