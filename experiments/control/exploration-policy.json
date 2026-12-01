@@ -193,16 +193,24 @@
       "source_sha256": "2936b7521f25091899436a2b781df33329a49118528054944b567e803422781e",
       "hypothesis": "New authorization version 9/10: return to highest formal candidate c78ab2a (94), exclude submit-review, extra role reminder, source inventory and failure-source factors. Isolate removal of duplicate manually maintained scenario status map from the initial workflow. Preserve source-derived GIVEN/WHEN/THEN, identity, public journeys, negative and persistence checks, pre-implementation acceptance cases, inherited clock/seed/UI contracts, actual run_check/scenario events, automatic coverage.json, honest not_run and final validation. Choose next repair from original requirements and actual failures. Only arc_adapter.py prompt changes (8 added/12 removed lines), model/budgets/template/acceptance unchanged, 72 regressions pass. Test whether less bookkeeping changes real behavior, formal score/time/uniquely matched cost; prior trajectories did not establish sustained manual-map adoption, so no promised benefit or causal claim. No official selectors or tests supplied. Compare completed trajectory before deciding final version 10.",
       "created_at": "2026-12-01T01:50:06.202094+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "74eacf9f545d",
-      "submission_id": "36ef37e7f55c"
+      "submission_id": "36ef37e7f55c",
+      "passed_count": 37,
+      "failed_count": 115,
+      "agent_seconds": 1676.82,
+      "meter_cny": "1.020965",
+      "meter_matched_calls": 78,
+      "self_check_final_passed": 149,
+      "mechanism_observation": "149 self-passes but formal 37; public combined-login label retained, navigation anchors explicitly override link with menuitem, contracts written late and never executed. No separate manual status map found, so removing duplicate bookkeeping did not establish a quality improvement or cause of decline. 79 HTTP attempts include one 131.19s 502 without usage; 78 successful calls uniquely matched to 1.020965 CNY, failed-request charge not independently matched. Final experiment will replicate c78ab2a behavior unchanged to assess candidate variability, rather than accumulating another speculative factor.",
+      "meter_unmatched_attempts": 1
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "ready_for_next_experiment",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
