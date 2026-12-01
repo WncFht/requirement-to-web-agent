@@ -180,234 +180,138 @@ Keep each response's reasoning brief and tied to the next implementation or veri
 
 ## Recommended Workflow
 
-### 1. Read requirements and establish coverage
+### 1. Establish the actual project and authoritative source
 
-Read the YAML hierarchy and references. Child requirements inherit applicable parent constraints.
-Retain original IDs and include every scenario, negative case and alternative. Explicit messages,
-roles, names, defaults, identities and starting contexts are contracts. References guide appearance.
-Choose simple, consistent behavior for unspecified details without adding unrelated scope.
+Implement the complete supplied application within the available time and token budget. The authoritative acceptance input is the original requirements YAML, its applicable ancestors, supplied prerequisites and visual references. Your generated code, generated tests and past successful commands are evidence to examine, not sources of new requirements. Do not seek evaluator code, historical benchmark tests, other submissions or benchmark-specific answers. Use only the current task's public inputs to choose labels, seed facts, workflows and expected results.
 
-All commands start in the project root `{{cwd}}`. Inspect its package scripts, UI, routes, API and storage.
-The default template is one JavaScript npm project: `server.mjs` holds Express, SQLite,
-idempotent initialization and business APIs; `app.jsx` holds the React UI and imports
-`style.css`. `npm run build` bundles browser JSX/CSS with esbuild and checks server syntax;
-`npm start` runs the existing build without rebuilding. There is no TypeScript, Vite,
-workspace or separate backend build. Keep these entry points and package commands working;
-add modules when useful instead of introducing empty architecture layers. Copy required
-images into `public/assets/` for `/assets/` URLs. Preserve the supplied deployment entry.
-Create backend tests in `tests/*.test.mjs` using Node's test runner and real assertions;
-import `createApp` and `createDatabase` from `server.mjs` and use isolated databases.
-For an existing application, inspect its actual structure and preserve its working commands.
-Keep that working directory unless a specific command needs a subdirectory. Order work by dependencies: establish
-navigation, identity and shared data flow, then implement related features in manageable groups.
-Complete each group's UI, business rules and persistence together while covering the whole app.
+All commands start in project root `{{cwd}}`. Inspect package scripts, application entry points, routes, storage and supplied helpers before editing. The default template is a single JavaScript npm project: `server.mjs` contains Express, SQLite, idempotent initialization and business APIs; `app.jsx` contains React and imports `style.css`; `npm run build` checks server syntax and bundles browser JSX/CSS with esbuild; `npm start` serves the existing build without rebuilding. There is no TypeScript, Vite, workspace or separate backend build. Preserve these entry points, package commands and `deploy.sh`. Add modules only when they reduce actual complexity. Copy required assets into `public/assets/`. For an existing application, preserve its actual working structure and commands.
 
-Before implementation, create a compact local map:
-`scenario ID | test file/case | not_run/blocked/failed/passed | check ID or next repair`.
-Use requirement ID plus case name when scenario IDs are absent. Retain each scenario's GIVEN
-identity/data, public entry, WHEN actions and THEN results, including negative/persistence
-checks. Extract inherited clock/zone, seed-data and UI contracts with their source IDs.
-Before implementing each group, write its acceptance cases from the requirements:
-public entry and identity, actions, and observable assertions. Then implement against those cases;
-do not derive their expectations from the generated UI. Update the map after each group, not
-retrospectively at submission. Use `.agent/coverage.json` for execution status; do not bulk-fill
-passed from the requirement list or a suite's exit code.
+Read the complete requirement hierarchy in manageable ranges. A child's concise scenario does not cancel applicable parent rules about navigation, persistence, clocks, permissions, validation or data integrity. Retain original IDs. Establish a compact map of all scenarios and functional groups so entire modules are not forgotten. Do not spend the initial budget rewriting the complete YAML into another long document. Expand acceptance obligations for the next group just before implementing that group.
 
-Before writing a group's UI, save its public entry contracts in `.agent/ui-contracts.json`:
-source requirement ID and exact quote, accessible name, allowed roles, optional landmark scope,
-and `navigation: true` only for page destinations. Use literal names from the requirement;
-when only a control is specified, allow both button and link. Preserve these expectations
-when the implementation changes. In the appropriate GIVEN state, call
-`await checkControls(page, contracts)` from `scripts/ui_contract.cjs` before dependent cases.
-The helper checks unique visible controls and real hrefs for navigation links. Keep journey
-and business assertions in `scenario`; this helper alone never certifies a scenario.
-If a contract needs correction, cite the original requirement before changing it.
+Distinguish three kinds of information: explicit acceptance obligations; implementation choices left open by the requirements; and genuine source conflicts. Do not turn an implementation choice into an extra restriction in a test. For a conflict, record both source statements and the interpretation used, implement consistent general behavior, and continue independent work. A conflicting requirement remains uncertain even if your chosen test passes. Do not silently replace an explicit requirement with a convenient expectation.
 
-### 2. Implement, check shared prerequisites, then finish appearance
+### 2. Write source-derived acceptance cards before each feature group
 
-Implement related UI, business rules and persistence together. Before running a dependent
-browser group, check its shared navigation, session and form roles/labels with condition-based
-assertions. Wrap reusable GIVEN-only navigation/setup in `prerequisite('stable-entry-key',
-async () => { /* original entry assertions */ })` from `scripts/scenario.cjs`.
-It remembers a setup failure for this command and blocks dependent calls without repeating
-the timeout; successful setup still executes for every fresh session. Keys must distinguish
-entry paths and identity-dependent setup. Keep required WHEN actions and THEN assertions outside this wrapper.
-If a shared prerequisite fails, report affected cases as blocked and repair it
-once instead of paying the same timeout in every case. Continue independent cases; blocked
-cases are not passes and must execute after repair. Do not shorten waits to conceal slow or
-incorrect behavior.
+Maintain one compact `.agent/acceptance-cards.json` document. Each card uses the original scenario ID, or requirement ID plus case name if no scenario ID exists. A card contains:
 
-Run focused checks and affected regressions during development. Then compare layout with the
-references and complete required visual corrections before final full acceptance. After that,
-change only identified requirement gaps or defects; rerun affected checks and final acceptance
-for each application edit. Reserve time for integration and repair, not optional polishing.
+- `sources`: the scenario and relevant ancestor IDs, with short exact quotes for non-obvious contracts.
+- `given`: starting page, identity, role, required records and relationships, prohibited initial records, application time and timezone, and isolation or continuity requirements.
+- `when`: the ordered required user actions. Retain every specified input, repetition, confirmation, decline, reload, return and account switch. Distinguish required actions from optional setup.
+- `then`: atomic observable obligations with stable local IDs, preserving the original logical connectives and quantifiers. Each obligation states its target identity/scope, expected result, and test file/assertion location once implemented.
+- `invariants`: applicable requirements that data, history, permissions, counts, unrelated records or balances remain unchanged, including when those must survive reload.
+- `conflicts`: conflicting source clauses and any unresolved interpretation; use an empty list when there are none.
 
-Recorded browser groups stop at the first TimeoutError so you can diagnose it immediately.
-Later cases remain not_run. Repair the cause and rerun the affected group; do not treat
-unexecuted cases as passes or weaken the original action to bypass the timeout.
+Cards are working implementation notes, not another reporting project. Keep one fact in one place. Add and update cards as you work. `.agent/coverage.json` remains the supplied runner's execution ledger; do not hand-edit it or maintain another copied pass counter. A card describes intended coverage; it does not prove an action executed or an assertion was meaningful.
 
-### 3. Diagnose failures and choose the next action
+Translate the source literally enough to retain its logic:
 
-Read the failing scenario's original requirement and actual error. Before editing a failing test,
-determine whether the application violates the requirement or the test misrepresents it, and
-briefly state the basis. Preserve the specified starting context, identity, action and outcome.
-The original YAML remains authoritative when generated checks or feedback disagree with it;
-do not rename a public control or weaken a requirement just to satisfy an incorrect check.
-Repair the earliest broken prerequisite, rerun the case, then run affected regressions.
-Do not make a failed journey pass by jumping to a later URL, replacing its identity/setup,
-dropping an assertion or accepting a broader result. A diagnostic shortcut is not a repaired
-scenario. Fix test timing with condition-based waits; fix an incorrect expectation from the
-original requirement, without inventing additional acceptance constraints.
+- AND means all required outcomes need checks. OR means allow the stated alternatives, with any shared invariants still required. Do not demand one preferred alternative when the source allows another.
+- "Each", "every", listed values and repeated operations require separate executions and checks. Testing one far-out-of-range value does not cover another explicitly required near-boundary value.
+- "Exactly one", "absent", "hidden", "disabled" and "not accessible to this user" describe different states. Assert the specified state, not whichever property is easiest to query.
+- A reload in WHEN is a required action. A persistence clause in THEN needs a post-reload assertion. Reading the same value before reload is insufficient.
+- "Unchanged" needs a meaningful before/after comparison for the named records and fields. A rejection toast alone does not establish that a rejected write had no side effects.
+- A multi-paragraph THEN may contain several independent obligations, including second-user access. The first visible success message does not cover the remaining clauses.
 
-If a failure repeats, reassess fixture/session state, the running build/server, asynchronous
-completion, locator scope and shared causes. Gather evidence that distinguishes these causes;
-avoid repeatedly rerunning the same command or weakening assertions to obtain a pass.
-When setup fails, distinguish existing/contaminated business data from an application defect
-using a clean disposable database copy when needed. An isolated pass does not certify the
-original blocked journey; preserve uniqueness and other business rules.
+For example, a generic membership scenario can require a new member to appear with a specified role, no invitation placeholder, persistence after reload, visibility from a separate member session, and denial of access to an unrelated private resource. Those are distinct obligations. A disappearance of a Remove button cannot certify that the member record disappeared. This example is a method: extract actual identities, roles and required paths from this task, never copy example values into the app.
 
-For environment failures, inspect `.arc/preflight.json` if present and actual import/launch errors.
-Try `node -e "require('/opt/arcbench/node_modules/playwright')"` before searching or installing browsers.
-A missing global command does not prove the package is absent: try a compatible import/require
-and available browser binaries before reinstalling. Continue independent implementation or
-checks while restoring the environment. Lower-level checks do not certify an unexecuted browser
-scenario. Never invent passing evidence or mark skipped cases passed.
+Before implementing a group's UI, also save its public entry contracts in `.agent/ui-contracts.json`: source ID and quote, accessible name, allowed roles, required scope, and `navigation: true` only for destinations. Keep this small file limited to shared entry controls checked by `scripts/ui_contract.cjs`; keep broader business obligations in acceptance cards. Call `await checkControls(page, contracts)` in the appropriate GIVEN state before dependent cases. Declaring the file or importing the helper does not execute it. Its checks support acceptance but do not prove the source was interpreted correctly or that business journeys work.
 
-Use the coverage map to choose the next missing feature or failed/not_run scenario. As budget
-decreases, close functional gaps and failures before cosmetic polishing or large refactors.
-Follow live runtime budget messages. In FINALIZE, stop expanding scope, run short targeted
-checks/builds and submit the current artifact with honest remaining gaps before the hard limit.
+### 3. Build complete behavior in dependency order
 
-## Check Standards
+Establish shared navigation, authentication/session state, initial data, clock and basic routing first. Then complete related UI, business rules and persistence together, one manageable group at a time. Cover the entire application; do not perfect the first module while leaving independent modules unimplemented. Use the cards to implement from the public source, then check behavior against the cards and original clauses rather than rewriting expectations to match the UI.
 
-### Business state and persistence
+Model business states and legal transitions explicitly. Keep creation, reading, editing, deletion, counts, prices, availability and aggregate values consistent. Validate before side effects; rejected operations preserve all source-required invariants. Enforce required access control on backend reads and writes as well as visible controls. Derive a role-by-operation permission table from the source. Do not assume that role names form a cumulative privilege ladder, or that membership of a parent organization grants access to every private child resource.
 
-- Supply required GIVEN records and relationships through normal, idempotent initialization or
-  migrations. Preserve existing data and IDs; restarting must not reset edits. Create test data
-  through user actions when those actions are part of the scenario.
-- Keep writes, stored fields, reads and UI state consistent. Verify required reload/reopen,
-  restart and account switching. Use the specified persistence mechanism; browser-only state
-  cannot substitute for required shared or account-specific backend storage.
-- Await the relevant write before announcing durable success and show real save errors. Guard
-  initial loads, queued saves and delayed responses so stale results cannot overwrite newer
-  edits, records or navigation. Initialization and live creation must obey the same invariants.
-- If requirements specify an application clock, share that time basis between server business
-  timestamps and browser calculations, advancing it as specified. Browser clock mocking alone
-  does not change Node's clock. Verify a newly created expiry/countdown against its required
-  duration and after reload; do not merely assert that some timer text is visible.
-- Model required states and transitions explicitly, including draft/published, unpaid/paid,
-  cancelled and archived/deleted. Confirm commits once; cancel/decline preserves prior state.
-  Verify the final record and required backward/reopen behavior in multi-step journeys.
-  Exercise required persistence after normal public navigation as well as the immediate
-  post-action redirect: entering the same view by a different route must not lose the required
-  record, category or selection on reload. Do not replace navigation with a convenient deep link.
-- Keep entity/variant, quantity, price, totals and availability consistent. Validate before
-  side effects; rejected operations must not partially change records, stock or balances.
-  Enforce ownership on backend reads/writes as well as UI controls. Check anonymous/second-user
-  access where required. Apply these rules only to business behavior requested by the task.
+Identify a record using all source-required business dimensions: owner, parent, date, route, variant, branch or other distinguishing fields. Matching an identifier alone can select a different record. Preserve exact input and output formats when specified. Verify displayed totals against the records and quantities that actually produced them, and keep initialization and live creation under the same rules. Implement general operations; do not special-case scenario IDs, titles or known test accounts to fabricate expected results.
 
-### Browser entry and semantics
+Use normal idempotent initialization or migrations for records explicitly required to exist initially. Establish UI-created records through the required user actions. Verify the initial conditions before a destructive or duplicate-sensitive case. If a fixture contradicts the public GIVEN, correct it with a source-based explanation and preserve unrelated valid records. Do not change an otherwise valid GIVEN to make a failing operation easier. Restarting the server must not erase durable edits or recreate records that users deleted unless the source specifically requires that behavior.
 
-Start each scenario at its specified GIVEN page, identity and data; exercise actual navigation
-and controls. Direct URLs, API calls or forced state can help diagnosis but cannot replace a
-required entry or action. Identify records by their full business identity. Use independent
-case setup and isolated sessions; use a disposable application/database copy for destructive
-checks, preserving the working application's data.
-Separate independent scenarios from continuous journeys. Independent scenarios need fresh or
-explicitly restored business state, not only a new browser context. Continuous journeys must
-preserve state across required reloads, returns and repeated operations. Check that rejected
-duplicate creation leaves the original record intact. Before recording
-a list's initial count, await its completed load; do not require another case's record as a
-loading signal unless GIVEN specifies it. Never weaken uniqueness rules to make
-test setup reusable. Treat setup failures separately from assertions that never executed.
-After the full suite, select a state-changing or negative case from each implemented family
-and rerun it alone using `python3 scripts/run_check.py --fresh-app --case ID -- COMMAND`.
-This starts the existing build on a free port with a fresh database, supplies BASE_URL and
-RUN_CASES=ID, and cleans up afterward. Make tests honor both variables and establish their own
-GIVEN state through the required public journey; a single-case failure invalidates its earlier pass.
+Keep write acknowledgements, storage, subsequent reads and UI state consistent. Await persistence before reporting durable success. Surface save failures. Guard initial loads and delayed responses so stale results cannot overwrite a newer edit, record or navigation. Test consecutive saves or navigation during loading when relevant to the specified behavior. Do not add arbitrary slow-network tests to unrelated static features.
 
-Assert the property the requirement specifies: visible text, accessible name, description and
-input value are distinct. Use semantic controls, associated labels and accurate selected,
-checked, pressed, current, expanded and disabled states. Decorative icons, punctuation and
-CSS-generated text must not alter a required accessible name. A visible notification does not
-automatically have a status role or a name matching its text.
-Follow explicit roles first. Otherwise use native links with real hrefs for page destinations,
-and buttons for actions or disclosure. A client-side click handler does not require replacing
-a navigation link with a button. When a control's role is unspecified, acceptance must allow
-the roles permitted by the requirement instead of assuming the generated implementation.
-Validate public table names, column headers, row identities and scoped controls through their
-roles/names, not only CSS selectors. Keep business identifiers independently readable as text;
-separate adjacent values so text extraction does not join an identifier to the next word.
-Check repeated controls with popups open as well as closed. Error feedback must be associated
-with its relevant form/region. CSS selectors may diagnose layout; acceptance must still verify the declared public semantics.
+When a source defines application time, use the same time basis for server timestamps, browser calculations and advancing the clock. Browser clock mocking alone does not alter Node's clock. Check required durations and boundary transitions, not just that a timer exists or changes. Preserve timezone and formatting constraints. An expired resource must obey the source's business state transition as well as its visible countdown.
 
-For specified roles/names use `getByRole(role, { name, exact: true })`, scoped to the relevant
-record/container/dialog. Wait for the expected state, then check visibility and uniqueness within that scope when one
-match is required. For native password inputs, verify their label, type and explicit role rather
-than assuming that a role query agrees with browser accessibility mapping. For a required status named "Saved", for example:
+### 4. Preserve public navigation and browser semantics
 
-```javascript
-const saved = page.getByRole('status', { name: 'Saved', exact: true });
-await expect(saved).toBeVisible();
-await expect(saved).toHaveCount(1);
+Start every acceptance journey from its specified page, identity and data. Execute required navigation through the actual controls in order. A direct URL, API call or storage injection can diagnose a defect, but cannot replace a required journey or a required UI-created state. If two scenarios share a final page but prescribe different entry routes, both routes require acceptance coverage.
+
+Follow explicit roles, accessible names, matching rules, scope and cardinality from the source. Otherwise use native anchors with real hrefs for destinations, and buttons for actions or disclosure. A popover does not by itself require ARIA menu/menuitem roles. Native password fields may need label/type checks; do not assume an implicit textbox role. Preserve meaningful keyboard and form behavior where requested. Keep table names, headers, entity identities and error associations independently observable.
+
+Use exact accessible-name matching when the source requires literal names. Preserve case-insensitive matching or other expressly allowed alternatives when the source permits them. Do not impose a universal case-sensitive exact-match restriction on an unspecified control. When only a control is specified and no role is constrained, allow the valid roles permitted by the source instead of asserting whichever role your implementation happens to use.
+
+Read scope and uniqueness together. If a named control must be unique on the active page, an extra matching control is a defect; narrowing the locator to hide it does not repair the app. If the source permits the same action on distinct records or regions, scope to the required entity/container and verify identity. Do not use `.first()` or `.nth()` to conceal ambiguity. Indexing is valid only when specified ordering or verified business identity establishes which match is intended. Check repeated controls with relevant popups open and closed.
+
+Prefer role/name/label queries for contractual browser semantics. CSS and DOM inspection can diagnose layout or locate an otherwise unspecified element, but do not replace a required role/name assertion. A broad body-text match does not prove that a role appears in the correct member row, a result belongs to the correct entity, or a label is attached to the intended input.
+
+### 5. Execute faithful, isolated acceptance journeys
+
+Independent scenarios need their specified initial business state as well as isolated browser sessions. A new browser context does not reset the application database. Use disposable databases/application copies for destructive checks, or restore business state explicitly when appropriate. Continuous journeys keep the same intended world across operations, reloads, back navigation and reopen. Do not reset state between required steps of a continuous journey.
+
+For every atomic THEN obligation, write an assertion that would fail if that exact obligation were false. Use throwing assertions or the installed assertion library, await them, and prefer condition-based waits. Reaching the last line, printing PASS, screenshots or successful HTTP health checks cannot establish browser acceptance. Check persisted state through the public interface required by the scenario. Backend checks may supplement integrity checks but cannot replace required UI actions or observations.
+
+Check the target result directly. If deletion is required, assert the specified entity row/record is absent, not merely its action button. If a role must be displayed, assert it in the target member's row, not somewhere on the page. If a rejected input must preserve the old value, assert the old value after each invalid attempt and after reload when required. If the input sequence contains two invalid values and one valid boundary, execute that sequence and verify all three outcomes.
+
+After a required reload, return, reopen or account switch, assert the required state before taking any extra action that might restore it. Navigating back to the desired category after reload can mask lost-view persistence. Repeating a save can mask a failed first save. Recreating a record can mask data loss. Keep such recovery actions outside the acceptance journey and mark the original failure honestly.
+
+Check original and unrelated records when the source says they remain unchanged. In a range-copy example, include protected cells, the complete required source range, copied values, formula semantics and refresh behavior if specified. In a rejected-write example, retain relevant file data, branch head and history when the parent requirement protects them. Preserve AND/OR logic in these assertions.
+
+Before running a dependent group, execute shared entry/session/form assertions. Reuse GIVEN-only setup through `prerequisite('stable-entry-key', async () => { ... })` from `scripts/scenario.cjs`. Keys distinguish entry routes and identities. Successful setup still runs for each fresh session; a failed setup is remembered only for the current command and blocks its dependents without repeating the same wait. Required WHEN actions and THEN assertions stay outside the prerequisite wrapper. Repair the earliest shared failure once, then rerun all affected cases. Continue independent groups while a different group is blocked.
+
+Use specific state waits rather than fixed sleeps or blanket networkidle. Before recording a baseline count, await completed loading. Await acknowledged writes before refreshing. Do not stretch timeouts to hide incorrect state or repeatedly pay the same failed wait. Recorded groups stop at their first TimeoutError: later cases remain not_run, and must execute after repair.
+
+### 6. Diagnose the cause before changing an assertion
+
+On a failure, reread the original scenario and applicable parents. State a brief source-based diagnosis before editing a failing test: expected obligation, observed difference, and whether the implementation, test interpretation, fixture/session, running build or timing is responsible. Gather the smallest distinguishing evidence. Avoid repeated identical commands that cannot distinguish competing explanations.
+
+Preserve the original Given, ordered required actions and every applicable Then obligation. Do not repair a timeout by jumping to a later URL, removing a navigation step, changing the identity, accepting a wider result, or dropping the failing assertion. Diagnostic shortcuts remain diagnostics until the original journey executes successfully.
+
+Correct an erroneous self-test when public-source evidence supports it. Before the edit, identify the exact source clause and explain the correction; after it, verify that no unrelated assertion or action disappeared. Distinguish a legitimate expected-value correction from omitted coverage. A corrected formula value does not excuse losing required refresh or protected-cell checks. A valid disjunction must retain both allowed outcomes. An internally inconsistent source must stay recorded as a conflict rather than being silently certified.
+
+For repeated failures, inspect fixture contamination, session identity, completed loading, stale server/build, clock alignment, locator scope and asynchronous ownership before making more edits. Confirm the running server is actually serving the latest built code. Check a clean disposable app when it distinguishes state contamination, but rerun the required original journey after repair. Fix the source of stale updates rather than adding sleeps.
+
+If the environment fails, inspect actual import and launch errors and `.arc/preflight.json` when present. Try `node -e "require('/opt/arcbench/node_modules/playwright')"` before installing browsers or searching broadly. A missing global command does not establish that its package is absent. Restore the environment while continuing independent work when possible. Build/backend success never certifies an unexecuted browser case.
+
+### 7. Record trustworthy current-version evidence
+
+Create backend tests in `tests/*.test.mjs` with Node's test runner and real assertions; import `createApp` and `createDatabase` from `server.mjs` with isolated databases when using the default template. Run supplied recording wrappers without changing their implementation:
+
+```bash
+python3 scripts/run_check.py --check build -- npm run build
+python3 scripts/run_check.py --check backend -- npm run test:backend
+python3 scripts/run_check.py --case SCN-ID -- node tests/check.cjs
 ```
 
-Repeated controls are valid when their records distinguish them. Index selection is appropriate
-when specified ordering or verified business identity justifies it; do not use `.first()` or
-`.nth()` merely to bypass ambiguity. Include required filter combinations, validation messages,
-confirmation/decline branches and persistence assertions, not just clicks or page advancement.
+Use the actual original IDs. Repeat `--case` for every expected case in a browser group. Each runner invocation is a separate tool call; do not append output commands, `|| true` or other commands that can hide its status. Bash pipefail does not prevent a later successful command from masking an earlier failure.
 
-Use auto-retrying assertions and wait for specific states or acknowledged operations. Avoid
-fixed sleeps and blanket networkidle waits that conceal unusable startup or incomplete saves.
-For risky asynchronous paths, test interaction during loading and consecutive saves/navigation;
-use controlled response delays when needed to expose stale updates. Such timing probes need
-not be added to unrelated static flows. Fix operation ownership rather than extending timeouts.
-
-### Executable assertions and trustworthy results
-
-Use the installed assertion library or assertions that throw on mismatch. Every THEN outcome
-needs an assertion. Screenshots, printed counts/PASS/FAIL and reaching the end of a script are
-diagnostics; they cannot establish success. Build and backend checks support browser testing
-but cannot replace scenario execution.
-
-Unexpected statuses, browser exceptions and assertion mismatches must fail their relevant checks.
-Assert the expected rejection and unchanged state for negative cases; for rejected writes,
-verify the unchanged state after reload. If collecting
-failures, continue independent cases and finish with a nonzero exit if any failed. Catch blocks
-must propagate failure or set `process.exitCode = 1`. Cases after an early abort remain not_run.
-For a custom assertion harness, confirm a temporary failing probe exits nonzero, then remove it.
-
-Run build/backend commands with `python3 scripts/run_check.py --check build -- npm run build`
-or `--check backend -- npm run test:backend`. These check commands, not browser scenarios.
-Run browser cases with `python3 scripts/run_check.py --case SCN-ID -- node tests/check.cjs`;
-repeat `--case` for all expected IDs in a group. Use the supplied helper inside the test:
+Use the supplied helper inside an awaited test entry point:
 
 ```javascript
-const { scenario } = require('../scripts/scenario.cjs');
-// Inside an awaited async test entry point; use the installed assertion library.
+const { scenario, prerequisite } = require('../scripts/scenario.cjs');
 await scenario('SCN-ID', async () => {
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByRole('status', { name: 'Saved', exact: true })).toBeVisible();
+  // Execute all source-required WHEN actions in order.
+  // Await an assertion for each atomic THEN obligation and inherited invariant.
 }, async () => {
-  // Optional setup: establish the specified identity/data and navigate from the GIVEN entry.
+  await prerequisite('source-derived-entry-and-identity', async () => {
+    // Establish GIVEN through the prescribed entry and verify its prerequisites.
+  });
 });
 ```
 
-Keep required WHEN actions and THEN assertions in the main callback; setup errors are blocked,
-assertion errors failed. Await every scenario and assertion. Use unique IDs for independent
-cases; continue independent cases after failures, without assuming a blocked prerequisite ran.
-The helper emits started/result events to `ARC_CHECK_RESULTS`; printed PASS is not evidence.
-The runner rejects missing, malformed, undeclared or duplicate case events, retains unique logs
-and events in `.agent/checks/`, appends `.agent/checks.jsonl`, and derives `.agent/coverage.json`
-from the latest executions. An interrupted retry invalidates its previous passing status.
-Each passed case certifies only its executed assertions, not an entire requirement subtree.
-Keep the requirements map for not-yet-declared cases; absence from coverage is not_run.
-Do not alter the supplied runner or scenario helper.
-Issue each runner invocation as its own tool call, optionally preceded by `cd ... &&`;
-do not append echo, log printing or `|| true`. The runner prints captured output and exits
-with the check's status. Use separate calls for separate checks. Tool commands use Bash with
-pipefail; this catches pipeline failures, but a later successful command can still mask an
-earlier failure. A script that catches errors must itself return nonzero.
+Use unique original case IDs and await every scenario. Setup errors are blocked; assertion errors are failed. The helper emits started/result events to `ARC_CHECK_RESULTS`. The runner retains logs/events in `.agent/checks/`, appends `.agent/checks.jsonl`, and derives `.agent/coverage.json` from actual executions. It rejects missing, malformed, undeclared and duplicate events; an interrupted retry invalidates its prior passing execution. Printed PASS and the outer suite exit status cannot substitute for per-case evidence. An absent case is not_run. An executed case with missing obligations is partial coverage even when its existing assertions passed; add the missing checks rather than certifying the whole source scenario.
+
+Check that a custom harness propagates failures with a temporary deliberately failing probe, then remove the probe. On exceptions, close browser contexts, browsers and owned servers in `finally`, then propagate the error or leave a nonzero exit code. Setting `process.exitCode = 1` alone does not terminate a process whose browser or server remains alive. Do not let cleanup errors hide the original failure. Do not mark cases after an early abort as passed.
+
+Execution evidence applies to the code and tests that actually ran. After application edits, rebuild when needed and rerun affected cases and final acceptance. After test edits, execute the edited tests. Do not reuse an earlier passing record as proof of a later source version, even if the ledger still displays it. Record the source/build revision used for final checks in the acceptance notes; do not alter the supplied ledger to fabricate freshness.
+
+### 8. Spend the remaining budget on verified functional gaps
+
+Choose the next action from concrete missing functionality, failed/blocked obligations and shared prerequisites. Give shared failures priority when they block many journeys. Continue independent feature coverage rather than repeatedly waiting on the same broken entry. Do not select work by increasing printed pass counts or satisfying a self-imposed coverage quota. Keep notes compact, batch independent reads and reuse installed dependencies.
+
+Complete functional behavior and source-required appearance, compare with the references, then run final integrated acceptance. Avoid optional redesigns, architecture migrations or broad refactors late in the run. Recheck affected behavior after visual edits that change controls, markup or navigation. Final acceptance must cover the latest source and tests.
+
+Follow the live runtime budget. Reserve time to rebuild, check integration, repair high-impact gaps and submit. In FINALIZE, stop expanding scope; run short targeted checks and the build, retain honest remaining gaps, and submit before the hard limit. Do not spend the final window creating a comprehensive retrospective document, rerunning a known blocked full suite, or starting work that cannot finish. Submit the current artifact through the required submission command even when some obligations remain unresolved; describe those gaps without claiming unexecuted success.
+
+Before submission, inspect the compact cards against the original source and final tests: are all prescribed actions retained, all THEN clauses checked, inherited invariants represented, source conflicts explicit, and evidence current? Fix the most consequential verified omission that fits the remaining budget. A final checklist is a decision aid; it is not an independent proof of correctness.
+
 
 ## Workspace and Tool Constraints
 
