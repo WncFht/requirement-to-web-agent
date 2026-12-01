@@ -2,6 +2,8 @@
 
 ## 当前优先任务：c78ab2a 全任务方差复测
 
+用户要求持续完成整批队列，并将实验提交与报告推送到 GitHub。原始 agent 源码 SHA 保持冻结，后续分析和队列记录在 experiment/completion-hooks 上提交；阶段报告及最终完整统计继续推送 origin。演进图与有效性总结见 docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md，分支导航见 docs/2026-12-01-实验分支与提交索引.md。每次完成回调必须继续补槽，直到全部授权样本有终态并完成汇总；不得因为本轮回复结束就将任务标记完成。
+
 2026-12-01 最新用户要求：冻结 c78ab2a，携程新增三次（与既有两次合为五次），其他七个正式任务各三次，共 24 次新付费运行。全局最多六个同时运行，两个既有探索运行也占槽位。实时队列及唯一 submission ID 在 variance-policy.json；旧探索保留历史授权，但 submissions_suspended_for_variance=true，期间禁止补充新代码变体。
 
 每次完成回调先读 variance-policy.json。归档并分析已经完成的对应 run；旧探索完成则更新 exploration-policy.json，但不再新建探索版本。随后用 `/Users/fanghaotian/Downloads/arcbench-mcp/.venv/bin/python experiments/control/variance_batch.py fill` 补充复测空位（环境 `PYTHONPATH=/Users/fanghaotian/Downloads/arcbench-mcp`）。补槽只读托管 watcher 的本地终态，禁止额外轮询远端日志或轨迹。上传一次冻结 ZIP，后续复用 submission；持久写意图出现异常必须核对已有 ID，禁止重新上传或重复创建。新 run 继续注册同一个托管进程，完成事件立即回调，独立二十分钟检查兜底。

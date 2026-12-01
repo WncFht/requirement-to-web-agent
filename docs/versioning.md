@@ -2,7 +2,7 @@
 
 ## 版本管理
 
-`mini-swe` 是适配器的主开发分支。tag 固定实验版本，例如 `mini6`、`mini8`、`mini9`；发布后保持 tag 指向不变。`mini6-max` 这样的实验变体应有自己的提交和 tag，不能移动 `mini6` 来表示参数变化。模型环境变量仍可能覆盖包内默认值，实际配置以运行记录为准。
+当前基础设施与实验控制位于 `experiment/completion-hooks`，冻结候选位于 `experiment/winner-ctrip`（c78ab2a）；`mini-swe` 保留早期开发历史。完整阶段与分支见 [实验分支与提交索引](2026-12-01-实验分支与提交索引.md)。tag 固定实验版本，例如 `mini6`、`mini8`、`mini9`；发布后保持 tag 指向不变。`mini6-max` 这样的实验变体应有自己的提交和 tag，不能移动 `mini6` 来表示参数变化。模型环境变量仍可能覆盖包内默认值，实际配置以运行记录为准。
 
 不为每个 tag 长期保留一个分支。继续开发某个旧基线时，从 tag 创建维护分支，例如 `maint/mini6`。可复用功能先在主开发分支实现为独立提交，再通过 `git cherry-pick` 回移到需要的维护分支。回移后的发布使用新 tag，例如 `mini6-provenance.1`；它和原来的 `mini6` 是两个实验版本。没有维护任务的旧版可以直接用 detached worktree 检查和打包。
 

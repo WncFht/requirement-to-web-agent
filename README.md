@@ -3,7 +3,8 @@
 基于仓内 [mini-swe-agent v2.4.6](vendor/mini-swe-agent/README.md)，使用唯一的 bash 工具实现 ARC-Bench 应用。adapter 读取原始 YAML 与参考图片、准备 React JSX/esbuild + Express + SQLite 项目，并保存版本、请求和轨迹；模型调用与工具协议沿用该版本，引擎源码随仓库和 ZIP 分发。
 
 - ARC-Bench: https://github.com/code-philia/arc-bench；Runner 入口：`python main.py <requirements目录> --output-dir <应用目录>`。
-- 当前开发分支：`experiment/mini6-bash`，起点 `4dcaa54`。原生 read/write/edit 工具实验保留在另一个分支。
+- 当前实验控制与报告分支：`experiment/completion-hooks`；冻结候选：`experiment/winner-ctrip` → `c78ab2a`。历史 Bash 主线保留为 `experiment/mini6-bash`，原生 read/write/edit 实验另存。
+- [Mini6 以来的演进图与有效性](docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md)、[分支与提交索引](docs/2026-12-01-实验分支与提交索引.md)、[全任务方差复测计划](docs/analysis/2026-12-01-c78ab2a全任务方差复测.md)。
 - 上游来源、许可证与修改范围：[UPSTREAM.json](vendor/mini-swe-agent/UPSTREAM.json)、[LICENSE.md](vendor/mini-swe-agent/LICENSE.md)。
 
 ## 执行与验证
