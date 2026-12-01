@@ -1,0 +1,326 @@
+{
+  "authorized_by_user": true,
+  "authorization": "2026-12-01: c78ab2a Ctrip three new runs, every other bench task three runs; maximum six globally",
+  "status": "waiting_for_runs",
+  "root_thread": "01a22b63-7428-7a50-9d5f-c2b5abadfcfb",
+  "competition": "arc-bench-web",
+  "global_concurrency_limit": 6,
+  "new_run_limit": 24,
+  "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/ablation-03-entry-contracts",
+  "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
+  "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+  "zip": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/agent.zip",
+  "zip_sha256": "66d81d947109f11fda86a9608d9a7934cae45917c9e5f474fc9772bccdf49d9b",
+  "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201",
+  "submission_id": "51d65ccf3e31",
+  "display_name": "mini6-c78ab2a-variance-20261201",
+  "model": "deepseek-flash",
+  "reasoning_effort": "low",
+  "max_steps": 250,
+  "max_seconds": 3600,
+  "finalize_seconds": 300,
+  "tasks": {
+    "ctrip": {
+      "id": "arc-bench-web--ctrip",
+      "total_tests": 152,
+      "type": "regular",
+      "requirements_sha256": "215f676015e688b37718d2a37091b55bff5464e2bfd7af1375a51aaec1d309be",
+      "requirements_visibility": "public"
+    },
+    "12306": {
+      "id": "arc-bench-web--12306",
+      "total_tests": 142,
+      "type": "regular",
+      "requirements_sha256": "2a1b7d66d9e2678313023533fcf831e1434a07aee78274714728495229d5161b",
+      "requirements_visibility": "public"
+    },
+    "bookstack": {
+      "id": "arc-bench-web--bookstack",
+      "total_tests": 35,
+      "type": "regular",
+      "requirements_sha256": "e93a80912ebea576328beebb3ef0fad011f1a4980456b7cfcdf3f61fb398127a",
+      "requirements_visibility": "public"
+    },
+    "keep": {
+      "id": "arc-bench-web--keep",
+      "total_tests": 33,
+      "type": "regular",
+      "requirements_sha256": "b1bf79c1579e6bf5fd48034d6e68082e026cd6c3b52abffffdcdd6d6ef101b7c",
+      "requirements_visibility": "public"
+    },
+    "prestashop": {
+      "id": "arc-bench-web--prestashop",
+      "total_tests": 86,
+      "type": "regular",
+      "requirements_sha256": "1cd020c5debbe77d017af7fbd8509b0036d5c079f6ad396c7805d2a84455a487",
+      "requirements_visibility": "public"
+    },
+    "stackoverflow": {
+      "id": "arc-bench-web--stackoverflow",
+      "total_tests": 67,
+      "type": "regular",
+      "requirements_sha256": "feccc47c4a5bc2a4754b45eec82b3181a63a4a91e008283ba7add503904d9263",
+      "requirements_visibility": "public"
+    },
+    "github": {
+      "id": "arc-bench-web--github",
+      "total_tests": 100,
+      "type": "competition",
+      "requirements_sha256": null,
+      "requirements_visibility": "unavailable_404"
+    },
+    "sheet": {
+      "id": "arc-bench-web--sheet",
+      "total_tests": 100,
+      "type": "competition",
+      "requirements_sha256": null,
+      "requirements_visibility": "unavailable_404"
+    }
+  },
+  "jobs": [
+    {
+      "job_id": "ctrip-r3",
+      "task": "ctrip",
+      "task_id": "arc-bench-web--ctrip",
+      "replication": 1,
+      "sample_number": 3,
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T05:57:23.476313+00:00",
+      "run_id": "ddd34ccb7cf8",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/ddd34ccb7cf8",
+      "started_requested_at": "2026-12-01T05:57:25.178641+00:00"
+    },
+    {
+      "job_id": "12306-r1",
+      "task": "12306",
+      "task_id": "arc-bench-web--12306",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T05:57:25.200692+00:00",
+      "run_id": "606adf881171",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/606adf881171",
+      "started_requested_at": "2026-12-01T05:57:25.748059+00:00"
+    },
+    {
+      "job_id": "bookstack-r1",
+      "task": "bookstack",
+      "task_id": "arc-bench-web--bookstack",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T05:57:25.769018+00:00",
+      "run_id": "5c6af1f40b48",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5c6af1f40b48",
+      "started_requested_at": "2026-12-01T05:57:26.281201+00:00"
+    },
+    {
+      "job_id": "keep-r1",
+      "task": "keep",
+      "task_id": "arc-bench-web--keep",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T05:57:26.301139+00:00",
+      "run_id": "45a4413ef0e2",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/45a4413ef0e2",
+      "started_requested_at": "2026-12-01T05:57:26.777183+00:00"
+    },
+    {
+      "job_id": "prestashop-r1",
+      "task": "prestashop",
+      "task_id": "arc-bench-web--prestashop",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "pending"
+    },
+    {
+      "job_id": "stackoverflow-r1",
+      "task": "stackoverflow",
+      "task_id": "arc-bench-web--stackoverflow",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "pending"
+    },
+    {
+      "job_id": "github-r1",
+      "task": "github",
+      "task_id": "arc-bench-web--github",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "pending"
+    },
+    {
+      "job_id": "sheet-r1",
+      "task": "sheet",
+      "task_id": "arc-bench-web--sheet",
+      "replication": 1,
+      "sample_number": 1,
+      "status": "pending"
+    },
+    {
+      "job_id": "ctrip-r4",
+      "task": "ctrip",
+      "task_id": "arc-bench-web--ctrip",
+      "replication": 2,
+      "sample_number": 4,
+      "status": "pending"
+    },
+    {
+      "job_id": "12306-r2",
+      "task": "12306",
+      "task_id": "arc-bench-web--12306",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "bookstack-r2",
+      "task": "bookstack",
+      "task_id": "arc-bench-web--bookstack",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "keep-r2",
+      "task": "keep",
+      "task_id": "arc-bench-web--keep",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "prestashop-r2",
+      "task": "prestashop",
+      "task_id": "arc-bench-web--prestashop",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "stackoverflow-r2",
+      "task": "stackoverflow",
+      "task_id": "arc-bench-web--stackoverflow",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "github-r2",
+      "task": "github",
+      "task_id": "arc-bench-web--github",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "sheet-r2",
+      "task": "sheet",
+      "task_id": "arc-bench-web--sheet",
+      "replication": 2,
+      "sample_number": 2,
+      "status": "pending"
+    },
+    {
+      "job_id": "ctrip-r5",
+      "task": "ctrip",
+      "task_id": "arc-bench-web--ctrip",
+      "replication": 3,
+      "sample_number": 5,
+      "status": "pending"
+    },
+    {
+      "job_id": "12306-r3",
+      "task": "12306",
+      "task_id": "arc-bench-web--12306",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "bookstack-r3",
+      "task": "bookstack",
+      "task_id": "arc-bench-web--bookstack",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "keep-r3",
+      "task": "keep",
+      "task_id": "arc-bench-web--keep",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "prestashop-r3",
+      "task": "prestashop",
+      "task_id": "arc-bench-web--prestashop",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "stackoverflow-r3",
+      "task": "stackoverflow",
+      "task_id": "arc-bench-web--stackoverflow",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "github-r3",
+      "task": "github",
+      "task_id": "arc-bench-web--github",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    },
+    {
+      "job_id": "sheet-r3",
+      "task": "sheet",
+      "task_id": "arc-bench-web--sheet",
+      "replication": 3,
+      "sample_number": 3,
+      "status": "pending"
+    }
+  ],
+  "existing_runs": [
+    {
+      "run_id": "54895b9c1cfe",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/9c96c7e/runs/54895b9c1cfe",
+      "status": "started"
+    },
+    {
+      "run_id": "3d762b23628a",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/75b4d46/runs/3d762b23628a",
+      "status": "started"
+    }
+  ],
+  "prior_ctrip_samples": [
+    {
+      "run_id": "e077c276ce78",
+      "passed_count": 94,
+      "total": 152,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96"
+    },
+    {
+      "run_id": "1acf1de0c2de",
+      "passed_count": 107,
+      "total": 152,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96"
+    }
+  ],
+  "unmanaged_paused_runs": [
+    "f71d33846279",
+    "65b30f6eeb80",
+    "cb7a7b4c1c95"
+  ],
+  "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions."
+}

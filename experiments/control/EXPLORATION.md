@@ -1,5 +1,13 @@
 # 自主实验执行约定
 
+## 当前优先任务：c78ab2a 全任务方差复测
+
+2026-12-01 最新用户要求：冻结 c78ab2a，携程新增三次（与既有两次合为五次），其他七个正式任务各三次，共 24 次新付费运行。全局最多六个同时运行，两个既有探索运行也占槽位。实时队列及唯一 submission ID 在 variance-policy.json；旧探索保留历史授权，但 submissions_suspended_for_variance=true，期间禁止补充新代码变体。
+
+每次完成回调先读 variance-policy.json。归档并分析已经完成的对应 run；旧探索完成则更新 exploration-policy.json，但不再新建探索版本。随后用 `/Users/fanghaotian/Downloads/arcbench-mcp/.venv/bin/python experiments/control/variance_batch.py fill` 补充复测空位（环境 `PYTHONPATH=/Users/fanghaotian/Downloads/arcbench-mcp`）。补槽只读托管 watcher 的本地终态，禁止额外轮询远端日志或轨迹。上传一次冻结 ZIP，后续复用 submission；持久写意图出现异常必须核对已有 ID，禁止重新上传或重复创建。新 run 继续注册同一个托管进程，完成事件立即回调，独立二十分钟检查兜底。
+
+所有 24 项完成后统计正式成绩、生成与全流程耗时、实际匹配扣费的均值、样本方差、标准差及范围。技术失败单列，不能静默替换。携程旧两次已验证源码和公开需求一致；Stack Overflow 当前 67 项测试，不能混入旧 66 项版本。GitHub、Sheet 在清单中但公开需求接口 404，保留队列并记录平台返回。计划见 docs/analysis/2026-12-01-c78ab2a全任务方差复测.md。下文旧的两并发及“先分析再补新变体”约定以本节为准。
+
 最新授权（2026-12-01，覆盖下文旧串行限制）：已完成历史 12 条，新增最多 20 个付费实验，总条目上限 32；最多同时 2 个未分析条目。每个结束后先完整分析再补空位，另一运行不额外查询。当前候选仍 c78ab2a（正式 94、107），历史最终选择保留作参照。所有提交使用 submit_experiment.py 的共享锁、持久意图和容量检查。共享单进程 watch_service 承担两个运行的即时完成事件及各自独立二十分钟兜底；回调只处理完成的 run，不能将仍在运行的另一 run 标记 analyzed。授权和进行中条目以 exploration-policy.json 为准。新阶段 phase=parallel-20-20261201。
 
 最终状态（2026-12-01）：新增十轮及此前两轮全部完成并分析，12/12 付费条目已用完，禁止额外上传。最终选择 experiment/winner-ctrip → c78ab2a，固定标签 arcbench-ctrip-selected-20261201；同源码正式两次 94/152 与 107/152，耗时 1164.04 与 3332.08 秒，不能宣称稳定 107。最佳单次应用归档 results/ee2b5d0/runs/1acf1de0c2de/artifact。机器记录 selected-version.json，最终报告 docs/analysis/2026-12-01-十轮串行实验最终选择.md。下文为按时间追加的历史记录，旧的“当前/下一轮”状态已被本段和策略 status=completed 覆盖。

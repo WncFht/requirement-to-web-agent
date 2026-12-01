@@ -20,6 +20,8 @@ from install_watcher import install
 
 def check_capacity(policy):
     """Analyzing a completion releases its slot; ambiguous writes block all writes."""
+    if policy.get('submissions_suspended_for_variance'):
+        raise RuntimeError('Frozen-source variance batch has priority; use variance_batch.py')
     if not policy.get('authorized_by_user') or policy.get('status') == 'completed':
         raise RuntimeError('Paid exploration is not active or authorized')
     history = policy['additional_paid_runs']
