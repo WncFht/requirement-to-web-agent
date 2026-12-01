@@ -293,9 +293,21 @@
       "source_sha256": "cc5e3a9b3a52631811371e7951bd4e57bd041686319761f43f9e6989f5e147fe",
       "hypothesis": "New parallel authorization 4/20; refill analyzed 46d62f09bff5 slot while leaving 54895b9c1cfe untouched. Isolate reviewer-only reasoning_effort none on cfde7a0, keep main agent low, original2200 output cap, source packet, prompt, model,90sec timeout,single no-retry request,budgets/template unchanged. Persist complete review response before content validation for diagnostics only. Prior formal61/152,2137.87s,93 unique meter calls1.066477CNY; separate review request93 HTTP succeeded but all2200 tokens reasoning,length,content empty,no opinion delivered. Do not infer reviewer quality effects. Fixed historical replay61 includes80 separate-login/public combined-label conflict failures; no official selectors supplied. Three bounded completed-app public-packet diagnostic calls show low/8192 still empty8192reasoning; none/8192 produces1889text; none/original2200 produces1731text,zero reasoning,13.575s. Probe costs uniquely matched0.081607CNY separately from formal. Text findings contain speculation/truncated-source limitations, not proven bug discoveries. 78 full regressions and final6focused incl actual HTTP none and main config remaining low pass. Inspect actual delivered review, supported versus unsupported advice/adoption, implementation/test changes, no weakened source expectations, full trajectory, formal quality/time/unique cost including reviewer. At most two unanalysed runs; completion analysis before refill.",
       "created_at": "2026-12-01T05:22:36.797535+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "3d762b23628a",
-      "submission_id": "8016d177bd8c"
+      "submission_id": "8016d177bd8c",
+      "passed_count": 64,
+      "failed_count": 88,
+      "agent_seconds": 3132.63,
+      "meter_cny": "1.155845",
+      "meter_matched_calls": 85,
+      "meter_unmatched_attempts": 0,
+      "self_check_final_passed": 152,
+      "analysis_report": "docs/analysis/2026-12-01-并行04审查输出与截断证据.md",
+      "mechanism_observation": "Review call81 none returned2059 text tokens,0 reasoning,stop,29.989s; full8285-character content delivered at243 after first submit242. Excerpts truncated app/check at40000 chars; reviewer incorrectly treats four already-present checks as missing. Main agent rejects speculative advice, reruns four checks at248 (all pass), rebuilds251 and resubmits254, no implementation/test edits after review. Formal64/152 vs prior empty-review61 and frozen94/107; not causal proof of benefit. 21 finished checks245.437s plus one unfinished check killed by300s outer command timeout. Preserve c78 variance priority.",
+      "diagnostic_replay_passed": 64,
+      "diagnostic_replay_failed": 88,
+      "diagnostic_login_entry_failures": 80
     }
   ],
   "model": "deepseek-flash",

@@ -187,7 +187,12 @@
       "task_id": "arc-bench-web--sheet",
       "replication": 1,
       "sample_number": 1,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T06:34:48.327459+00:00",
+      "run_id": "5e2112f84b2f",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5e2112f84b2f",
+      "started_requested_at": "2026-12-01T06:34:49.495934+00:00"
     },
     {
       "job_id": "ctrip-r4",
@@ -327,7 +332,7 @@
     {
       "run_id": "3d762b23628a",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/75b4d46/runs/3d762b23628a",
-      "status": "started"
+      "status": "completed"
     }
   ],
   "prior_ctrip_samples": [
