@@ -387,5 +387,24 @@
   "variance_policy": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/experiments/control/variance-policy.json",
   "analysis_protocol": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
   "variance_final_report": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
-  "continuation_note": "Frozen variance task complete; do not auto-resume older variants or create replacement runs from stale callbacks."
+  "continuation_note": "Frozen variance task complete; do not auto-resume older variants or create replacement runs from stale callbacks.",
+  "future_experiment_protocol": {
+    "requested_at": "2026-12-01",
+    "tasks": [
+      "arc-bench-web--12306",
+      "arc-bench-web--ctrip",
+      "arc-bench-web--github"
+    ],
+    "unit": "One code variant evaluated on all three tasks with the same source ZIP and model/budget configuration",
+    "iteration_barrier": "Analyze all three terminal outcomes before selecting the next variant; report technical failures without silent replacement",
+    "evaluation": [
+      "formal K/N and platform-cost-adjusted S",
+      "platform cost and matched actual cost completeness",
+      "generation and total duration",
+      "full trajectories, first-failure clusters, mechanism adoption and current-version evidence"
+    ],
+    "comparison": "Do not average task S as official aggregate; sum K,N,C and recompute, while retaining per-task results and regressions",
+    "concurrency": "Prefer baseline and one-factor variant triplets together within the previously stated six-run global capacity, only when a future campaign authorizes those runs; do not silently change existing campaign limits",
+    "authorization_effect": "Records task selection and analysis preferences only; completed campaigns remain closed and no new paid run is created by this update"
+  }
 }
