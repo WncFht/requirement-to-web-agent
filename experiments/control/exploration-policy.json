@@ -2,8 +2,8 @@
   "authorized_by_user": true,
   "root_thread": "01a22b63-7428-7a50-9d5f-c2b5abadfcfb",
   "baseline_run": "28111e205188",
-  "current_run": "dd1367dc85a0",
-  "current_submission": "e7e8c438f212",
+  "current_run": "1acf1de0c2de",
+  "current_submission": "40198f6b2162",
   "task": "arc-bench-web--ctrip",
   "competition": "arc-bench-web",
   "additional_paid_run_limit": 12,
@@ -212,16 +212,24 @@
       "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
       "hypothesis": "New authorization version 10/10, final authorized paid entry: independent repeat of the current highest formal candidate c78ab2a, whose first run scored 94/152 at 1164.04 seconds and matched actual 0.875339 CNY. This branch ee2b5d0 changes only an experiment-plan document; runtime adapter, prompt, engine, template, model settings, budgets, runner and acceptance code are identical to c78ab2a. 72 regressions pass and behavior-path git diff is empty. This is explicitly a new replication run, not a new mechanism or duplicate existing run. Prior versions have large generated entrance/expectation variability; version nine replay shows 90 tests stop at historical separate login/register labels while public source specifies a combined link. Preserve that source/test conflict; inject no official selectors. Analyze full trajectory, score, time and uniquely matched actual cost versus original candidate; report both samples and uncertainty, never claim stable quality by cherry-picking. After completion select a final evidence-backed winner/reference and stop additional paid submissions: this consumes total entry 12/12, new version 10/10.",
       "created_at": "2026-12-01T02:44:17.422244+00:00",
-      "status": "started",
+      "status": "analyzed",
       "run_id": "1acf1de0c2de",
-      "submission_id": "40198f6b2162"
+      "submission_id": "40198f6b2162",
+      "passed_count": 107,
+      "failed_count": 45,
+      "agent_seconds": 3332.08,
+      "meter_cny": "1.008003",
+      "meter_matched_calls": 88,
+      "meter_unmatched_attempts": 1,
+      "self_check_final_passed": 127,
+      "mechanism_observation": "All 172 packaged source files byte-identical to c78ab2a; formal samples 94 and 107, fixed replay 107 with 26 gains/13 losses. Helper again not invoked; contracts written late. Navigation generated differently and shared account link failures removed, but duplicate airport/more-services and negative alert problems remain. One timed-out request 8.84s has no usage; 88 successful calls uniquely matched 1.008003 CNY. FINALIZE reserve entered after WORK expiry and normal submission at 3332.08s. Select c78ab2a source family, not a new code improvement or proven stable score."
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "waiting_for_run",
+  "status": "completed",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
@@ -242,11 +250,41 @@
   },
   "provisional_best": {
     "current_loop_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
-    "current_loop_run": "e077c276ce78",
-    "current_loop_passed": 94,
+    "current_loop_run": "1acf1de0c2de",
+    "current_loop_passed": 107,
     "historical_ctrip_commit": "4dcaa54f2670823bc5535d9bc05a96a5574b8972",
     "historical_ctrip_run": "a7d6b0695873",
     "historical_ctrip_passed": 89,
-    "final": false
+    "final": true
+  },
+  "selection": {
+    "commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
+    "branch": "experiment/winner-ctrip",
+    "tag": "arcbench-ctrip-selected-20261201",
+    "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+    "formal_samples": [
+      {
+        "run_id": "e077c276ce78",
+        "passed_count": 94,
+        "agent_seconds": 1164.04,
+        "matched_cny": "0.875339"
+      },
+      {
+        "run_id": "1acf1de0c2de",
+        "passed_count": 107,
+        "agent_seconds": 3332.08,
+        "matched_cny": "1.008003",
+        "unmatched_failed_attempts": 1
+      }
+    ],
+    "best_generated_artifact": "results/ee2b5d0/runs/1acf1de0c2de/artifact",
+    "cross_task_validated": false,
+    "limitations": [
+      "Two samples on Ctrip only; not a stable expected score estimate",
+      "Public combined-login and historical-test exact names conflict remains",
+      "Same-agent checks are not independent acceptance; helper not executed in either selected-source sample",
+      "Actual billed totals include only uniquely matched calls; two failed attempts across authorization lack usage"
+    ],
+    "paid_submissions_closed": true
   }
 }
