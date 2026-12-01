@@ -48,3 +48,7 @@ problems=fv.audit(fig, scoped_ignore=[('missing-axis-label', time)], print_slot=
 print('AUDIT',problems)
 for suffix in ['png','svg','pdf']:
  fig.savefig(folder/f'2026-12-01-mini6演进.{suffix}',dpi=170,facecolor=fv.NEUTRALS['paper'])
+
+# Normalize matplotlib's SVG path formatting for repository whitespace checks.
+svg=folder/'2026-12-01-mini6演进.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
