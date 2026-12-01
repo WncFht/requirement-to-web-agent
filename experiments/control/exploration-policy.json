@@ -303,7 +303,7 @@
       "meter_matched_calls": 85,
       "meter_unmatched_attempts": 0,
       "self_check_final_passed": 152,
-      "analysis_report": "docs/analysis/2026-12-01-并行04审查输出与截断证据.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-并行04审查输出与截断证据.md",
       "mechanism_observation": "Review call81 none returned2059 text tokens,0 reasoning,stop,29.989s; full8285-character content delivered at243 after first submit242. Excerpts truncated app/check at40000 chars; reviewer incorrectly treats four already-present checks as missing. Main agent rejects speculative advice, reruns four checks at248 (all pass), rebuilds251 and resubmits254, no implementation/test edits after review. Formal64/152 vs prior empty-review61 and frozen94/107; not causal proof of benefit. 21 finished checks245.437s plus one unfinished check killed by300s outer command timeout. Preserve c78 variance priority.",
       "diagnostic_replay_passed": 64,
       "diagnostic_replay_failed": 88,
@@ -385,7 +385,7 @@
   "phase": "parallel-20-20261201",
   "submissions_suspended_for_variance": true,
   "variance_policy": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/experiments/control/variance-policy.json",
-  "analysis_protocol": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md",
-  "variance_final_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+  "analysis_protocol": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
+  "variance_final_report": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
   "continuation_note": "Frozen variance task complete; do not auto-resume older variants or create replacement runs from stale callbacks."
 }

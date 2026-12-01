@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="504pt" viewBox="0 0 792 504" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T21:13:07.161868</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 504
+L 792 504
+L 792 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 95.04 362.88
+L 752.4 362.88
+L 752.4 90.72
+L 95.04 90.72
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m17aa603db3" d="M 0 4.031129
+C 1.069068 4.031129 2.094493 3.606384 2.850439 2.850439
+C 3.606384 2.094493 4.031129 1.069068 4.031129 0
+C 4.031129 -1.069068 3.606384 -2.094493 2.850439 -2.850439
+C 2.094493 -3.606384 1.069068 -4.031129 0 -4.031129
+C -1.069068 -4.031129 -2.094493 -3.606384 -2.850439 -2.850439
+C -3.606384 -2.094493 -4.031129 -1.069068 -4.031129 0
+C -4.031129 1.069068 -3.606384 2.094493 -2.850439 2.850439
+C -2.094493 3.606384 -1.069068 4.031129 0 4.031129
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m17aa603db3" x="662.519342" y="258.432632" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m17aa603db3" x="479.606512" y="281.643158" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mb0bfd880b4" d="M -4.031129 4.031129
+L 4.031129 4.031129
+L 4.031129 -4.031129
+L -4.031129 -4.031129
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#mb0bfd880b4" x="577.880802" y="180.091268" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#mb0bfd880b4" x="477.391187" y="199.612394" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#mb0bfd880b4" x="449.467301" y="224.457465" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m876d36b4b4" d="M 0 -4.031129
+L -4.031129 4.031129
+L 4.031129 4.031129
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m876d36b4b4" x="378.207417" y="154.08" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m876d36b4b4" x="355.741416" y="154.08" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m876d36b4b4" x="358.961385" y="110.88" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="mf289617acf" d="M -0 5.700877
+L 5.700877 0
+L 0 -5.700877
+L -5.700877 -0
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#mf289617acf" x="346.388783" y="126.152727" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#mf289617acf" x="379.650849" y="126.152727" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="m38a5fcedfd" d="M -0 4.031129
+L 4.031129 -4.031129
+L -4.031129 -4.031129
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m38a5fcedfd" x="516.316869" y="184.135814" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m38a5fcedfd" x="557.443589" y="286.693953" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m38a5fcedfd" x="519.811833" y="348.228837" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <defs>
+     <path id="m63590b5c2a" d="M -1.34371 4.031129
+L 1.34371 4.031129
+L 1.34371 1.34371
+L 4.031129 1.34371
+L 4.031129 -1.34371
+L 1.34371 -1.34371
+L 1.34371 -4.031129
+L -1.34371 -4.031129
+L -1.34371 -1.34371
+L -4.031129 -1.34371
+L -4.031129 1.34371
+L -1.34371 1.34371
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m63590b5c2a" x="510.215648" y="168.152727" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m63590b5c2a" x="513.695186" y="122.334545" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m63590b5c2a" x="418.475713" y="137.607273" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <defs>
+     <path id="m308a0672c8" d="M -2.015564 4.031129
+L 0 2.015564
+L 2.015564 4.031129
+L 4.031129 2.015564
+L 2.015564 0
+L 4.031129 -2.015564
+L 2.015564 -4.031129
+L 0 -2.015564
+L -2.015564 -4.031129
+L -4.031129 -2.015564
+L -2.015564 0
+L -4.031129 2.015564
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m308a0672c8" x="505.174025" y="279.72" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m308a0672c8" x="535.97316" y="320.04" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m308a0672c8" x="567.049525" y="302.4" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <defs>
+     <path id="m48a2c2ded0" d="M 0 -4.031129
+L -3.49106 -2.015564
+L -3.49106 2.015564
+L -0 4.031129
+L 3.49106 2.015564
+L 3.49106 -2.015564
+z
+" style="stroke: #4f8fa5"/>
+    </defs>
+    <g clip-path="url(#p78e1c0bc51)">
+     <use xlink:href="#m48a2c2ded0" x="663.774528" y="221.76" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+     <use xlink:href="#m48a2c2ded0" x="514.415565" y="219.24" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 95.04 362.88
+L 95.04 90.72
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m1102b3fbdf" d="M 0 0
+L 0 3.5
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1102b3fbdf" x="95.04" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="95.04" y="376.813594" transform="rotate(-0 95.04 376.813594)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 231.99 362.88
+L 231.99 90.72
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1102b3fbdf" x="231.99" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="231.99" y="376.813594" transform="rotate(-0 231.99 376.813594)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 368.94 362.88
+L 368.94 90.72
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1102b3fbdf" x="368.94" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="368.94" y="376.813594" transform="rotate(-0 368.94 376.813594)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 505.89 362.88
+L 505.89 90.72
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1102b3fbdf" x="505.89" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="505.89" y="376.813594" transform="rotate(-0 505.89 376.813594)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 642.84 362.88
+L 642.84 90.72
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m1102b3fbdf" x="642.84" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="642.84" y="376.813594" transform="rotate(-0 642.84 376.813594)">2.0</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="423.72" y="392.046797" transform="rotate(-0 423.72 392.046797)">平台计分费用 C（CNY）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <path d="M 95.04 362.88
+L 752.4 362.88
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <defs>
+       <path id="m411c2fa40e" d="M 0 0
+L -3.5 0
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="362.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="366.693477" transform="rotate(-0 88.04 366.693477)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_13">
+      <path d="M 95.04 312.48
+L 752.4 312.48
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="312.48" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="316.293477" transform="rotate(-0 88.04 316.293477)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <path d="M 95.04 262.08
+L 752.4 262.08
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="262.08" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="265.893477" transform="rotate(-0 88.04 265.893477)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <path d="M 95.04 211.68
+L 752.4 211.68
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="211.68" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="215.493477" transform="rotate(-0 88.04 215.493477)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <path d="M 95.04 161.28
+L 752.4 161.28
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="161.28" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="165.093477" transform="rotate(-0 88.04 165.093477)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_21">
+      <path d="M 95.04 110.88
+L 752.4 110.88
+" clip-path="url(#p78e1c0bc51)" style="fill: none; stroke: #d8dbde; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m411c2fa40e" x="95.04" y="110.88" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="88.04" y="114.693477" transform="rotate(-0 88.04 114.693477)">100</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="65.165977" y="226.8" transform="rotate(-90 65.165977 226.8)">正式通过率（%）</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 95.04 362.88
+L 95.04 90.72
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 95.04 362.88
+L 752.4 362.88
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 16px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="39.6" y="25.2" transform="rotate(-0 39.6 25.2)">相近费用下，质量差异仍然很大</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #85898f" x="39.6" y="60.48" transform="rotate(-0 39.6 60.48)">每点为新批次的一个有效正式运行；不同任务的点不能证明代码改动的因果收益。</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #85898f" x="39.6" y="478.8" transform="rotate(-0 39.6 478.8)">21 个有效样本；失败另列。平台费用用于 S，实际匹配扣费用于预算。GitHub* 第三次费用暂定。</text>
+  </g>
+  <g id="legend_1">
+   <g id="PathCollection_9">
+    <g>
+     <use xlink:href="#m17aa603db3" x="245.269063" y="420.344453" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="265.069063" y="423.231953" transform="rotate(-0 265.069063 423.231953)">携程</text>
+   </g>
+   <g id="PathCollection_10">
+    <g>
+     <use xlink:href="#mb0bfd880b4" x="245.269063" y="435.918477" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="265.069063" y="438.805977" transform="rotate(-0 265.069063 438.805977)">12306</text>
+   </g>
+   <g id="PathCollection_11">
+    <g>
+     <use xlink:href="#m876d36b4b4" x="325.569063" y="420.344453" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="345.369063" y="423.231953" transform="rotate(-0 345.369063 423.231953)">Bookstack</text>
+   </g>
+   <g id="PathCollection_12">
+    <g>
+     <use xlink:href="#mf289617acf" x="325.569063" y="435.918477" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="345.369063" y="438.805977" transform="rotate(-0 345.369063 438.805977)">Keep</text>
+   </g>
+   <g id="PathCollection_13">
+    <g>
+     <use xlink:href="#m38a5fcedfd" x="424.809688" y="420.344453" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="444.609688" y="423.231953" transform="rotate(-0 444.609688 423.231953)">PrestaShop</text>
+   </g>
+   <g id="PathCollection_14">
+    <g>
+     <use xlink:href="#m63590b5c2a" x="424.809688" y="435.918477" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="444.609688" y="438.805977" transform="rotate(-0 444.609688 438.805977)">Stack Overflow</text>
+   </g>
+   <g id="PathCollection_15">
+    <g>
+     <use xlink:href="#m308a0672c8" x="546.950938" y="420.344453" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="566.750937" y="423.231953" transform="rotate(-0 566.750937 423.231953)">GitHub*</text>
+   </g>
+   <g id="PathCollection_16">
+    <g>
+     <use xlink:href="#m48a2c2ded0" x="546.950938" y="435.918477" style="fill: #4f8fa5; stroke: #4f8fa5"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="566.750937" y="438.805977" transform="rotate(-0 566.750937 438.805977)">Sheet</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p78e1c0bc51">
+   <rect x="95.04" y="90.72" width="657.36" height="272.16"/>
+  </clipPath>
+ </defs>
+</svg>

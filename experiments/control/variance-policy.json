@@ -98,7 +98,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/ddd34ccb7cf8",
       "started_requested_at": "2026-12-01T05:57:25.178641+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 63,
       "failed_count": 89,
@@ -117,7 +117,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/606adf881171",
       "started_requested_at": "2026-12-01T05:57:25.748059+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 103,
       "failed_count": 39,
@@ -136,7 +136,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5c6af1f40b48",
       "started_requested_at": "2026-12-01T05:57:26.281201+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 29,
       "failed_count": 6,
@@ -155,7 +155,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/45a4413ef0e2",
       "started_requested_at": "2026-12-01T05:57:26.777183+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 31,
       "failed_count": 2,
@@ -174,7 +174,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/0dc53a425ec9",
       "started_requested_at": "2026-12-01T06:13:09.550206+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 61,
       "failed_count": 25,
@@ -193,7 +193,7 @@
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/b21fe3241b71",
       "started_requested_at": "2026-12-01T06:29:21.492454+00:00",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
       "terminal_status": "PASSED",
       "passed_count": 51,
       "failed_count": 15,
@@ -214,7 +214,7 @@
       "terminal_status": "PASSED",
       "classification": "formal_sample",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "sheet-r1",
@@ -231,7 +231,7 @@
       "terminal_status": "FAILED",
       "classification": "generation_time_limit",
       "analysis_status": "analyzed",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "ctrip-r4",
@@ -251,7 +251,7 @@
       "finished_at": "2026-12-01T07:59:48.985115",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "12306-r2",
@@ -271,7 +271,7 @@
       "finished_at": "2026-12-01T08:09:20.189029",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "bookstack-r2",
@@ -291,7 +291,7 @@
       "finished_at": "2026-12-01T08:12:04.861414",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "keep-r2",
@@ -310,7 +310,7 @@
       "analysis_status": "analyzed",
       "classification": "infrastructure_failure",
       "failure_reason": "You can have at most 6 active runs, including queued runs. Wait for a run to finish or cancel one before starting another.",
-      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "prestashop-r2",
@@ -330,7 +330,7 @@
       "finished_at": "2026-12-01T08:36:24.548180",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "stackoverflow-r2",
@@ -350,7 +350,7 @@
       "finished_at": "2026-12-01T08:36:43.104513",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "github-r2",
@@ -370,7 +370,7 @@
       "finished_at": "2026-12-01T10:14:40.695213",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-12306收尾等待与四项完成结果.md"
     },
     {
       "job_id": "sheet-r2",
@@ -390,7 +390,7 @@
       "finished_at": "2026-12-01T10:22:25.278551",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-12306收尾等待与四项完成结果.md"
     },
     {
       "job_id": "ctrip-r5",
@@ -409,7 +409,7 @@
       "analysis_status": "analyzed",
       "failure_reason": "You can have at most 6 active runs, including queued runs. Wait for a run to finish or cancel one before starting another.",
       "replacement_created": false,
-      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "12306-r3",
@@ -429,7 +429,7 @@
       "finished_at": "2026-12-01T10:43:03.218303",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-12306收尾等待与四项完成结果.md"
     },
     {
       "job_id": "bookstack-r3",
@@ -449,7 +449,7 @@
       "finished_at": "2026-12-01T10:02:43.307353",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-12306收尾等待与四项完成结果.md"
     },
     {
       "job_id": "keep-r3",
@@ -469,7 +469,7 @@
       "finished_at": "2026-12-01T10:09:06.024871",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-Keep与商店第三次复测.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-Keep与商店第三次复测.md"
     },
     {
       "job_id": "prestashop-r3",
@@ -489,7 +489,7 @@
       "finished_at": "2026-12-01T10:33:03.432090",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-Keep与商店第三次复测.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-Keep与商店第三次复测.md"
     },
     {
       "job_id": "stackoverflow-r3",
@@ -509,7 +509,7 @@
       "finished_at": "2026-12-01T12:15:02.899492",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-问答与代码托管第三次复测.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-问答与代码托管第三次复测.md"
     },
     {
       "job_id": "github-r3",
@@ -529,7 +529,7 @@
       "finished_at": "2026-12-01T12:16:34.670567",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-问答与代码托管第三次复测.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-问答与代码托管第三次复测.md"
     },
     {
       "job_id": "sheet-r3",
@@ -549,7 +549,7 @@
       "finished_at": "2026-12-01T12:38:02.593541",
       "analysis_status": "analyzed",
       "classification": "formal_sample",
-      "analysis_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md"
+      "analysis_report": "docs/analysis/archive/2026-12-01-全任务方差复测最终结果.md"
     }
   ],
   "existing_runs": [
@@ -622,7 +622,7 @@
   "reporting": "Include all 24 attempts, separate infrastructure failures; compute mean, sample variance (n-1), standard deviation, min/max for formal score, generation/total time and matched actual cost. Compare requirements hashes; no silent replacement or pooling changed task versions. Apply analysis_requirements: case-level classification and evidence-graded mechanisms, official cost-adjusted score (with upstream scoring denominator and CNY), audited actual cost, all-attempt reliability, and aggregate recomputation after upstream run selection; never treat raw run.score as final score.",
   "results_file": "experiments/control/variance-results.json",
   "analysis_requirements": {
-    "protocol": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md",
+    "protocol": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
     "case_summary": "experiments/control/variance-case-analysis.json",
     "score_audit": "experiments/control/variance-score-audit.json",
     "mandatory": [
@@ -636,7 +636,7 @@
     ]
   },
   "analysis_status": "completed",
-  "final_report": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+  "final_report": "docs/analysis/2026-12-01-Agent实验总报告与改进方案.md",
   "completion_summary": {
     "attempts": 24,
     "formal_samples": 21,

@@ -4,7 +4,7 @@
 
 - ARC-Bench: https://github.com/code-philia/arc-bench；Runner 入口：`python main.py <requirements目录> --output-dir <应用目录>`。
 - 当前实验控制与报告分支：`experiment/completion-hooks`；冻结候选：`experiment/winner-ctrip` → `c78ab2a`。历史 Bash 主线保留为 `experiment/mini6-bash`，原生 read/write/edit 实验另存。
-- [Mini6 以来的演进图与有效性](docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md)、[分支与提交索引](docs/2026-12-01-实验分支与提交索引.md)、[全任务方差复测计划](docs/analysis/2026-12-01-c78ab2a全任务方差复测.md)。
+- [实验总报告与改进方案](docs/analysis/2026-12-01-Agent实验总报告与改进方案.md)：统一的演进、方差／费用、轨迹根因、修复与验证设计；[历史归档](docs/analysis/archive/README.md)、[分支与提交索引](docs/2026-12-01-实验分支与提交索引.md)。
 - 上游来源、许可证与修改范围：[UPSTREAM.json](vendor/mini-swe-agent/UPSTREAM.json)、[LICENSE.md](vendor/mini-swe-agent/LICENSE.md)。
 
 ## Markdown 预览
@@ -31,7 +31,7 @@ prompt 保留完整需求、真实入口、精确语义、拒绝分支、状态�
 
 历史诊断见 [docs/history.md](docs/history.md)。版本溯源见 [docs/versioning.md](docs/versioning.md)。
 
-默认 Web 模板为单个 npm 项目，主要源码只有 `server.mjs`（数据库、初始化、API 和 HTTP 服务）、`app.jsx`（React 页面）及 `style.css`。前端用 esbuild 构建，后端直接运行 JavaScript，无 TypeScript、Vite 或 workspace。`deploy.sh` 安装依赖并构建一次后启动；`npm start` 直接启动已有构建。按任务需要添加模块、幂等种子和 `tests/*.test.mjs` 后端测试；`npm run test:backend` 使用 Node 自带测试运行器。原模板的 `frontend/src`、`backend/src`、SQL 复制及独立 `db:init` 入口已移除，新实验使用全新输出目录。重入时保留已有应用；新模板的独立验收直接启动根目录 `server.mjs`，与最终部署共用入口。模板选择的依据见 [简化分析](docs/analysis/2026-11-30-Web模板简化分析.md)。
+默认 Web 模板为单个 npm 项目，主要源码只有 `server.mjs`（数据库、初始化、API 和 HTTP 服务）、`app.jsx`（React 页面）及 `style.css`。前端用 esbuild 构建，后端直接运行 JavaScript，无 TypeScript、Vite 或 workspace。`deploy.sh` 安装依赖并构建一次后启动；`npm start` 直接启动已有构建。按任务需要添加模块、幂等种子和 `tests/*.test.mjs` 后端测试；`npm run test:backend` 使用 Node 自带测试运行器。原模板的 `frontend/src`、`backend/src`、SQL 复制及独立 `db:init` 入口已移除，新实验使用全新输出目录。重入时保留已有应用；新模板的独立验收直接启动根目录 `server.mjs`，与最终部署共用入口。模板选择的依据见 [简化分析](docs/analysis/archive/2026-11-30-Web模板简化分析.md)。
 
 ## 安装
 

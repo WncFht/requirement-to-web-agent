@@ -1,0 +1,71 @@
+{
+  "scope": "Public-source consistency and generated-test fidelity audit; no official per-case result or paid run",
+  "run_id": "7ce5e6a7292f",
+  "requirement_sha256": "49a518c520099d30b75dd6a6cea8259dadcea4a6068abc0522d09a7fac5768ea",
+  "generated_test_sha256": "db6a4b9ba985784ffaf2bc9ccd4e536f67a7a1b2bd91cfb3a418c5c747ef4cc6",
+  "pivot_conflict": {
+    "scenario": "SCN-REQ-5-3-1-01",
+    "source_excerpt": "- id: SCN-REQ-5-3-1-01\n        name: REQ-5-3-1 - Create and Refresh a Basic Pivot Table - Scenario 1\n        steps:\n        - id: STEP-REQ-5-3-1-01-01\n          Given: Sheet1!A1:B6 contains Region/Sales with East 1200, North 800, East 600, East 600, South 1000.\n          When: The user creates Pivot1 from A1:B6, selects Region as rows and Sales as SUM, and applies.\n          Then: Pivot1 shows East 1800, North 1500, South 1000, and Grand Total 4300; Sheet1 remains unchanged and\n            Pivot1 persists after refresh.\n          references: []",
+    "input_rows": [
+      [
+        "East",
+        1200
+      ],
+      [
+        "North",
+        800
+      ],
+      [
+        "East",
+        600
+      ],
+      [
+        "East",
+        600
+      ],
+      [
+        "South",
+        1000
+      ]
+    ],
+    "arithmetic_sum": {
+      "East": 2400,
+      "North": 800,
+      "South": 1000
+    },
+    "arithmetic_total": 4200,
+    "literal_then": {
+      "East": 1800,
+      "North": 1500,
+      "South": 1000,
+      "Grand Total": 4300
+    },
+    "generated_test_excerpt": "if (should('SCN-REQ-5-3-1-01')) await scenario('SCN-REQ-5-3-1-01', async () => {\n    const { context, page } = await newPage(browser);\n    await createWorkbook(page, unique('Pivot Book'));\n    const rows = [['A1','Region'],['B1','Sales'],['A2','East'],['B2','1200'],['A3','North'],['B3','800'],['A4','East'],['B4','600'],['A5','East'],['B5','600'],['A6','South'],['B6','1000']];\n    for (const [k,v] of rows) await enter(page, k, v);\n    await selectRange(page, 'A1', 'B6');\n    await openDataMenu(page); await page.getByRole('menuitem', { name: 'Create pivot table' }).click();\n    const dlg = page.getByRole('dialog', { name: 'Create pivot table' });\n    assert.match(await dlg.innerText(), /Source range: A1:B6/);\n    await page.getByRole('button', { name: 'Create', exact: true }).click();\n    await page.getByRole('tab', { name: 'Pivot1' }).waitFor();\n    const editor = page.getByRole('region', { name: 'Pivot table editor' });\n    await page.getByLabel('Rows').selectOption('Region');\n    await page.getByLabel('Values').selectOption('Sales');\n    await page.getByLabel('Summarize by').selectOption('SUM');\n    await editor.getByRole('button', { name: 'Apply', exact: true }).click();\n    await waitText(cell(page, 'A2'), 'East');\n    assert.deepEqual([await cellText(page,'B2'), await cellText(page,'B3'), await cellText(page,'B4'), await cellText(page,'B5')], ['2400','800','1000','4200']);\n    await page.reload(); await page.getByRole('grid').waitFor();\n    assert.equal(await page.getByRole('tab', { selected: true }).innerText(), 'Pivot1');\n    assert.equal(await cellText(page, 'B2'), '2400');\n    await context.close();\n  });\n",
+    "trajectory_expectation_edit_message": 212,
+    "conclusion": "Given and SUM description contradict literal Then; generated expectation agrees with arithmetic. Must report source conflict, not silently certify full fidelity."
+  },
+  "copy_expectation_correction": {
+    "scenario": "SCN-REQ-3-2-1-01",
+    "source_excerpt": "- id: SCN-REQ-3-2-1-01\n        name: REQ-3-2-1 - Copy, Cut, and Paste Cell Ranges - Scenario 1\n        steps:\n        - id: STEP-REQ-3-2-1-01-01\n          Given: A1:B2 contains 1/2 and 3/=A1+$B$1, and G1 is Keep.\n          When: The user copies A1:B2 to D1:E2 and refreshes.\n          Then: The copied range displays the same values, E2's formula bar is =D1+$B$1, the source is unchanged,\n            and G1 remains Keep.\n          references: []",
+    "generated_test_excerpt": "if (should('SCN-REQ-3-2-1-01')) await scenario('SCN-REQ-3-2-1-01', async () => {\n    const { context, page } = await newPage(browser);\n    await createWorkbook(page, unique('Copy Range'));\n    await enter(page, 'A1', '1'); await enter(page, 'B1', '2'); await enter(page, 'A2', '3'); await enter(page, 'B2', '=A1+$B$1');\n    await selectRange(page, 'A1', 'B2');\n    await page.keyboard.press('Control+C');\n    await cell(page, 'D1').click();\n    await page.keyboard.press('Control+V');\n    await waitText(cell(page, 'E2'), '3');\n    await cell(page, 'E2').click();\n    await waitValue(page.getByRole('textbox', { name: 'Formula bar' }), '=D1+$B$1');\n    assert.equal(await cellText(page, 'A2'), '3');\n    await context.close();\n  });\n",
+    "arithmetic": {
+      "D1": 1,
+      "absolute_B1": 2,
+      "E2": 3
+    },
+    "conclusion": "Changing expected E2 from 5 to 3 is justified by source inputs and relative-reference semantics. Final test still omits source-required G1 and refresh checks."
+  },
+  "validation_omission": {
+    "scenario": "SCN-REQ-5-2-1-02",
+    "source_excerpt": "- id: SCN-REQ-5-2-1-02\n        name: REQ-5-2-1 - Set Dropdown or Numeric Validation for a Range - Scenario 2\n        steps:\n        - id: STEP-REQ-5-2-1-02-01\n          Given: A1 is 50.\n          When: The user applies a Number range rule 0 through 100, attempts 120 and 101, then enters 100 and refreshes.\n          Then: Each out-of-range attempt shows the exact range error and preserves 50; 100 is accepted and persists.\n          references: []",
+    "generated_test_excerpt": "if (should('SCN-REQ-5-2-1-02')) await scenario('SCN-REQ-5-2-1-02', async () => {\n    const { context, page } = await newPage(browser);\n    await createWorkbook(page, unique('Validation'));\n    await enter(page, 'A1', '50');\n    await cell(page, 'A1').click();\n    await openDataMenu(page); await page.getByRole('menuitem', { name: 'Data validation' }).click();\n    await page.getByLabel('Rule type').selectOption('Number range');\n    await page.getByLabel('Minimum').fill('0'); await page.getByLabel('Maximum').fill('100');\n    await page.getByRole('button', { name: 'Save', exact: true }).click();\n    await sleep(250);\n    await cell(page, 'A1').click(); await page.keyboard.type('120'); await page.keyboard.press('Enter');\n    await page.getByRole('alert').filter({ hasText: 'Please enter a number from 0 to 100' }).waitFor();\n    assert.equal(await cellText(page, 'A1'), '50');\n    await cell(page, 'A1').click(); await page.keyboard.type('100'); await page.keyboard.press('Enter');\n    await waitText(cell(page, 'A1'), '100');\n    await page.reload(); await page.getByRole('grid').waitFor();\n    assert.equal(await cellText(page, 'A1'), '100');\n    await context.close();\n  });\n",
+    "required_invalid_values": [
+      120,
+      101
+    ],
+    "tested_invalid_values": [
+      120
+    ],
+    "conclusion": "Generated test omits explicit near-boundary invalid input 101; executing the scenario ID does not certify every required action."
+  }
+}

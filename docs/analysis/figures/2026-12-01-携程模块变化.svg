@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="345.6pt" viewBox="0 0 864 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T21:13:06.951407</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6
+L 864 345.6
+L 864 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 129.6 262.656
+L 750.1248 262.656
+L 750.1248 86.4
+L 129.6 86.4
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pa136516140)">
+    <image xlink:href="data:image/png;base64,
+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" id="image5bd1f0f193" transform="scale(1 -1) translate(0 -176.188235)" x="129.6" y="-86.4" width="620.470588" height="176.188235"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m66c3fe0be5" d="M 0 0
+L 0 3.5
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="164.0736" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="164.0736" y="276.589594" transform="rotate(-0 164.0736 276.589594)">REQ-1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="233.0208" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="233.0208" y="276.589594" transform="rotate(-0 233.0208 276.589594)">REQ-2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="301.968" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="301.968" y="276.589594" transform="rotate(-0 301.968 276.589594)">REQ-3</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="370.9152" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="370.9152" y="276.589594" transform="rotate(-0 370.9152 276.589594)">REQ-4</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="439.8624" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="276.589594" transform="rotate(-0 439.8624 276.589594)">REQ-5</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="508.8096" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="508.8096" y="276.589594" transform="rotate(-0 508.8096 276.589594)">REQ-6</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="577.7568" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="577.7568" y="276.589594" transform="rotate(-0 577.7568 276.589594)">REQ-7</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="646.704" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="646.704" y="276.589594" transform="rotate(-0 646.704 276.589594)">REQ-8</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m66c3fe0be5" x="715.6512" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="715.6512" y="276.589594" transform="rotate(-0 715.6512 276.589594)">REQ-9</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="291.822797" transform="rotate(-0 439.8624 291.822797)">公开需求模块；各模块用例数不同</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10">
+      <defs>
+       <path id="m7e0c182d1e" d="M 0 0
+L -3.5 0
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7e0c182d1e" x="129.6" y="108.432" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="122.6" y="112.925672" transform="rotate(-0 122.6 112.925672)">初次 94</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m7e0c182d1e" x="129.6" y="152.496" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="122.6" y="157.011156" transform="rotate(-0 122.6 157.011156)">复现 107</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7e0c182d1e" x="129.6" y="196.56" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="122.6" y="201.092344" transform="rotate(-0 122.6 201.092344)">新样本 63</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m7e0c182d1e" x="129.6" y="240.624" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: end; fill: #3a3f45" x="122.6" y="245.156344" transform="rotate(-0 122.6 245.156344)">新样本 49</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="69.475977" y="174.528" transform="rotate(-90 69.475977 174.528)">同源码独立生成</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 129.6 262.656
+L 129.6 86.4
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 750.1248 262.656
+L 750.1248 86.4
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 129.6 262.656
+L 750.1248 262.656
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 129.6 86.4
+L 750.1248 86.4
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="164.0736" y="111.064051" transform="rotate(-0 164.0736 111.064051)">30/30</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="233.0208" y="111.064051" transform="rotate(-0 233.0208 111.064051)">20/28</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="301.968" y="111.064051" transform="rotate(-0 301.968 111.064051)">0/22</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="370.9152" y="111.064051" transform="rotate(-0 370.9152 111.064051)">5/11</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="111.064051" transform="rotate(-0 439.8624 111.064051)">24/28</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="508.8096" y="111.064051" transform="rotate(-0 508.8096 111.064051)">3/9</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="577.7568" y="111.064051" transform="rotate(-0 577.7568 111.064051)">5/9</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="646.704" y="111.064051" transform="rotate(-0 646.704 111.064051)">0/6</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="715.6512" y="111.064051" transform="rotate(-0 715.6512 111.064051)">7/9</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="164.0736" y="155.128051" transform="rotate(-0 164.0736 155.128051)">29/30</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="233.0208" y="155.128051" transform="rotate(-0 233.0208 155.128051)">18/28</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="301.968" y="155.128051" transform="rotate(-0 301.968 155.128051)">19/22</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="370.9152" y="155.128051" transform="rotate(-0 370.9152 155.128051)">5/11</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="155.128051" transform="rotate(-0 439.8624 155.128051)">22/28</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="508.8096" y="155.128051" transform="rotate(-0 508.8096 155.128051)">5/9</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="577.7568" y="155.128051" transform="rotate(-0 577.7568 155.128051)">7/9</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="646.704" y="155.128051" transform="rotate(-0 646.704 155.128051)">0/6</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="715.6512" y="155.128051" transform="rotate(-0 715.6512 155.128051)">2/9</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="164.0736" y="199.192051" transform="rotate(-0 164.0736 199.192051)">11/30</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="233.0208" y="199.192051" transform="rotate(-0 233.0208 199.192051)">23/28</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="301.968" y="199.192051" transform="rotate(-0 301.968 199.192051)">17/22</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="370.9152" y="199.192051" transform="rotate(-0 370.9152 199.192051)">0/11</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="199.192051" transform="rotate(-0 439.8624 199.192051)">0/28</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="508.8096" y="199.192051" transform="rotate(-0 508.8096 199.192051)">0/9</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="577.7568" y="199.192051" transform="rotate(-0 577.7568 199.192051)">4/9</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="646.704" y="199.192051" transform="rotate(-0 646.704 199.192051)">0/6</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="715.6512" y="199.192051" transform="rotate(-0 715.6512 199.192051)">8/9</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="164.0736" y="243.256051" transform="rotate(-0 164.0736 243.256051)">11/30</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="233.0208" y="243.256051" transform="rotate(-0 233.0208 243.256051)">20/28</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="301.968" y="243.256051" transform="rotate(-0 301.968 243.256051)">15/22</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="370.9152" y="243.256051" transform="rotate(-0 370.9152 243.256051)">0/11</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="439.8624" y="243.256051" transform="rotate(-0 439.8624 243.256051)">0/28</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="508.8096" y="243.256051" transform="rotate(-0 508.8096 243.256051)">0/9</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="577.7568" y="243.256051" transform="rotate(-0 577.7568 243.256051)">3/9</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="646.704" y="243.256051" transform="rotate(-0 646.704 243.256051)">0/6</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="715.6512" y="243.256051" transform="rotate(-0 715.6512 243.256051)">0/9</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 769.824 262.656
+L 778.6368 262.656
+L 778.6368 86.4
+L 769.824 86.4
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAABQAAAGgCAYAAACqpUfaAAACHklEQVR4nO1cwY0DMAyiiP1Xpu++TSVHmAFQU2xC7dx9bBtBKMoGgGE+CNkTI/8JHSf0elGwXhSnCYH1R/buT8g0oVxXh8zSobEOFXdsuK1TtN8PUSiK29yG6+1L+zvF7suHaKtDoq4Oud+x8cCR60I7CkXxdlEcJuT6stH+TvH2TmGaUH2i6IE4Z5TZl24wPgZRZw6sbD33JYcsiLrAyTShTpQxiLo61G0rCm497TcH1G0r9IAovm3FEEQYuk4ZQzdzGEO3Xy4InFp/STFNqL7QzjAfblsxBwMcP7hOmYPYTqg++9L6I3M9of4wc3CUkH3fIbN0eEAU3bZiDM4pfnGdMof6QjuzdGicOahvVKUXOsVtR3aYkGE+VIriOsfGA0fOQn2hnVk63MyhYlSl/Y6NujGLTpQxiMbkkIUa37SjLbQzyob7Dzwd9qX91yj6xixeL4q3X6NE3bJV96Z9DPUVNtOE6ttWcD2hCmcO3u7YTBPqRBmDCEPr7Uu3rRhDfW7DNKHuhWSBfanv560eeM2CLBjmQ6UoRlnZ6AbjYxDo6xQUtp6jhIyyoXR07+WisO/IWl82TBOqTxS98BjPYUK3FTbThOoTRev9UPemvSK0u80cGGXDiVKTHLJQXz5kmA/3pn0OIgw1/qGB0XdJucy+dHFuDPVdo+xzG+13bBQOxnGiDEGEobOvMYi6TmFfHapwv4wbjE9BhKG+wfgXX++BkbH4wCIAAAAASUVORK5CYII=" id="imagea7270cc5e5" transform="scale(1 -1) translate(0 -176.188235)" x="769.976471" y="-86.4" width="8.470588" height="176.188235"/>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <defs>
+       <path id="m925c0c44a1" d="M 0 0
+L 3.5 0
+" style="stroke: #3a3f45; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m925c0c44a1" x="778.6368" y="262.656" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_52">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="785.6368" y="266.469477" transform="rotate(-0 785.6368 266.469477)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m925c0c44a1" x="778.6368" y="174.528" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_53">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="785.6368" y="178.341477" transform="rotate(-0 785.6368 178.341477)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m925c0c44a1" x="778.6368" y="86.4" style="fill: #3a3f45; stroke: #3a3f45; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_54">
+      <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="785.6368" y="90.213477" transform="rotate(-0 785.6368 90.213477)">100%</text>
+     </g>
+    </g>
+    <g id="text_55">
+     <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: middle; fill: #3a3f45" x="824.254144" y="174.528" transform="rotate(-90 824.254144 174.528)">诊断通过比例</text>
+    </g>
+   </g>
+   <g id="LineCollection_1"/>
+   <g id="patch_8">
+    <path d="M 769.824 262.656
+L 774.2304 262.656
+L 778.6368 262.656
+L 778.6368 86.4
+L 774.2304 86.4
+L 769.824 86.4
+L 769.824 262.656
+z
+" style="fill: none; stroke: #3a3f45; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_56">
+   <text style="font-size: 15px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #3a3f45" x="34.56" y="20.736" transform="rotate(-0 34.56 20.736)">携程：总数波动包含模块间交换，以及共享入口造成的成批阻断</text>
+  </g>
+  <g id="text_57">
+   <text style="font-size: 11px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #85898f" x="34.56" y="51.84" transform="rotate(-0 34.56 51.84)">固定历史重放：31 项始终通过、27 项始终未通过、94 项发生切换。</text>
+  </g>
+  <g id="text_58">
+   <text style="font-size: 10px; font-family: 'Times New Roman', 'Times', 'STIX Two Text', 'STIXGeneral', 'DejaVu Serif', 'LXGW WenKai', 'Songti SC'; text-anchor: start; fill: #85898f" x="34.56" y="314.496" transform="rotate(-0 34.56 314.496)">仅为本地历史诊断。四次总数与正式相同，不证明官方逐项结果相同；颜色仅表示模块内比例。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa136516140">
+   <rect x="129.6" y="86.4" width="620.5248" height="176.256"/>
+  </clipPath>
+ </defs>
+</svg>

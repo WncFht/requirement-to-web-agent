@@ -1,0 +1,321 @@
+{
+  "scope": "Preserved historical notes with local-link updates only; new final report supersedes conclusions, not raw evidence",
+  "records": [
+    {
+      "old_path": "docs/analysis/2026-11-30-Web模板简化分析.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-Web模板简化分析.md",
+      "before_sha256": "5faa7b3864694fcef16745286a0b9cb2fb258a91947133787eae3a77ae5c60c7",
+      "archive_sha256": "bc6ab19f698bdc6cbbc0f32c36b0217e92b60c0c6a0383d858e20c0edb2adc5f",
+      "original_lines": 142
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-三个任务历史轨迹对比.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-三个任务历史轨迹对比.md",
+      "before_sha256": "91c55700b9f413e8520f0efd9ee859283f65c81001982ddba097cdf4cd15af83",
+      "archive_sha256": "68b47a55c2757b05d14e2aae3c42c1b51671e08ce82ff09edcb0ee076a74f823",
+      "original_lines": 127
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-公开需求验收对照实验.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-公开需求验收对照实验.md",
+      "before_sha256": "4248edb8cd2eddb89a4f35b5b5c7df5b1d0b8b514b6413742ccd2cf3632d8e18",
+      "archive_sha256": "9aef543813adaf323e064295aaf3f4abc73143e4216a9a0e305537b9b6d59803",
+      "original_lines": 81
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-共享前置失败阻断实验.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-共享前置失败阻断实验.md",
+      "before_sha256": "5adc9b4e056d18337fea0d86156866371cc8cc603a95f02f5fecd46b7f4b74d0",
+      "archive_sha256": "5adc9b4e056d18337fea0d86156866371cc8cc603a95f02f5fecd46b7f4b74d0",
+      "original_lines": 33
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-完整Smoke与正式任务运行.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-完整Smoke与正式任务运行.md",
+      "before_sha256": "8813854b627864994b87fd5001b0a3d6637dea6806916ea893b98b35d1206fd2",
+      "archive_sha256": "8813854b627864994b87fd5001b0a3d6637dea6806916ea893b98b35d1206fd2",
+      "original_lines": 64
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-携程前置契约与独立自测实验.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-携程前置契约与独立自测实验.md",
+      "before_sha256": "b90e2108366a385a1ed5f7e7e9d19a0714b57aa78296eefedd3be46b069aa8c6",
+      "archive_sha256": "b90e2108366a385a1ed5f7e7e9d19a0714b57aa78296eefedd3be46b069aa8c6",
+      "original_lines": 63
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-携程独立自测付费对照.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-携程独立自测付费对照.md",
+      "before_sha256": "056150d28824f2023573b5bc71d7d6f676115a94d11dd9d02e98cfa3f8f7fd71",
+      "archive_sha256": "056150d28824f2023573b5bc71d7d6f676115a94d11dd9d02e98cfa3f8f7fd71",
+      "original_lines": 77
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-携程覆盖提醒实跑.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-携程覆盖提醒实跑.md",
+      "before_sha256": "74a29cd2707ebc550ee47099c850327daa13bf04bf29f79fdd0c64fc978e74f7",
+      "archive_sha256": "74a29cd2707ebc550ee47099c850327daa13bf04bf29f79fdd0c64fc978e74f7",
+      "original_lines": 66
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-简化模板Smoke验证.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-简化模板Smoke验证.md",
+      "before_sha256": "2373b1033f84b9ac95874a7546cf4f4d449be04932fb1fe0face54939c96efb5",
+      "archive_sha256": "2373b1033f84b9ac95874a7546cf4f4d449be04932fb1fe0face54939c96efb5",
+      "original_lines": 50
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-简化模板时间费用对比.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-简化模板时间费用对比.md",
+      "before_sha256": "7b5630a0c2a1f6a09ff917f57849f87a363cdb185217993bc3fb3146675a3973",
+      "archive_sha256": "7b5630a0c2a1f6a09ff917f57849f87a363cdb185217993bc3fb3146675a3973",
+      "original_lines": 54
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-负向写入最小改动实验.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-负向写入最小改动实验.md",
+      "before_sha256": "6e3842a248012e664f67ef79f06b91c8ac0f0b12a1a33b73aca49feb5ac083da",
+      "archive_sha256": "6e3842a248012e664f67ef79f06b91c8ac0f0b12a1a33b73aca49feb5ac083da",
+      "original_lines": 52
+    },
+    {
+      "old_path": "docs/analysis/2026-11-30-验收机制与状态隔离小实验.md",
+      "archive_path": "docs/analysis/archive/2026-11-30-验收机制与状态隔离小实验.md",
+      "before_sha256": "5822add9f67b50bfd6326749d87d5dc1fdfaa97be7d4271d1c19a876921c691d",
+      "archive_sha256": "cdb588e554492a51c74762eb907c04fb22a3a25d3eb486e4da5edffe90c738c6",
+      "original_lines": 93
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-12306收尾等待与四项完成结果.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-12306收尾等待与四项完成结果.md",
+      "before_sha256": "18ffbc442172899ec932155940404f4f6c69fc56db660cbb77608a64a98a8414",
+      "archive_sha256": "18ffbc442172899ec932155940404f4f6c69fc56db660cbb77608a64a98a8414",
+      "original_lines": 79
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-Agent循环预算付费对照.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-Agent循环预算付费对照.md",
+      "before_sha256": "d723a53c1676d215a47056687371065e036490937957bed18b4b02dd19fcffb6",
+      "archive_sha256": "d723a53c1676d215a47056687371065e036490937957bed18b4b02dd19fcffb6",
+      "original_lines": 55
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-Hook共享服务与演进回顾.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-Hook共享服务与演进回顾.md",
+      "before_sha256": "d2f7d50d8856dcc8ed466309ec24ed308686b0de8caca443ecdcf0ba88c9807f",
+      "archive_sha256": "d2f7d50d8856dcc8ed466309ec24ed308686b0de8caca443ecdcf0ba88c9807f",
+      "original_lines": 72
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-Keep与商店第三次复测.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-Keep与商店第三次复测.md",
+      "before_sha256": "273fc91fc4675a633f582d6b3a5545f231ae0c3dc1880db5376ef5a880ac1c94",
+      "archive_sha256": "273fc91fc4675a633f582d6b3a5545f231ae0c3dc1880db5376ef5a880ac1c94",
+      "original_lines": 73
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-c78ab2a全任务方差复测.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-c78ab2a全任务方差复测.md",
+      "before_sha256": "eadd39004a59d32f54acf5626b7d2cb0623dcac74b5224a70c373323489d83cf",
+      "archive_sha256": "eadd39004a59d32f54acf5626b7d2cb0623dcac74b5224a70c373323489d83cf",
+      "original_lines": 53
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "before_sha256": "1607e641bcaebacb8cff785509e9d4c01149e2903483062d33e94361de970747",
+      "archive_sha256": "1607e641bcaebacb8cff785509e9d4c01149e2903483062d33e94361de970747",
+      "original_lines": 162
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-mini6以来的实验演进与有效性.md",
+      "before_sha256": "912be34000a01425bd9f88bc4b7ccaa07b6f4d67485ec319c43df662f834359a",
+      "archive_sha256": "0b4c11bd6e96f9fc3a657a20226f36f93234f9927849098fda60038385aa3337",
+      "original_lines": 89
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-二十轮并行探索计划.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-二十轮并行探索计划.md",
+      "before_sha256": "c922ab28e85be99d81d7609b7ee1ecba31c55f9d7a795409c1b0fe362b48ba06",
+      "archive_sha256": "c922ab28e85be99d81d7609b7ee1ecba31c55f9d7a795409c1b0fe362b48ba06",
+      "original_lines": 26
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-全任务方差复测最终结果.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-全任务方差复测最终结果.md",
+      "before_sha256": "ff3b48722f6740fe74054338b1085804e8f4d8ed3d0cb31d3f164d28e139d39a",
+      "archive_sha256": "ff3b48722f6740fe74054338b1085804e8f4d8ed3d0cb31d3f164d28e139d39a",
+      "original_lines": 113
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-全部历史任务时间费用统计.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-全部历史任务时间费用统计.md",
+      "before_sha256": "c9017112c9304a0cabc045c178f56b85e12deb15190e2ff30575d36621137939",
+      "archive_sha256": "c9017112c9304a0cabc045c178f56b85e12deb15190e2ff30575d36621137939",
+      "original_lines": 132
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-十轮串行实验最终选择.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-十轮串行实验最终选择.md",
+      "before_sha256": "3e2b903cce58474eaf97f810ebf00149e628f23ed956acfc4eda00c72cf8077e",
+      "archive_sha256": "3e2b903cce58474eaf97f810ebf00149e628f23ed956acfc4eda00c72cf8077e",
+      "original_lines": 67
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-取消覆盖门槛付费对照.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-取消覆盖门槛付费对照.md",
+      "before_sha256": "7a5b11e9c5b68e1d824f1aaaa84414f7073a85f7e5115311715ab18ac234e17d",
+      "archive_sha256": "7a5b11e9c5b68e1d824f1aaaa84414f7073a85f7e5115311715ab18ac234e17d",
+      "original_lines": 61
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-完整轨迹复核与Agent改进方案.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-完整轨迹复核与Agent改进方案.md",
+      "before_sha256": "af033d05c2b454b4a4ba020b2ba764a346b345f7e9419b4d99cd6d6a452d6a84",
+      "archive_sha256": "af033d05c2b454b4a4ba020b2ba764a346b345f7e9419b4d99cd6d6a452d6a84",
+      "original_lines": 174
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-并行01原文抽查结果与未测场景实验.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-并行01原文抽查结果与未测场景实验.md",
+      "before_sha256": "9f9e3f926158b7fd1b73218f6004f045b042073f72cfaebb807d11c69041ada9",
+      "archive_sha256": "9f9e3f926158b7fd1b73218f6004f045b042073f72cfaebb807d11c69041ada9",
+      "original_lines": 31
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-并行02空审查根因与请求消融.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-并行02空审查根因与请求消融.md",
+      "before_sha256": "a8d6f2d5d7cb859404d7fa5d74c0bf85883976f9cd2c4371e54744edc8b92e5d",
+      "archive_sha256": "a8d6f2d5d7cb859404d7fa5d74c0bf85883976f9cd2c4371e54744edc8b92e5d",
+      "original_lines": 41
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-并行03未测流程提示结果.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-并行03未测流程提示结果.md",
+      "before_sha256": "88e84f37838e3b264e61e2f103da89c55e1ef4bf73b34939f8f6900470075352",
+      "archive_sha256": "88e84f37838e3b264e61e2f103da89c55e1ef4bf73b34939f8f6900470075352",
+      "original_lines": 27
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-并行04审查输出与截断证据.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-并行04审查输出与截断证据.md",
+      "before_sha256": "a8fd25b1126ee73d865abd458ddfb485f3a3e727b12a8d3595288158bc3f1053",
+      "archive_sha256": "a8fd25b1126ee73d865abd458ddfb485f3a3e727b12a8d3595288158bc3f1053",
+      "original_lines": 48
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-携程失败根因与循环修复.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-携程失败根因与循环修复.md",
+      "before_sha256": "935d079f03314479736b8b06431aab0b333b8c0e5dc99945758d118624a53f64",
+      "archive_sha256": "9d44480787dcbd66b254878b0f42e1f04882a94ce170bd490d0a8582f6f929bc",
+      "original_lines": 66
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-断言超时付费对照与串行消融计划.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-断言超时付费对照与串行消融计划.md",
+      "before_sha256": "d94373bd47384cfe2960bf8ba084fa44a7fc74d0f5d1fc6b7176689d485a3f45",
+      "archive_sha256": "d94373bd47384cfe2960bf8ba084fa44a7fc74d0f5d1fc6b7176689d485a3f45",
+      "original_lines": 60
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-测试分类因果证据与成本计分.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-测试分类因果证据与成本计分.md",
+      "before_sha256": "aa98ecd66ada3b6999fd818836cdec7afb451fd778f9c26ec5ee3d2a189bc661",
+      "archive_sha256": "aa98ecd66ada3b6999fd818836cdec7afb451fd778f9c26ec5ee3d2a189bc661",
+      "original_lines": 96
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融01超时记忆付费对照.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融01超时记忆付费对照.md",
+      "before_sha256": "40041e1abd2951f46b4807afe3229aa4c84ab1593483c02ab1051bad31479a99",
+      "archive_sha256": "40041e1abd2951f46b4807afe3229aa4c84ab1593483c02ab1051bad31479a99",
+      "original_lines": 57
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融02断言等待与入口契约实验.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融02断言等待与入口契约实验.md",
+      "before_sha256": "388232509e8cef7e598f155d1c3b2cbd82a598ee32f2edf6df7e4ad016c02f27",
+      "archive_sha256": "388232509e8cef7e598f155d1c3b2cbd82a598ee32f2edf6df7e4ad016c02f27",
+      "original_lines": 43
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融03入口契约与提交审查.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融03入口契约与提交审查.md",
+      "before_sha256": "fa89b4355c6041c2248a3d288bf256257335189aac2f2594f8f0daf15a13c934",
+      "archive_sha256": "fa89b4355c6041c2248a3d288bf256257335189aac2f2594f8f0daf15a13c934",
+      "original_lines": 45
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融04提交审查与导航角色.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融04提交审查与导航角色.md",
+      "before_sha256": "e16dd5106b88a73faf234e752b6e08e4892133a377ca7054550640b440a1eff5",
+      "archive_sha256": "e16dd5106b88a73faf234e752b6e08e4892133a377ca7054550640b440a1eff5",
+      "original_lines": 45
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融05导航说明与源声明索引.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融05导航说明与源声明索引.md",
+      "before_sha256": "9cbbc51765fe6c5110905c31fb565813322396040819084d8e5706f16fbcac32",
+      "archive_sha256": "9cbbc51765fe6c5110905c31fb565813322396040819084d8e5706f16fbcac32",
+      "original_lines": 43
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融06源索引与失败原文反馈.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融06源索引与失败原文反馈.md",
+      "before_sha256": "dffc78189dc09724810a430a1119a2edebd932898c004bb6b510e4b039df9733",
+      "archive_sha256": "dffc78189dc09724810a430a1119a2edebd932898c004bb6b510e4b039df9733",
+      "original_lines": 43
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融07失败反馈投递漏洞.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融07失败反馈投递漏洞.md",
+      "before_sha256": "3ab900a883f9b031071b898fb8fa458745d9ca458ca29624c589ecda986991db",
+      "archive_sha256": "3ab900a883f9b031071b898fb8fa458745d9ca458ca29624c589ecda986991db",
+      "original_lines": 37
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融08原文反馈与重复记账.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融08原文反馈与重复记账.md",
+      "before_sha256": "f463d5e9863ff4b1b1d01b0f0b334bcb5a0c1533e952a43fb401aca52a61b3a0",
+      "archive_sha256": "f463d5e9863ff4b1b1d01b0f0b334bcb5a0c1533e952a43fb401aca52a61b3a0",
+      "original_lines": 35
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-消融09精简记账与最终复现.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-消融09精简记账与最终复现.md",
+      "before_sha256": "416554e76484b47dd75a3636b77576a6154a899bbe80e0144ad45d67b26f9849",
+      "archive_sha256": "416554e76484b47dd75a3636b77576a6154a899bbe80e0144ad45d67b26f9849",
+      "original_lines": 35
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-第二轮复测分类与成本对照.md",
+      "before_sha256": "c22b821832d61eaf3a4802f5e8a4fb50025f95341c2bd3085ddb951d61875b1a",
+      "archive_sha256": "c22b821832d61eaf3a4802f5e8a4fb50025f95341c2bd3085ddb951d61875b1a",
+      "original_lines": 108
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-超时中断付费对照与回调修复.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-超时中断付费对照与回调修复.md",
+      "before_sha256": "560f75ea353d9199e09a3de11f344e18851f1dde59e075b3e6a077fdfb93e65a",
+      "archive_sha256": "560f75ea353d9199e09a3de11f344e18851f1dde59e075b3e6a077fdfb93e65a",
+      "original_lines": 54
+    },
+    {
+      "old_path": "docs/analysis/2026-12-01-问答与代码托管第三次复测.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-问答与代码托管第三次复测.md",
+      "before_sha256": "722a792f7efee7986b78cb1d9e631f2809865f5ee1cbe2652d0a0e2e2377018f",
+      "archive_sha256": "722a792f7efee7986b78cb1d9e631f2809865f5ee1cbe2652d0a0e2e2377018f",
+      "original_lines": 65
+    },
+    {
+      "old_path": "experiments/control/EXPLORATION.md",
+      "archive_path": "docs/analysis/archive/2026-12-01-探索控制逐轮记录.md",
+      "before_sha256": "30a193e7381e8d7f157c1f8283323448f90ead31ff5de99e95f39005d77ab42c",
+      "archive_sha256": "30a193e7381e8d7f157c1f8283323448f90ead31ff5de99e95f39005d77ab42c",
+      "original_lines": 136,
+      "note": "Operational entry replaced with concise current state; historical instructions archived."
+    }
+  ]
+}
