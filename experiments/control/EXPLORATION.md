@@ -9,7 +9,18 @@
 
 用户授权独立分支探索、修改后付费验证并最终选择最佳版本，最新要求完成事件立即触发 hook，并以 20 分钟状态检查兜底，确保结束后最长 20 分钟内进入分析与改进。exploration-policy.json 记录硬性实验次数上限和已创建运行，任何付费写入之前先读取、之后立即写入返回的 submission/run ID。写请求不自动重试。
 
-## 当前状态
+## 新并行阶段当前运行
+
+2026-12-01 新授权已提交 2/20，同时占用两个槽位：
+
+| 序号 | 源提交与分支 | run / submission | 状态 |
+| --- | --- | --- | --- |
+| 1 | e0e367d / experiment/parallel-01-pass-source | 4440d5a0f00b / 16a362a944b2 | 已提交，等待完成原文抽查实验 |
+| 2 | cfde7a0 / experiment/parallel-02-isolated-review | 46d62f09bff5 / 1315a0665d5d | 已提交，等待完成独立上下文审查实验 |
+
+两项都基于 c78ab2a，均已注册同一个 local.arcbench.watch-service，启动时 PID 85583，无新增每 run Python 进程。A 全回归 75 项；B 全回归 76 项，后增真实本地 HTTP 测试后 focused 五项通过；控制与 hook 22 项通过。完成回调只分析对应归档，保留另一运行 started；详细计划 docs/analysis/2026-12-01-二十轮并行探索计划.md。不能重复上传这两个版本，也不能在两槽未释放时提交第三个。补槽前更新已完成条目的真实成绩、机制采用、耗时和费用，再提交新的独立干净版本。
+
+## 历史状态（被顶部新授权覆盖）
 
 原始主分支为 experiment/mini6-bash，最新可比上传版本 ec96224，运行 24aa4a4791ba，提交 5c374af7f102。当前基础设施分支为 experiment/completion-hooks，不改变 agent 生成行为。上传版本的源指纹为 e2d1e34612c893773ca3e0fba85ed93aa6925e331f12a60b4b5f994efeef0abb，远端已验证匹配。需求与上一运行逐字相同。
 

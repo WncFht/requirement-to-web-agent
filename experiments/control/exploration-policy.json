@@ -223,13 +223,37 @@
       "meter_unmatched_attempts": 1,
       "self_check_final_passed": 127,
       "mechanism_observation": "All 172 packaged source files byte-identical to c78ab2a; formal samples 94 and 107, fixed replay 107 with 26 gains/13 losses. Helper again not invoked; contracts written late. Navigation generated differently and shared account link failures removed, but duplicate airport/more-services and negative alert problems remain. One timed-out request 8.84s has no usage; 88 successful calls uniquely matched 1.008003 CNY. FINALIZE reserve entered after WORK expiry and normal submission at 3332.08s. Select c78ab2a source family, not a new code improvement or proven stable score."
+    },
+    {
+      "phase": "parallel-20-20261201",
+      "commit": "e0e367d6ed1d2143ffc56ca9aa3f449ac6e0d8d2",
+      "branch": "experiment/parallel-01-pass-source",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/parallel-01-pass-source",
+      "source_sha256": "1db0d3761d44a0783b39d6c0d83a1369258d657b0b44c70436849ceba802f7d3",
+      "hypothesis": "New parallel authorization 1/20, base best c78ab2a (94 and 107): add only bounded original-public-source spot checks after completed self-check evidence, including passed cases, at most six unique scenarios and none in FINALIZE. Initial prompt, template, wait handling, model and budgets unchanged. Unlike failure-only delivery, test whether source reminders expose false passing expectations. This is not independent acceptance and not a clean one-factor comparison to 71e93eb. 75 regressions including real LocalEnvironment passed; 22 control/hook regressions passed. Inspect actual delivery, adopted evidence, test weakening versus implementation repairs, full trajectory, formal score/time and uniquely matched billed cost. No official tests/selectors injected. Keep at most two unanalysed experiments and analyze this completion before refilling its slot.",
+      "created_at": "2026-12-01T04:22:12.286173+00:00",
+      "status": "started",
+      "run_id": "4440d5a0f00b",
+      "submission_id": "16a362a944b2"
+    },
+    {
+      "phase": "parallel-20-20261201",
+      "commit": "cfde7a056b466821b3b940af5beb63205270824c",
+      "branch": "experiment/parallel-02-isolated-review",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/parallel-02-isolated-review",
+      "source_sha256": "ca363956f96ca8448dc2a6c11e420859f548a39baea2e2fc5be4b607bb84d39d",
+      "hypothesis": "New parallel authorization 2/20, independently based on best c78ab2a (formal 94 and 107): one separate-context source/code/self-test static review at first submission, no implementer history or completion claims. Sample up to eight original scenarios (failed/blocked priority then distributed original-order samples), retain inherited public source, bounded file excerpts. Same audited model transport once, tool_choice none, timeout <=90 seconds, no retries, preserve >=180 seconds repair plus FINALIZE reserve; optional review failure never blocks submission. Only the reviewer factor changes; initial prompt/template/wait policy/model unchanged. 76 full regressions plus five focused tests including added real local HTTP transport/usage audit passed. Local mutated implementation/wrong test packet is visible but model semantic detection not yet proven. Not independent executed acceptance. Inspect actual trigger, bounded request/log reconstruction, source-supported findings, implemented repairs, full trajectory, formal score/time/uniquely matched actual billed cost including review. No official selectors/tests injected. At most two unanalysed experiments; analyze each completion before refilling its slot.",
+      "created_at": "2026-12-01T04:22:32.023436+00:00",
+      "status": "started",
+      "run_id": "46d62f09bff5",
+      "submission_id": "1315a0665d5d"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "active",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
