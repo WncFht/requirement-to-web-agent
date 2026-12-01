@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 5,
+  "new_completed": 7,
   "new_authorized": 24,
   "records": [
     {
@@ -164,6 +164,53 @@
       },
       "formal_test_details_available": false,
       "finalization_entered": true
+    },
+    {
+      "job_id": "stackoverflow-r1",
+      "task": "stackoverflow",
+      "run_id": "b21fe3241b71",
+      "status": "PASSED",
+      "passed": 51,
+      "total": 66,
+      "catalog_total": 67,
+      "generation_seconds": 3102.57,
+      "total_seconds": 3401.182954,
+      "actual_matched_cny": "0.757899",
+      "meter_matched_calls": 60,
+      "model_attempts": 60,
+      "cost_complete": true,
+      "platform_cny": 1.5157928,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "feccc47c4a5bc2a4754b45eec82b3181a63a4a91e008283ba7add503904d9263",
+      "self_check_counts": {
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 49
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 66
+      },
+      "formal_test_details_available": false
+    },
+    {
+      "job_id": "keep-r2",
+      "task": "keep",
+      "run_id": "59044c8f6c5d",
+      "status": "FAILED",
+      "classification": "infrastructure_failure",
+      "passed": null,
+      "total": null,
+      "generation_seconds": null,
+      "total_seconds": null,
+      "actual_matched_cny": null,
+      "model_attempts": 0,
+      "failure_reason": "You can have at most 6 active runs, including queued runs. Wait for a run to finish or cancel one before starting another.",
+      "excluded_from_score_variance": true,
+      "replacement_created": false
     }
   ],
   "sample_statistics": {
@@ -196,6 +243,12 @@
       "passed_mean": 61,
       "passed_sample_variance": null,
       "passed_sample_standard_deviation": null
+    },
+    "stackoverflow": {
+      "n": 1,
+      "passed_mean": 51,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
     }
   },
   "ctrip_including_prior_samples": {
@@ -216,5 +269,7 @@
     "passed_min": 63,
     "passed_max": 107,
     "scope": "Verified same source and public requirements; prior two runs separate submissions. Continue to five total samples."
-  }
+  },
+  "formal_samples_completed": 6,
+  "infrastructure_failures": 1
 }

@@ -57,10 +57,13 @@
     },
     "stackoverflow": {
       "id": "arc-bench-web--stackoverflow",
-      "total_tests": 67,
+      "total_tests": 66,
       "type": "regular",
       "requirements_sha256": "feccc47c4a5bc2a4754b45eec82b3181a63a4a91e008283ba7add503904d9263",
-      "requirements_visibility": "public"
+      "requirements_visibility": "public",
+      "catalog_total_tests": 67,
+      "total_tests_source": "Completed run b21fe3241b71: 51 passed + 15 failed; traceability and acceptance both 66; public requirements SHA unchanged",
+      "catalog_run_test_count_discrepancy": true
     },
     "github": {
       "id": "arc-bench-web--github",
@@ -179,12 +182,18 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 1,
       "sample_number": 1,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T06:29:19.137897+00:00",
       "run_id": "b21fe3241b71",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/b21fe3241b71",
-      "started_requested_at": "2026-12-01T06:29:21.492454+00:00"
+      "started_requested_at": "2026-12-01T06:29:21.492454+00:00",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "terminal_status": "PASSED",
+      "passed_count": 51,
+      "failed_count": 15,
+      "finished_at": "2026-12-01T07:26:02.122166"
     },
     {
       "job_id": "github-r1",
@@ -257,7 +266,18 @@
       "task_id": "arc-bench-web--keep",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "completed",
+      "write_stage": "reconciled_terminal_failure",
+      "intent_at": "2026-12-01T07:27:29.652613+00:00",
+      "run_id": "59044c8f6c5d",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/59044c8f6c5d",
+      "error_type": "ArcBenchApiError",
+      "terminal_status": "FAILED",
+      "finished_at": "2026-12-01T07:27:30.431953",
+      "analysis_status": "analyzed",
+      "classification": "infrastructure_failure",
+      "failure_reason": "You can have at most 6 active runs, including queued runs. Wait for a run to finish or cancel one before starting another.",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md"
     },
     {
       "job_id": "prestashop-r2",
@@ -366,6 +386,14 @@
       "run_id": "3d762b23628a",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/75b4d46/runs/3d762b23628a",
       "status": "completed"
+    },
+    {
+      "run_id": "24fd559ef29e",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/24fd559ef29e",
+      "status": "started",
+      "capacity_only": true,
+      "origin": "External account run discovered while reconciling explicit six-active-run rejection; not created by this batch; no score pooling",
+      "discovered_at": "2026-12-01T07:28:48.080628+00:00"
     }
   ],
   "prior_ctrip_samples": [

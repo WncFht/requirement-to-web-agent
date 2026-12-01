@@ -2,7 +2,9 @@
 
 ## 当前优先任务：c78ab2a 全任务方差复测
 
-阶段进度：24次新复测已完成并分析5次。Keep 45a4413ef0e2 为31/33、1562.09秒、实际0.458832 CNY；Bookstack 5c6af1f40b48 为29/35、1644.96秒、实际0.516918 CNY。均为任务首个冻结源码新样本，暂不能估计任务内方差；正式逐项结果为空，不臆测失败名称。阶段报告 docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md，机器统计 variance-results.json。两个空位已补Stack Overflow b21fe3241b71、GitHub e31553db6ccd，共享watcher已注册；GitHub正式创建成功，虽然公开需求接口此前404。旧探索75b4d46也已分析，释放槽位已补Sheet 5e2112f84b2f。12306首次606adf881171已分析：103/142、2229.91秒、55次唯一匹配0.881420 CNY，自测32项、110未执行。已补携程r4 / 7fea1493eaaf。携程r3 / ddd34ccb7cf8已分析：63/152、3125.30秒、73次唯一匹配1.035927 CNY；同源码三个样本94/107/63，均值88、样本标准差22.6053。已补12306r2 / cef978b76064，PrestaShop首次0dc53a425ec9已分析：61/86、3535.67秒、64/65匹配0.762883 CNY，一次ReadTimeout无usage，完整费用未知；FINALIZE正常提交，自测27项。已补Bookstackr2 / 0b59a11182c8，全局六槽用于冻结源码复测，下一项待补Keepr2。不要重复上传，不访问运行中轨迹；下一回调按实时策略继续。
+阶段进度：24次新复测已有6个正式样本和1个启动前基础设施失败，共7个终态。详细成绩、轨迹和费用见docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md，机器统计variance-results.json。Keep31/33，Bookstack29/35，12306为103/142，携程第三同源码样本63/152，PrestaShop61/86，Stack Overflow51/66；携程三个同源码样本94/107/63，均值88、样本标准差22.6053。Stack Overflow清单67与执行66不一致，但需求指纹未变，按实际66统计。PrestaShop一次ReadTimeout无usage，实际费用未完全核实。
+
+Keep第二次59044c8f6c5d已创建、start被六并发限制拒绝，已核对FAILED且started_at=null，原样计入基础设施失败，禁止重新创建/启动/静默替换。写入对账的一次active清单显示外部携程24fd559ef29e占第六槽；已登记existing_runs的capacity_only，注册共享watcher，仅用于释放容量、不合并成绩、不取消。当前五个本批运行加一个外部运行占满六槽，下一待补PrestaShopr2。不要额外查询运行中日志、轨迹或反复创建；等待完成事件及独立二十分钟兜底。
 
 用户要求持续完成整批队列，并将实验提交与报告推送到 GitHub。原始 agent 源码 SHA 保持冻结，后续分析和队列记录在 experiment/completion-hooks 上提交；阶段报告及最终完整统计继续推送 origin。演进图与有效性总结见 docs/analysis/2026-12-01-mini6以来的实验演进与有效性.md，分支导航见 docs/2026-12-01-实验分支与提交索引.md。每次完成回调必须继续补槽，直到全部授权样本有终态并完成汇总；不得因为本轮回复结束就将任务标记完成。
 
@@ -10,7 +12,7 @@
 
 每次完成回调先读 variance-policy.json。归档并分析已经完成的对应 run；旧探索完成则更新 exploration-policy.json，但不再新建探索版本。随后用 `/Users/fanghaotian/Downloads/arcbench-mcp/.venv/bin/python experiments/control/variance_batch.py fill` 补充复测空位（环境 `PYTHONPATH=/Users/fanghaotian/Downloads/arcbench-mcp`）。补槽只读托管 watcher 的本地终态，禁止额外轮询远端日志或轨迹。上传一次冻结 ZIP，后续复用 submission；持久写意图出现异常必须核对已有 ID，禁止重新上传或重复创建。新 run 继续注册同一个托管进程，完成事件立即回调，独立二十分钟检查兜底。
 
-所有 24 项完成后统计正式成绩、生成与全流程耗时、实际匹配扣费的均值、样本方差、标准差及范围。技术失败单列，不能静默替换。携程旧两次已验证源码和公开需求一致；Stack Overflow 当前 67 项测试，不能混入旧 66 项版本。GitHub、Sheet 在清单中但公开需求接口 404，保留队列并记录平台返回。计划见 docs/analysis/2026-12-01-c78ab2a全任务方差复测.md。下文旧的两并发及“先分析再补新变体”约定以本节为准。
+所有 24 项完成后统计正式成绩、生成与全流程耗时、实际匹配扣费的均值、样本方差、标准差及范围。技术失败单列，不能静默替换。携程旧两次已验证源码和公开需求一致；Stack Overflow清单67但正式执行66，需求指纹一致；按归档实际分母及指纹分组，不混入不同源码历史样本。GitHub、Sheet 在清单中但公开需求接口 404，保留队列并记录平台返回。计划见 docs/analysis/2026-12-01-c78ab2a全任务方差复测.md。下文旧的两并发及“先分析再补新变体”约定以本节为准。
 
 最新授权（2026-12-01，覆盖下文旧串行限制）：已完成历史 12 条，新增最多 20 个付费实验，总条目上限 32；最多同时 2 个未分析条目。每个结束后先完整分析再补空位，另一运行不额外查询。当前候选仍 c78ab2a（正式 94、107），历史最终选择保留作参照。所有提交使用 submit_experiment.py 的共享锁、持久意图和容量检查。共享单进程 watch_service 承担两个运行的即时完成事件及各自独立二十分钟兜底；回调只处理完成的 run，不能将仍在运行的另一 run 标记 analyzed。授权和进行中条目以 exploration-policy.json 为准。新阶段 phase=parallel-20-20261201。
 
