@@ -88,22 +88,26 @@ class IsolatedReview:
         # Reset delta logging at both context switches so every payload remains reconstructible.
         self.model._sent_prefix_len = 0
         self.model._phase_deadline = self.budget.clock() + min(90, work_left - 180)
+        record = {'status': 'started', 'max_output_tokens': 2200,
+                  'note': 'Static sampled review; no independent execution verdict'}
         try:
+            # Reasoning consumed the entire cap in observed reviews; keep the
+            # main agent's model configuration unchanged and request review prose.
             response = self.model._query(messages, timeout=min(90, work_left - 180),
-                                         max_tokens=2200, tool_choice='none', num_retries=0)
+                                         max_tokens=2200, reasoning_effort='none', tool_choice='none', num_retries=0)
+            record['response'] = response.model_dump()
             message = response.choices[0].message
             text = message.content or ''
             if not text.strip():
                 raise ValueError('Review returned no textual findings')
-            record = {'status': 'reviewed', 'response': response.model_dump(),
-                      'note': 'Static sampled review; no independent execution verdict'}
+            record['status'] = 'reviewed'
             feedback = ('[Independent-context public-source review; static sample, not acceptance]\n'
                         + text[:10000] + '\nVerify findings against original requirements and code, '
                         'repair supported mismatches, rerun affected checks/build, then submit. '
                         'Do not change source-defined expectations merely to satisfy this review.')
         except Exception as error:
             # Failed optional review must not turn a completed artifact into a failed run.
-            record = {'status': 'failed', 'error_type': type(error).__name__}
+            record.update(status='failed', error_type=type(error).__name__)
             feedback = None
         finally:
             self.model._sent_prefix_len = 0

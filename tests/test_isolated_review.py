@@ -34,6 +34,7 @@ def test_single_audited_request_and_context_switches(tmp_path):
     assert 'C: wrong save' in feedback and review.feedback() is None
     assert len(calls)==1 and calls[0][1]['num_retries']==0
     assert calls[0][1]['timeout']==90 and calls[0][1]['tool_choice']=='none'
+    assert calls[0][1]['reasoning_effort']=='none' and calls[0][1]['max_tokens']==2200
     assert model._sent_prefix_len==0
     assert json.loads((tmp_path/'.arc_adapter/isolated-review.json').read_text())['status']=='reviewed'
 
@@ -52,7 +53,8 @@ def test_skip_when_not_enough_repair_time_and_failed_request_does_not_block(tmp_
     assert review.feedback() is None and review.feedback() is None
     assert calls==[1] and model._sent_prefix_len==0
     report=json.loads((tmp_path/'.arc_adapter/isolated-review.json').read_text())
-    assert report=={'status':'failed','error_type':'TimeoutError'}
+    assert report['status']=='failed' and report['error_type']=='TimeoutError'
+    assert report['max_output_tokens']==2200
 
 
 def test_empty_source_does_not_spend_a_review_request(tmp_path):
@@ -82,16 +84,35 @@ def test_real_http_review_transport_logs_usage_without_executing_tools(tmp_path,
     monkeypatch.setenv('OPENAI_API_KEY','CANARY_REVIEW_KEY')
     monkeypatch.setenv('OPENAI_BASE_URL',f'http://127.0.0.1:{server.server_port}/v1')
     class Model(BudgetModel,ModelProgress,LitellmModel): pass
-    model=Model(model_name='openai/local',model_kwargs={'timeout':10},cost_tracking='ignore_errors')
+    model=Model(model_name='openai/local',model_kwargs={'timeout':10,'reasoning_effort':'low'},cost_tracking='ignore_errors')
     budget=LoopBudget(3600); model.budget=budget
     folder=tmp_path/'.arc_adapter';folder.mkdir();model.calllog_dir=folder
     try:
         feedback=IsolatedReview(tmp_path,SOURCE,model,budget).feedback()
         assert 'Invalid save stores a record' in feedback
         assert len(received)==1 and received[0]['tool_choice']=='none'
+        assert received[0]['reasoning_effort']=='none'
+        assert model.config.model_kwargs['reasoning_effort']=='low'
         records=[json.loads(x) for x in (folder/'calls.jsonl').read_text().splitlines()]
         assert len(records)==1 and records[0]['usage']['prompt_tokens']==19
         assert json.loads((folder/'payloads.jsonl').read_text())['prefix_len']==0
         assert 'CANARY_REVIEW_KEY' not in (folder/'isolated-review.json').read_text()
     finally:
         server.shutdown();server.server_close();thread.join(5)
+
+
+def test_empty_reasoning_limited_response_is_preserved_without_retry(tmp_path):
+    response={'choices':[{'finish_reason':'length','message':{'content':None,
+        'reasoning_content':'unfinished audit'}}], 'usage':{'completion_tokens':2200}}
+    calls=[]
+    def query(*args,**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=None))],
+                               model_dump=lambda:response)
+    model=SimpleNamespace(_sent_prefix_len=20,_query=query)
+    review=IsolatedReview(tmp_path,SOURCE,model,LoopBudget(3600,clock=lambda:0))
+    assert review.feedback() is None and review.feedback() is None
+    record=json.loads((tmp_path/'.arc_adapter/isolated-review.json').read_text())
+    assert record['status']=='failed' and record['response']==response
+    assert len(calls)==1 and calls[0]['max_tokens']==2200
+    assert model._sent_prefix_len==0
