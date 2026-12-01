@@ -1,0 +1,122 @@
+{
+  "run_id": "894ad1a6ca46",
+  "source_commit": "cc045163b1f0d7d76e6fe7ef042a5f0c1874c46d",
+  "analysis_status": "analyzed",
+  "official": {
+    "K": 32,
+    "N": 100,
+    "platform_cost_cny": 1.76159776,
+    "platform_cost_complete": true,
+    "cost_adjusted_score": 39.01937424736084,
+    "score_source": "submission-score-snapshot.json task_scores; run.score is pass rate",
+    "per_case_results": "unavailable: tests=[]",
+    "generation_seconds": 3028.55,
+    "total_wall_seconds": 3375.113433
+  },
+  "actual_meter": {
+    "expected_calls": 59,
+    "matched_calls": 58,
+    "amount_cny": "0.880799",
+    "complete": false,
+    "issues": [
+      {
+        "request": 5,
+        "reason": "usage absent",
+        "duration_seconds": 43.101,
+        "error_type": "BadRequestError"
+      }
+    ]
+  },
+  "adoption": {
+    "messages": 199,
+    "tool_actions": 81,
+    "first_implementation_message": 11,
+    "first_acceptance_cards_message": 107,
+    "cards": 100,
+    "distinct_card_bodies_excluding_id_sources": 1,
+    "cards_with_test_locations": 0,
+    "ui_contract_entries": 9,
+    "checkControls_executed": false,
+    "independent_supported_cases": 0,
+    "recorded_unique_browser_cases": 6,
+    "completed_browser_case_executions": 24,
+    "unique_finished_checks": 29,
+    "final_source_retested": true,
+    "finalize_entered": false,
+    "last_budget_remaining_seconds": 588,
+    "outer_timeout_seconds": 0,
+    "temporary_diagnostics_cover_more_than_recorded_cases": true
+  },
+  "source_sha256": "7849b544d564382887f8bd8c777b7b3f6517bc73dc45eae02175ad96058c102a",
+  "all_historical_public_requirements_identical": true,
+  "historical_samples": [
+    {
+      "run_id": "e31553db6ccd",
+      "passed": 33,
+      "total": 100,
+      "platform_cost_cny": 1.497386,
+      "platform_cost_complete": true,
+      "recomputed_cost_adjusted_score": 41.023995528562864,
+      "generation_seconds": 3393.51,
+      "self_checks": {
+        "passed": 16,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 84
+      }
+    },
+    {
+      "run_id": "e9b478368fcf",
+      "passed": 17,
+      "total": 100,
+      "platform_cost_cny": 1.60983264,
+      "platform_cost_complete": true,
+      "recomputed_cost_adjusted_score": 19.63458560605229,
+      "generation_seconds": 3259.15,
+      "self_checks": {
+        "passed": 67,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 33
+      }
+    },
+    {
+      "run_id": "86a74a996ebf",
+      "passed": 24,
+      "total": 100,
+      "platform_cost_cny": 1.72329144,
+      "platform_cost_complete": false,
+      "recomputed_cost_adjusted_score": 28.497219787130938,
+      "generation_seconds": 3476.56,
+      "self_checks": {
+        "passed": 61,
+        "failed": 1,
+        "blocked": 0,
+        "not_run": 38
+      }
+    }
+  ],
+  "test_fidelity_findings": [
+    {
+      "scenario": "SCN-REQ-2-1-1-01",
+      "missing": "return through exact organization link and Repositories; repository remains visible"
+    },
+    {
+      "scenario": "SCN-REQ-4-1-01",
+      "missing": "specified home starting context replaced with chosen repository URL"
+    },
+    {
+      "scenario": "SCN-REQ-5-1-2-01",
+      "missing": "visible Comment or Activity content; chosen Issues URL replaces home starting context"
+    }
+  ],
+  "synthetic_probe": {
+    "script": "experiments/control/probe_detailed_prompt_obligations.cjs",
+    "passed": true,
+    "conclusion": "actual generated result assertions accept synthetic page without discussion content",
+    "not_formal_score": true
+  },
+  "report": "docs/analysis/2026-12-01-详细Prompt三任务实验.md",
+  "selection": "No version selection before all three terminal outcomes; one sample cannot establish causal or variance improvement",
+  "additional_paid_runs_authorized": 0
+}
