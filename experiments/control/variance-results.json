@@ -2,7 +2,7 @@
   "source_commit": "c78ab2ad1ac4ed5aecc5e03c0c3f4220e1c7e701",
   "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
   "scope": "New frozen-source formal replications; prior Ctrip samples are separately registered in variance-policy.json",
-  "new_completed": 3,
+  "new_completed": 4,
   "new_authorized": 24,
   "records": [
     {
@@ -94,6 +94,36 @@
         "not_run": 142
       },
       "formal_test_details_available": false
+    },
+    {
+      "job_id": "ctrip-r3",
+      "task": "ctrip",
+      "run_id": "ddd34ccb7cf8",
+      "status": "PASSED",
+      "passed": 63,
+      "total": 152,
+      "generation_seconds": 3125.3,
+      "total_seconds": 4128.863511,
+      "actual_matched_cny": "1.035927",
+      "meter_matched_calls": 73,
+      "model_attempts": 73,
+      "cost_complete": true,
+      "platform_cny": 2.07184864,
+      "source_sha256": "b436d186c06945762fe94e22cb1d374d2fc063e1c156c922a19bc0c70fabaf96",
+      "requirements_sha256": "215f676015e688b37718d2a37091b55bff5464e2bfd7af1375a51aaec1d309be",
+      "self_check_counts": {
+        "passed": 77,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 75
+      },
+      "independent_acceptance": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 152
+      },
+      "formal_test_details_available": false
     }
   ],
   "sample_statistics": {
@@ -114,6 +144,31 @@
       "passed_mean": 103,
       "passed_sample_variance": null,
       "passed_sample_standard_deviation": null
+    },
+    "ctrip": {
+      "n": 1,
+      "passed_mean": 63,
+      "passed_sample_variance": null,
+      "passed_sample_standard_deviation": null
     }
+  },
+  "ctrip_including_prior_samples": {
+    "n": 3,
+    "passed": [
+      94,
+      107,
+      63
+    ],
+    "run_ids": [
+      "e077c276ce78",
+      "1acf1de0c2de",
+      "ddd34ccb7cf8"
+    ],
+    "passed_mean": 88,
+    "passed_sample_variance": 511,
+    "passed_sample_standard_deviation": 22.60530911091463,
+    "passed_min": 63,
+    "passed_max": 107,
+    "scope": "Verified same source and public requirements; prior two runs separate submissions. Continue to five total samples."
   }
 }

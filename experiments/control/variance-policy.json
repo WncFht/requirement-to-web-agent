@@ -84,12 +84,18 @@
       "task_id": "arc-bench-web--ctrip",
       "replication": 1,
       "sample_number": 3,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T05:57:23.476313+00:00",
       "run_id": "ddd34ccb7cf8",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/ddd34ccb7cf8",
-      "started_requested_at": "2026-12-01T05:57:25.178641+00:00"
+      "started_requested_at": "2026-12-01T05:57:25.178641+00:00",
+      "analysis_status": "analyzed",
+      "analysis_report": "docs/analysis/2026-12-01-c78ab2a方差复测阶段结果.md",
+      "terminal_status": "PASSED",
+      "passed_count": 63,
+      "failed_count": 89,
+      "finished_at": "2026-12-01T07:06:13.813842"
     },
     {
       "job_id": "12306-r1",
@@ -219,7 +225,12 @@
       "task_id": "arc-bench-web--12306",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T07:08:01.706594+00:00",
+      "run_id": "cef978b76064",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/cef978b76064",
+      "started_requested_at": "2026-12-01T07:08:02.680561+00:00"
     },
     {
       "job_id": "bookstack-r2",
