@@ -601,7 +601,9 @@ def run_agent(
     class LoggedModel(BudgetModel, ModelProgress, LitellmModel):
         abort_exceptions = [*getattr(LitellmModel, 'abort_exceptions', []), BudgetBoundary]
 
-    class LoggedEnvironment(BudgetEnvironment, BashProgress, LocalEnvironment):
+    from scripts.source_spotcheck import SourceSpotcheck, scenario_sources
+
+    class LoggedEnvironment(SourceSpotcheck, BudgetEnvironment, BashProgress, LocalEnvironment):
         def _check_finished(self, output):
             lines = output.get("output", "").lstrip().splitlines()
             if (
@@ -663,6 +665,7 @@ def run_agent(
     model.budget = budget
     environment = LoggedEnvironment(cwd=str(output_dir.resolve()), timeout=300)
     environment.budget = budget
+    environment.failure_sources = scenario_sources(yaml.safe_load(checked["raw_yaml"]))
     agent = RuntimeAgent(
         model,
         environment,
