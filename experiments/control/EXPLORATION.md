@@ -96,3 +96,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 2026-12-01 后续维护：用户要求简化 hook，现 install_watcher 注册到单个 local.arcbench.watch-service，watch_service.py 管理本地持久 run 登记与活动线程，归档/唤醒在进程内执行。已迁移十二条完成记录并清理对应旧 per-run launchd 配置；保留完成事件和独立二十分钟兜底。20 回归通过，真实服务已 running，未创建新付费运行、未测试发送会话消息。新任务使用原 install 接口即可；不再为每个 run 部署新进程。说明见 docs/analysis/2026-12-01-Hook共享服务与演进回顾.md。既有 completed 策略和付费上限保持有效。
 
 新阶段 1/20 已分析：4440d5a0f00b 正式 62/152，自测 47/152，六次原文反馈全部送达，但未形成完整复核；历史重放同分，80 项停于已知组合登录入口契约冲突，不归因为抽查造成退步。报告 docs/analysis/2026-12-01-并行01原文抽查结果与未测场景实验.md。下一项从 c78ab2a 单独测试一次性首次提交未执行场景原文反馈；另一项 46d62f09bff5 保留 started，不额外查询。
+
+新阶段 3/20 已提交：experiment/parallel-03-unrun-frontier / 9c96c7e，run 54895b9c1cfe，submission 60f15e8dbf28；75 项回归通过，注册共享 local.arcbench.watch-service。当前两个 started 是 46d62f09bff5、54895b9c1cfe，新增授权共用 3/20。下次完成先分析对应 run，禁止重复上传及访问另一运行。额外待核查：三项原文反馈合计可能超过 observation_template 的 10000 字符，模型实际只见首尾各 5000；完整 message 保存在 .arc_adapter/unrun-frontier.json。先分析真实选样及 rendered 结果，不能把记录存在当全文送达；后续若复现实验应单独修复有界反馈/明确文件指引，不修改运行中快照。

@@ -256,13 +256,25 @@
       "status": "started",
       "run_id": "46d62f09bff5",
       "submission_id": "1315a0665d5d"
+    },
+    {
+      "phase": "parallel-20-20261201",
+      "commit": "9c96c7ea3c4d3c73c7fd92fef7487cddc75d1b86",
+      "branch": "experiment/parallel-03-unrun-frontier",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/parallel-03-unrun-frontier",
+      "source_sha256": "d9bd152174d6c77664538d9faeab1a9fa986d3e74a809f11836384954d653991",
+      "hypothesis": "New parallel authorization 3/20; refill analyzed run4440d5a0f00b slot, keep run46d62f09bff5 untouched. Return to best c78ab2a (formal94 and107), exclude source spotchecks and independent-review factors. Add only one first-submission continuation showing at most three inherited original public scenarios without completed execution evidence, spanning missing-source order and distinct requirement groups; WORK >=180 seconds only. Not a coverage-count gate: failed/blocked count executed; second submission allowed, FINALIZE skipped, no fabricated pass. The preceding source-spotcheck run scored62 with47 self-passes and105 unexecuted at1775s; all six reminders delivered but only sampled already registered cases. Fixed historical replay62,80 failures at known public combined-login versus historical separate-label conflict; no causal attribution to spotchecks. 75 full regressions passed incl real LocalEnvironment first submit returns source/second Submitted, latest started invalidates old pass, budget/case selection. Inspect actual adoption, new source-faithful tests/repairs, early submission, full trajectory/formal score/time/unique meter cost. No official selectors/tests supplied. Analyze completion before refilling; maximum two concurrent unanalysed entries.",
+      "created_at": "2026-12-01T05:14:44.818530+00:00",
+      "status": "started",
+      "run_id": "54895b9c1cfe",
+      "submission_id": "60f15e8dbf28"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "active",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",
