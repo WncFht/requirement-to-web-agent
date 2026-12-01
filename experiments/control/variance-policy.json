@@ -239,12 +239,19 @@
       "task_id": "arc-bench-web--ctrip",
       "replication": 2,
       "sample_number": 4,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T06:45:02.588788+00:00",
       "run_id": "7fea1493eaaf",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/7fea1493eaaf",
-      "started_requested_at": "2026-12-01T06:45:03.961668+00:00"
+      "started_requested_at": "2026-12-01T06:45:03.961668+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 49,
+      "failed_count": 103,
+      "finished_at": "2026-12-01T07:59:48.985115",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "12306-r2",
@@ -252,12 +259,19 @@
       "task_id": "arc-bench-web--12306",
       "replication": 2,
       "sample_number": 2,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T07:08:01.706594+00:00",
       "run_id": "cef978b76064",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/cef978b76064",
-      "started_requested_at": "2026-12-01T07:08:02.680561+00:00"
+      "started_requested_at": "2026-12-01T07:08:02.680561+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 92,
+      "failed_count": 50,
+      "finished_at": "2026-12-01T08:09:20.189029",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "bookstack-r2",
@@ -265,12 +279,19 @@
       "task_id": "arc-bench-web--bookstack",
       "replication": 2,
       "sample_number": 2,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T07:19:15.273443+00:00",
       "run_id": "0b59a11182c8",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/0b59a11182c8",
-      "started_requested_at": "2026-12-01T07:19:16.222304+00:00"
+      "started_requested_at": "2026-12-01T07:19:16.222304+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 29,
+      "failed_count": 6,
+      "finished_at": "2026-12-01T08:12:04.861414",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "keep-r2",
@@ -297,12 +318,19 @@
       "task_id": "arc-bench-web--prestashop",
       "replication": 2,
       "sample_number": 2,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T07:37:24.903716+00:00",
       "run_id": "e47b376b406b",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/e47b376b406b",
-      "started_requested_at": "2026-12-01T07:37:26.281171+00:00"
+      "started_requested_at": "2026-12-01T07:37:26.281171+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 26,
+      "failed_count": 60,
+      "finished_at": "2026-12-01T08:36:24.548180",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "stackoverflow-r2",
@@ -310,12 +338,19 @@
       "task_id": "arc-bench-web--stackoverflow",
       "replication": 2,
       "sample_number": 2,
-      "status": "started",
+      "status": "completed",
       "write_stage": "done",
       "intent_at": "2026-12-01T07:37:26.307556+00:00",
       "run_id": "27b8f568b472",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/27b8f568b472",
-      "started_requested_at": "2026-12-01T07:37:26.814015+00:00"
+      "started_requested_at": "2026-12-01T07:37:26.814015+00:00",
+      "terminal_status": "PASSED",
+      "passed_count": 63,
+      "failed_count": 3,
+      "finished_at": "2026-12-01T08:36:43.104513",
+      "analysis_status": "analyzed",
+      "classification": "formal_sample",
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "github-r2",
@@ -323,7 +358,12 @@
       "task_id": "arc-bench-web--github",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:16:00.149995+00:00",
+      "run_id": "e9b478368fcf",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/e9b478368fcf",
+      "started_requested_at": "2026-12-01T09:16:03.436697+00:00"
     },
     {
       "job_id": "sheet-r2",
@@ -331,7 +371,12 @@
       "task_id": "arc-bench-web--sheet",
       "replication": 2,
       "sample_number": 2,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:16:03.459196+00:00",
+      "run_id": "5574c93fa557",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/5574c93fa557",
+      "started_requested_at": "2026-12-01T09:16:03.951013+00:00"
     },
     {
       "job_id": "ctrip-r5",
@@ -339,7 +384,18 @@
       "task_id": "arc-bench-web--ctrip",
       "replication": 3,
       "sample_number": 5,
-      "status": "pending"
+      "status": "completed",
+      "write_stage": "reconciled_terminal_failure",
+      "intent_at": "2026-12-01T09:16:03.971411+00:00",
+      "run_id": "244c9ca9741b",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/244c9ca9741b",
+      "error_type": "ArcBenchApiError",
+      "terminal_status": "FAILED",
+      "classification": "infrastructure_failure",
+      "analysis_status": "analyzed",
+      "failure_reason": "You can have at most 6 active runs, including queued runs. Wait for a run to finish or cancel one before starting another.",
+      "replacement_created": false,
+      "analysis_report": "docs/analysis/2026-12-01-第二轮复测分类与成本对照.md"
     },
     {
       "job_id": "12306-r3",
@@ -347,7 +403,12 @@
       "task_id": "arc-bench-web--12306",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:34:04.143618+00:00",
+      "run_id": "7834de15f65b",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/7834de15f65b",
+      "started_requested_at": "2026-12-01T09:34:05.901846+00:00"
     },
     {
       "job_id": "bookstack-r3",
@@ -355,7 +416,12 @@
       "task_id": "arc-bench-web--bookstack",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:35:55.211032+00:00",
+      "run_id": "015d17d65125",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/015d17d65125",
+      "started_requested_at": "2026-12-01T09:35:57.413075+00:00"
     },
     {
       "job_id": "keep-r3",
@@ -363,7 +429,12 @@
       "task_id": "arc-bench-web--keep",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:38:39.599248+00:00",
+      "run_id": "992a76225ba4",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/992a76225ba4",
+      "started_requested_at": "2026-12-01T09:38:44.690117+00:00"
     },
     {
       "job_id": "prestashop-r3",
@@ -371,7 +442,12 @@
       "task_id": "arc-bench-web--prestashop",
       "replication": 3,
       "sample_number": 3,
-      "status": "pending"
+      "status": "started",
+      "write_stage": "done",
+      "intent_at": "2026-12-01T09:39:17.248527+00:00",
+      "run_id": "d229a637e8d1",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/runs/d229a637e8d1",
+      "started_requested_at": "2026-12-01T09:39:18.746338+00:00"
     },
     {
       "job_id": "stackoverflow-r3",
@@ -412,10 +488,38 @@
     {
       "run_id": "24fd559ef29e",
       "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/24fd559ef29e",
-      "status": "started",
+      "status": "completed",
       "capacity_only": true,
       "origin": "External account run discovered while reconciling explicit six-active-run rejection; not created by this batch; no score pooling",
       "discovered_at": "2026-12-01T07:28:48.080628+00:00"
+    },
+    {
+      "run_id": "37801d5d0d0c",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/37801d5d0d0c",
+      "status": "completed",
+      "capacity_only": true,
+      "origin": "External account run discovered during explicit six-active-run start rejection reconciliation; not created by batch, no score pooling"
+    },
+    {
+      "run_id": "617d5429476e",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/617d5429476e",
+      "status": "completed",
+      "capacity_only": true,
+      "origin": "External account run discovered during explicit six-active-run start rejection reconciliation; not created by batch, no score pooling"
+    },
+    {
+      "run_id": "164bef63e6b0",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/164bef63e6b0",
+      "status": "completed",
+      "capacity_only": true,
+      "origin": "External account run discovered during explicit six-active-run start rejection reconciliation; not created by batch, no score pooling"
+    },
+    {
+      "run_id": "8da5b2fded4a",
+      "out": "/Users/fanghaotian/Downloads/mini_swe_arcbench_adapter/results/c78ab2a-variance-20261201/capacity-only/8da5b2fded4a",
+      "status": "completed",
+      "capacity_only": true,
+      "origin": "External account run discovered during explicit six-active-run start rejection reconciliation; not created by batch, no score pooling"
     }
   ],
   "prior_ctrip_samples": [

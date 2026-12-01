@@ -1,0 +1,230 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Observed failure symptoms and paired outcomes; no intervention performed",
+  "sample_reports": {
+    "b21fe3241b71": "results/c78ab2a-variance-20261201/diagnostic-batch/stackoverflow/b21fe3241b71/report.json",
+    "27b8f568b472": "results/c78ab2a-variance-20261201/diagnostic-batch/stackoverflow/27b8f568b472/report.json"
+  },
+  "cases_total": 66,
+  "modules": {
+    "REQ-1": {
+      "total": 3,
+      "passed": {
+        "b21fe3241b71": 0,
+        "27b8f568b472": 3
+      },
+      "stability": {
+        "variable": 3
+      }
+    },
+    "REQ-2": {
+      "total": 13,
+      "passed": {
+        "b21fe3241b71": 10,
+        "27b8f568b472": 10
+      },
+      "stability": {
+        "variable": 2,
+        "always_pass": 9,
+        "always_nonpass": 2
+      }
+    },
+    "REQ-3": {
+      "total": 12,
+      "passed": {
+        "b21fe3241b71": 0,
+        "27b8f568b472": 9
+      },
+      "stability": {
+        "variable": 9,
+        "always_nonpass": 3
+      }
+    },
+    "REQ-4": {
+      "total": 13,
+      "passed": {
+        "b21fe3241b71": 0,
+        "27b8f568b472": 12
+      },
+      "stability": {
+        "variable": 12,
+        "always_nonpass": 1
+      }
+    },
+    "REQ-5": {
+      "total": 10,
+      "passed": {
+        "b21fe3241b71": 0,
+        "27b8f568b472": 5
+      },
+      "stability": {
+        "variable": 5,
+        "always_nonpass": 5
+      }
+    },
+    "REQ-6": {
+      "total": 8,
+      "passed": {
+        "b21fe3241b71": 2,
+        "27b8f568b472": 3
+      },
+      "stability": {
+        "always_nonpass": 5,
+        "always_pass": 2,
+        "variable": 1
+      }
+    },
+    "REQ-7": {
+      "total": 7,
+      "passed": {
+        "b21fe3241b71": 1,
+        "27b8f568b472": 2
+      },
+      "stability": {
+        "always_nonpass": 4,
+        "variable": 3
+      }
+    }
+  },
+  "stability": {
+    "variable": 35,
+    "always_pass": 11,
+    "always_nonpass": 20
+  },
+  "failure_symptoms": {
+    "b21fe3241b71": {
+      "other_wait": 49,
+      "account_entry_locator": 1,
+      "heading_locator": 3
+    },
+    "27b8f568b472": {
+      "ambiguous_locator": 2,
+      "heading_locator": 10,
+      "other_failure": 1,
+      "value_assertion": 1,
+      "other_wait": 6,
+      "predicate_assertion": 2
+    }
+  },
+  "pairs": {
+    "b21fe3241b71->27b8f568b472": {
+      "both_nonpass": 20,
+      "gain": 33,
+      "both_pass": 11,
+      "loss": 2
+    }
+  },
+  "report_sha256": {
+    "b21fe3241b71": "dc573b9f54cb470a66a7b345723bf78afd97538aa5bdb266067a1c63df9feb57",
+    "27b8f568b472": "68906dfbde6a52c27774a999d52afcf1dc6334b14c6404d9f9ff3b63c5473b5d"
+  },
+  "formal_vs_diagnostic": {
+    "b21fe3241b71": {
+      "formal": 51,
+      "diagnostic": 13
+    },
+    "27b8f568b472": {
+      "formal": 63,
+      "diagnostic": 44
+    }
+  },
+  "first_failure_clusters": {
+    "b21fe3241b71": {
+      "Edit_profile_entry": 46,
+      "Locator: getByRole('region', { name: 'Log in', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Log in', { exact: true }))).or(locator(':is(section,article,form,field": 1,
+      "Locator:  getByRole('region', { name: 'Public profile', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Public profile', { exact: true }))).or(locator(':is(section,a": 1,
+      "- waiting for getByLabel('Website link', { exact: true }).or(getByPlaceholder('Website link', { exact: true })).or(getByRole('textbox', { name: 'Website link', exact: true })).or(getByRole('searchbox', { name: 'Website link', exact: true })": 1,
+      "Locator: getByRole('button', { name: 'Bold', exact: true }).or(getByRole('link', { name: 'Bold', exact: true })).filter({ visible: true })": 1,
+      "Locator:  getByRole('region', { name: 'Tags', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Tags', { exact: true }))).or(locator(':is(section,article,form,fieldset": 1,
+      "Locator:  getByRole('region', { name: 'Filter panel', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Filter panel', { exact: true }))).or(locator(':is(section,artic": 1,
+      "- waiting for getByRole('button', { name: 'Badges', exact: true }).or(getByRole('link', { name: 'Badges', exact: true })).filter({ visible: true })": 1
+    },
+    "27b8f568b472": {
+      "Locator: getByRole('region', { name: 'Badges', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Badges', { exact: true }))).or(locator(':is(section,article,form,field": 2,
+      "Locator:  getByRole('region', { name: 'Public profile', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Public profile', { exact: true }))).or(locator(':is(section,a": 1,
+      "- waiting for getByLabel('Website link', { exact: true }).or(getByPlaceholder('Website link', { exact: true })).or(getByRole('textbox', { name: 'Website link', exact: true })).or(getByRole('searchbox', { name: 'Website link', exact: true })": 1,
+      "Locator:  getByRole('region', { name: 'Question post', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Question post', { exact: true }))).or(locator(':is(section,art": 3,
+      "Error: expect(received).toMatch(expected)": 1,
+      "- waiting for getByRole('region', { name: 'Question post', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Question post', { exact: true }))).or(locator(':is(section": 3,
+      "- waiting for getByRole('region', { name: 'Answers', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Answers', { exact: true }))).or(locator(':is(section,article,for": 1,
+      "Locator:  getByRole('region', { name: 'Answers', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Answers', { exact: true }))).or(locator(':is(section,article,form,fi": 1,
+      "Locator:  getByRole('region', { name: 'Tags', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Tags', { exact: true }))).or(locator(':is(section,article,form,fieldset": 1,
+      "Locator: getByRole('status', { name: 'Asked', exact: true }).or(locator('output,span,dd,time').and(getByLabel('Asked', { exact: true }))).or(locator('span,p,dd,time').filter({ hasText: /^Asked\\s*:?\\s*(?:\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}(?::\\": 1,
+      "Error: expect(received).toBe(expected) // Object.is equality": 1,
+      "Locator:  getByRole('region', { name: 'Filter panel', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Filter panel', { exact: true }))).or(locator(':is(section,artic": 2,
+      "Locator: getByRole('region', { name: 'Reputation history', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Reputation history', { exact: true }))).or(locator(':is(se": 1,
+      "Error: Badge record observation: {\"roots\":1,\"records\":0,\"counters\":0,\"number\":null}": 1,
+      "Locator:  getByRole('region', { name: 'Activity content', exact: true }).or(locator('section, article, form, fieldset, aside, nav, li[aria-label], div[aria-label]').and(getByLabel('Activity content', { exact: true }))).or(locator(':is(secti": 1,
+      "Locator:  locator('li,article,[role=\"listitem\"]').filter({ has: getByRole('button', { name: 'An owned activity question b85087427376b88e0568-0-27b285b559', exact: true }).or(getByRole('link', { name: 'An owned activity question b85087427376": 1
+    }
+  },
+  "evidence_limit": "Diagnostic replay only. Counts matching formal results do not prove identical per-case official outcomes; differing counts forbid official per-case attribution. Full first errors remain in hashed local reports.",
+  "cases": [
+    {"title": "REQ-1.1: Show the anonymous homepage", "module": "REQ-1", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-1.1.spec.ts", "error_sha256": "50bc3cbf43fe8b8b6beb4f1e86ca641d54e4dcb110dd2d66f07766c808b039e2"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-1.2: Open major community sections", "module": "REQ-1", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-1.2.spec.ts", "error_sha256": "ee97696b344c34a502b178a5ba58473c7dadd49675ac3ac8a186eed18bfc35cf"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-1.3: Read without an account", "module": "REQ-1", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-1.3.spec.ts", "error_sha256": "043fab1706f6af0d727ab49e93787c13abe9e148e2c1c0bcde11aee42ea82f83"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Reject empty credentials", "module": "REQ-2", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "account_entry_locator", "file": "REQ-2.1.spec.ts", "error_sha256": "2a94776a6dc8e2a922f83507cbc9c7905bfce424556be538f8b9e3b3142f3f0c"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Reject malformed email", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Reject unknown account", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Reject wrong password", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Sign in and retain session", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Toggle password visibility", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Register and automatically sign in", "module": "REQ-2", "stability": "variable", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "unexpected", "symptom": "ambiguous_locator", "file": "REQ-2.2.spec.ts", "error_sha256": "2266a3383fc7ef665b25235c8e1cba71d5544dec12f3f760c02cf423b35418ea"}}},
+    {"title": "REQ-2.2: Reject duplicate email", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Reject weak password", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.3: View personal summary", "module": "REQ-2", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.3.spec.ts", "error_sha256": "170c0b17087ca1fcaab519d81919c962a22f908d74a9af40ea56d093b61982f2"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.3.spec.ts", "error_sha256": "2075f1765d967b1f180fd432bd0baee3c13cccd985582cca2b36723206269053"}}},
+    {"title": "REQ-2.4: Save and reopen public identity", "module": "REQ-2", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.4.spec.ts", "error_sha256": "b9ce5351cb32777a9ff63ea68bd14aa62c1f788ec9dccced57d1fcf269ce54ef"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-2.4.spec.ts", "error_sha256": "de29ded1bc2c37d7c13e4af884adab8d88e56096c6bd0b09398084ba153a5866"}}},
+    {"title": "REQ-2.5: Move between login and registration", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.6: Log in with UI-created credentials", "module": "REQ-2", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-2.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.10: Prevent non-owner question deletion", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.10.spec.ts", "error_sha256": "aeab8b9c174874e8e81c00e00fdff8c54c927635c9d92a21f776eb161ddd07c6"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.10.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1: Open public Questions listing", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.1.spec.ts", "error_sha256": "bb19f061c47c63ccebed135de380b0caa3ea93e580d5e3e48fed07a2bb2e401b"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Read a published question", "module": "REQ-3", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.2.spec.ts", "error_sha256": "93e094e335506d3c711d4eec1dd5a825c2022cc704462797beee4eea908bef80"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-3.2.spec.ts", "error_sha256": "b56d6654bb1eb36265535ddcba6af9d1a84b21fdcfaf95adcb9540d6717acf10"}}},
+    {"title": "REQ-3.3: Publish with preview and tags", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.3.spec.ts", "error_sha256": "5e9e33e46d725270917f5704916825e7a07e24c9152c1c02c84d3de8185d9b9d"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Reject missing required fields", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.3.spec.ts", "error_sha256": "7b0f650fd6fe68e183bbdaa1501424fd6cb5faf5b833aba3815af1c8530e066b"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3: Validate title and body minimum lengths", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.3.spec.ts", "error_sha256": "e200fb492a82b2d1fb3215358b0d93d2883790e41a0d466116414f509263a551"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.4: Save revision and summary", "module": "REQ-3", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.4.spec.ts", "error_sha256": "64bdf868535ec9455803076854257e7545e0819174be49d829d47ea402c1ae3e"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_failure", "file": "REQ-3.4.spec.ts", "error_sha256": "9f5093406974b789510c235e63069135e7fdc3f21fed65887fa8a82fe71f4e6f"}}},
+    {"title": "REQ-3.5: Confirm own question deletion", "module": "REQ-3", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.5.spec.ts", "error_sha256": "ca57a1ab1eaf21eb18c937d1f302e49a9cb284da43a5e8a181f3d8821686d35e"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-3.5.spec.ts", "error_sha256": "6c78fe3933fb85532c202d2b3a109e1afd65c2f475e0cb29ce38ac144f6b77d3"}}},
+    {"title": "REQ-3.6: Apply and remove question upvote", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.6.spec.ts", "error_sha256": "0d069847b27277f93c74844e139b0d5859554b4c2be220e9b5b5eca44411d88f"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.7: Apply question downvote", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.7.spec.ts", "error_sha256": "fe76f4f7c5eefdc4e8ef964b6ad7bb7a9244ce051babef116e7549e8846c1482"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.8: Follow an owned question to its detail", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.8.spec.ts", "error_sha256": "2e026c26e62d9099556627f3f781e16d97d49348717356cdd6c8a855704a5935"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.9: Read saved revision as another user", "module": "REQ-3", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.9.spec.ts", "error_sha256": "2fd07e73c6a70c143e4dedfd08ebca554bacbeee6611633797fb877da157e09f"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-3.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.10: Keep the accepted solution protected", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.10.spec.ts", "error_sha256": "216f063a1926923042074ed65bd63dac33047e1034c8a0fc14ae7aa1d4b4a0f5"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.10.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Publish and discover own answer", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.1.spec.ts", "error_sha256": "d6820da1d071570d5b6495ff1696ab50e0b0133f08905d957b2b4825ba4da7e6"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.2: Apply and remove answer upvote", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.2.spec.ts", "error_sha256": "af5f69d56bdfa3abefeb983a1e649e11b9053aaa737d5793ab2dae9e9553cba9"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.3: Accept and replace definitive solution", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.3.spec.ts", "error_sha256": "2d361b28b526684ccd784c3570e3c27cdd8aeac5abc89ce85f6d0878dea784eb"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.3: Prevent non-owner acceptance", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.3.spec.ts", "error_sha256": "c951e88a9cfd15a0402eaeccc0831aa69fd095ec4f425f89e49ff4cd4ee472c8"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.4: Select highest-score ordering", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.4.spec.ts", "error_sha256": "877abed1028c583d5a9c7f72699244b519e9f558c644cb0d7f41792c95d978cb"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.5: Cancel answer edit", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.5.spec.ts", "error_sha256": "147f1dc957a617418bd4ac86d3454cca69e43bcbf695d68dcad70a14caf47b17"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.5: Record same-body answer revision", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.5.spec.ts", "error_sha256": "fe55a9d97a3dc21f144ff60c7a094f498cbff48fb6e9f80935e9c17ef1f8d93e"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.5: Reject empty answer edit", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.5.spec.ts", "error_sha256": "01c3903acc51e23ec269a6a124d7fce61b971a0f3b4e0ef94b351d927e41dab6"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.6: Delete answer and reverse vote reputation", "module": "REQ-4", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.6.spec.ts", "error_sha256": "c1d54f8fad8c66d83557e4f2d199be79ce13f6f0b954f80a8f940df2dd464d8b"}, "27b8f568b472": {"status": "unexpected", "symptom": "value_assertion", "file": "REQ-4.6.spec.ts", "error_sha256": "35fa803cfca7ae7f6d1b72cc4ae517162ba9dacf4c01a90c9392009e3b43c6cc"}}},
+    {"title": "REQ-4.7: Switch to latest-modified answers", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.7.spec.ts", "error_sha256": "38dda3b3e33f3c816950979b31f27facc3876f7206d8fb4c1976005dafe5ffa8"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.8: Publish an actual answer correction", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.8.spec.ts", "error_sha256": "e862a2286e9c5e1287b501c4e42bbceeea5343b5f36e7950834b6ed0d9cf34e7"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.9: Prevent non-owner answer deletion", "module": "REQ-4", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-4.9.spec.ts", "error_sha256": "b24814f56cb0fe990471d83378e6e792de0949926682face952bb0e98137b4f5"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-4.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.10: Preserve question and answer thread boundaries", "module": "REQ-5", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.10.spec.ts", "error_sha256": "f71cb8a033b4c944984d3c8760cc0eb93c29746ddac613a9fe99c2f0a9b91354"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-5.10.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1: Open a question comment thread", "module": "REQ-5", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.1.spec.ts", "error_sha256": "d311a046bfcc9e0943dbd4e0d93227acbb18535700e12dc3569db80257d5a051"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2: Publish a question comment", "module": "REQ-5", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.2.spec.ts", "error_sha256": "812bbf43f8285d1f8cd5998b4e5795a15731250756a2098f688c76abc70d2df0"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-5.2.spec.ts", "error_sha256": "2b8b1f4f93db4c8a4ea0d9fcd64d43013c9b137bba7496574858c4eaf82fa39d"}}},
+    {"title": "REQ-5.3: Reveal the complete comment thread", "module": "REQ-5", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.spec.ts", "error_sha256": "0adf5b25bfe1167b183069fd8337c1da541bfbac6f7caf3527452064e38a148f"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-5.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.4: Save comment within five minutes", "module": "REQ-5", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.spec.ts", "error_sha256": "23b9d296bad77af8397672f82a3e8678d94213ebe36ac6c65f7776e171be4640"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-5.4.spec.ts", "error_sha256": "9d191425cdefc6bd0f57f06b53b1fc04c817c739fce99d7e8782d706f147acc7"}}},
+    {"title": "REQ-5.5: Remove comment without confirmation", "module": "REQ-5", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.5.spec.ts", "error_sha256": "46b49e58074c36ee3ee6e9bdbba590bfa5dfaf10e00092696f0e6bae395b5b94"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-5.5.spec.ts", "error_sha256": "ab7f562fa5f3b411a84efd70d38d646208477f458db22c8fe7279d441f64d0d3"}}},
+    {"title": "REQ-5.6: Apply and remove a helpful-comment vote", "module": "REQ-5", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.6.spec.ts", "error_sha256": "8e55ad58da2f016f8c696adb18a11b0f4129535e0c6cf359071dc7342e0bae7d"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-5.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7: Publish in the answer thread", "module": "REQ-5", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.7.spec.ts", "error_sha256": "359fd1dc860dc65d85f8cc5eb0b92785c9ff82e072fd7f48e8b40a25a5efdccf"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.7.spec.ts", "error_sha256": "f54bbf69fe65c13c7aaf2eca74771386b7c84b7f06cbd232ec8a3c3dc489baf8"}}},
+    {"title": "REQ-5.8: Attach a nested reply to its parent", "module": "REQ-5", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.8.spec.ts", "error_sha256": "0e3ee58c0bb1233619b3c08c21350d145d63040a141ceb22cf538205036839c7"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-5.8.spec.ts", "error_sha256": "febe03fa38d685d165bb69330f2dcf4e2f0a70cb4cfbde275cae0fc65bfe553e"}}},
+    {"title": "REQ-5.9: Refuse another user comment maintenance", "module": "REQ-5", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.9.spec.ts", "error_sha256": "5eaad02bf88df019f12352c3ef12af590ffb599919efe78738f0d6d846fa4d7f"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-5.9.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.1: Browse popular tags and python questions", "module": "REQ-6", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-6.1.spec.ts", "error_sha256": "f8051f3a24f0be2d21689a49fb746d7d8879670619b76e908c81c2bf3d936e00"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-6.1.spec.ts", "error_sha256": "bcb986e5e27f3a307bf7b389b74f4d055fa9e06c1479347e4f3a30ab48b19127"}}},
+    {"title": "REQ-6.2: Toggle python watch preference", "module": "REQ-6", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-6.2.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-6.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.3: Suggest and search react state", "module": "REQ-6", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.3.spec.ts", "error_sha256": "d65dbc11e8974b33088849fd6e20ea3e2473f3a2557a13c2e7f5206686fefb23"}, "27b8f568b472": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-6.3.spec.ts", "error_sha256": "2376f1529b515fde90e2d119248fa39c69a5643083ab75ef4cce6c2cd97f26d8"}}},
+    {"title": "REQ-6.4: Switch newest and active ordering", "module": "REQ-6", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.4.spec.ts", "error_sha256": "5bc19af95adeed2da747740e7ebfbb039cfb17eafad96bde513828bfb7ca7468"}, "27b8f568b472": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.4.spec.ts", "error_sha256": "7ffd1e1949f32d7d55abf612c0c64907d760d93700fbd717a561e61ca9f13a91"}}},
+    {"title": "REQ-6.5: Save and reapply python unanswered criteria", "module": "REQ-6", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.5.spec.ts", "error_sha256": "11ae2d3d771e936c9db39d2b7e3dca50325f29df8bf3b2f68cb655314b20794d"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.5.spec.ts", "error_sha256": "421366eb5deb1401982e7cbff844682ba9d560973883ce072c7270ea03ea01f9"}}},
+    {"title": "REQ-6.6: Follow a python question from tag discovery", "module": "REQ-6", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.6.spec.ts", "error_sha256": "6d0cea5abdc6010cb56bcdc197d865642823f8fab81950c7bf6f82e43f44495b"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-6.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.7: Isolate custom filters between accounts", "module": "REQ-6", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.7.spec.ts", "error_sha256": "6e86018b8cc8bdc20b7d5727f1c196dca47765d9da7a0915fd86541c5fa3f66f"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.7.spec.ts", "error_sha256": "d4437b426a29c3895be9be6fce962cdd5a713d517e517ccae06e11835cf7f2ec"}}},
+    {"title": "REQ-6.8: Isolate tag watch preferences", "module": "REQ-6", "stability": "always_pass", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-6.8.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-6.8.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-7.1: Inspect reputation contributions", "module": "REQ-7", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.1.spec.ts", "error_sha256": "f784b7e09eca7276353bd233f5c5d9e593b99b918ec36e5e0bcee37a9ec9c267"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.1.spec.ts", "error_sha256": "b47520c398de8eba642a01ab7a1a0287e7a3a03a5c75791321c3e46722621f8c"}}},
+    {"title": "REQ-7.2: Display earned Teacher achievement", "module": "REQ-7", "stability": "variable", "observations": {"b21fe3241b71": {"status": "expected", "symptom": null, "file": "REQ-7.2.spec.ts", "error_sha256": null}, "27b8f568b472": {"status": "unexpected", "symptom": "ambiguous_locator", "file": "REQ-7.2.spec.ts", "error_sha256": "d3291bf53bf92a72750110b3769b22aed4a5b5d86f73c61fb08738dc3f18e5ae"}}},
+    {"title": "REQ-7.3: Read categorized badges", "module": "REQ-7", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.3.spec.ts", "error_sha256": "deb889d4dbb7479f5f15a92725f576f67c41789a9085b3840634e4220b482c40"}, "27b8f568b472": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-7.3.spec.ts", "error_sha256": "756cc1487d4877f752edf8db00bd4e2e5b3d9b3e813e5d0970fd0ce2066004e5"}}},
+    {"title": "REQ-7.4: Navigate answers and questions activity", "module": "REQ-7", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "c70b2dfdab5ebf5cee8ce9487a18cf65644e370b5ed8829734de9b57b5ffefa3"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "465192f0c32f25cdaf02e4cf609255eb34d373bd82a74fdbca2241dc3b31a7d1"}}},
+    {"title": "REQ-7.4: Protect private voting history", "module": "REQ-7", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "af7f97f1bba83c5cadbb729b9e42a388200f9f1b30b16dc13007a6a33412d86e"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-7.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-7.4: Read responses and private votes", "module": "REQ-7", "stability": "always_nonpass", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "980c1e6e4fc1fc8607ce88138a595f52d9ad33b74636a661549cbeed7d7a70d8"}, "27b8f568b472": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "5e582a28d0ac6541c467e5fd10e0230112d6f9435e3bf5e47e7bd73d7117ba3f"}}},
+    {"title": "REQ-7.5: Follow an activity answer to its parent", "module": "REQ-7", "stability": "variable", "observations": {"b21fe3241b71": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.spec.ts", "error_sha256": "bcf9f827b51cff693ddd8a80af49c6edff33dc72c9fc3bf250a0602ccf735108"}, "27b8f568b472": {"status": "expected", "symptom": null, "file": "REQ-7.5.spec.ts", "error_sha256": null}}}
+  ]
+}

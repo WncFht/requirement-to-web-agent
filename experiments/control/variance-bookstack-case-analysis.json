@@ -1,0 +1,185 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Observed failure symptoms and paired outcomes; no intervention performed",
+  "sample_reports": {
+    "5c6af1f40b48": "results/c78ab2a-variance-20261201/diagnostic-batch/bookstack/5c6af1f40b48/report.json",
+    "0b59a11182c8": "results/c78ab2a-variance-20261201/diagnostic-batch/bookstack/0b59a11182c8/report.json"
+  },
+  "cases_total": 35,
+  "modules": {
+    "REQ-1": {
+      "total": 2,
+      "passed": {
+        "5c6af1f40b48": 2,
+        "0b59a11182c8": 2
+      },
+      "stability": {
+        "always_pass": 2
+      }
+    },
+    "REQ-2": {
+      "total": 2,
+      "passed": {
+        "5c6af1f40b48": 1,
+        "0b59a11182c8": 1
+      },
+      "stability": {
+        "always_pass": 1,
+        "always_nonpass": 1
+      }
+    },
+    "REQ-3": {
+      "total": 1,
+      "passed": {
+        "5c6af1f40b48": 0,
+        "0b59a11182c8": 0
+      },
+      "stability": {
+        "always_nonpass": 1
+      }
+    },
+    "REQ-4": {
+      "total": 8,
+      "passed": {
+        "5c6af1f40b48": 0,
+        "0b59a11182c8": 0
+      },
+      "stability": {
+        "always_nonpass": 8
+      }
+    },
+    "REQ-5": {
+      "total": 10,
+      "passed": {
+        "5c6af1f40b48": 8,
+        "0b59a11182c8": 8
+      },
+      "stability": {
+        "always_pass": 8,
+        "always_nonpass": 2
+      }
+    },
+    "REQ-6": {
+      "total": 6,
+      "passed": {
+        "5c6af1f40b48": 4,
+        "0b59a11182c8": 3
+      },
+      "stability": {
+        "always_pass": 3,
+        "always_nonpass": 2,
+        "variable": 1
+      }
+    },
+    "REQ-7": {
+      "total": 2,
+      "passed": {
+        "5c6af1f40b48": 0,
+        "0b59a11182c8": 0
+      },
+      "stability": {
+        "always_nonpass": 2
+      }
+    },
+    "REQ-8": {
+      "total": 3,
+      "passed": {
+        "5c6af1f40b48": 0,
+        "0b59a11182c8": 0
+      },
+      "stability": {
+        "always_nonpass": 3
+      }
+    },
+    "REQ-9": {
+      "total": 1,
+      "passed": {
+        "5c6af1f40b48": 1,
+        "0b59a11182c8": 1
+      },
+      "stability": {
+        "always_pass": 1
+      }
+    }
+  },
+  "stability": {
+    "always_pass": 15,
+    "always_nonpass": 19,
+    "variable": 1
+  },
+  "failure_symptoms": {
+    "5c6af1f40b48": {
+      "predicate_assertion": 19
+    },
+    "0b59a11182c8": {
+      "predicate_assertion": 20
+    }
+  },
+  "pairs": {
+    "5c6af1f40b48->0b59a11182c8": {
+      "both_pass": 15,
+      "both_nonpass": 19,
+      "loss": 1
+    }
+  },
+  "report_sha256": {
+    "5c6af1f40b48": "a0ec00fe11f09ca37ad245fceb4fc5ac329d8135fcae14b52fc309b046560a71",
+    "0b59a11182c8": "d0c02aff6f1b850bfa595fed443770541a963e65de5dae095da3db7fd68f9749"
+  },
+  "formal_vs_diagnostic": {
+    "5c6af1f40b48": {
+      "formal": 29,
+      "diagnostic": 16
+    },
+    "0b59a11182c8": {
+      "formal": 29,
+      "diagnostic": 15
+    }
+  },
+  "first_failure_clusters": {
+    "5c6af1f40b48": {
+      "Error: expect(received).toBe(expected) // Object.is equality": 19
+    },
+    "0b59a11182c8": {
+      "Error: expect(received).toBe(expected) // Object.is equality": 20
+    }
+  },
+  "evidence_limit": "Diagnostic replay only. Counts matching formal results do not prove identical per-case official outcomes; differing counts forbid official per-case attribution. Full first errors remain in hashed local reports.",
+  "cases": [
+    {"title": "REQ-1.1: Show logged-out navigation", "module": "REQ-1", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-1.2: Return from shelves", "module": "REQ-1", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-1.2.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1: Show login form", "module": "REQ-2", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2: Log in with remember me", "module": "REQ-2", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-2.2.spec.ts", "error_sha256": "4f13f1dec1d3b4cc3659771eb4e0e02f4124f1d2f599ad27cda59033b4ece08b"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-2.2.spec.ts", "error_sha256": "423f5201154737cf972ed6cd5b8c1abc8c0833c9ec406f1f26f1772609c3fc07"}}},
+    {"title": "REQ-3.1: Show personal dashboard regions", "module": "REQ-3", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-3.1.spec.ts", "error_sha256": "12511c53292737ec7d7575113d588eddd6fcb7cd401d5fe82b336dec5b251d7f"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-3.1.spec.ts", "error_sha256": "4ebd5e5ae6860fa64e703961af002a84cce55e058b19560e4618779b6993b8c2"}}},
+    {"title": "REQ-4.1: Show a uniquely identified item", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.1.spec.ts", "error_sha256": "f69c7a7def6475b5ae0b3a63a0a6a3defeea7a24de99c157a263d5e267bf3995"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.1.spec.ts", "error_sha256": "216f6ad47b98e90e5a43f048c765ffe6f0582de18812fc3bd8cab78ad5b4d0ca"}}},
+    {"title": "REQ-4.2: Open from global list", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.2.spec.ts", "error_sha256": "8302dd8555b8d873ee658b1b92643809724d33d421fe3692784b0c2628e06c1d"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.2.spec.ts", "error_sha256": "05765f1e426bb00db1f9423b620674d203b2b7110a0e2926ffa8fd7456df4dd3"}}},
+    {"title": "REQ-4.3: Cancel new shelf", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.3.spec.ts", "error_sha256": "cd26f1c888d05731692eff26c579cd86e68a5a77d6e2fb7a75238454b8e5c00d"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.3.spec.ts", "error_sha256": "b62a57db8a12f7b7dfd2adedaa8280ae5843010629ec006d28d6970af828dc93"}}},
+    {"title": "REQ-4.3: Save a new shelf", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.3.spec.ts", "error_sha256": "d3265d734fe1feacb4db7b5e7c3e5cfea84f674d9f3181b69cf0a3ec7cbef624"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.3.spec.ts", "error_sha256": "13896e11ee02c329b4a3f890807c972d2e27411d05e4e95e9665f385f3bf3ff1"}}},
+    {"title": "REQ-4.4: Cancel deletion", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.4.spec.ts", "error_sha256": "fb5f75f97a3247b07ac92b49355b9b6431fa7ddfc1e19183d84c78cc2ff83960"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.4.spec.ts", "error_sha256": "14f66672762dffefceef52e856a4224f4ebfe99f42ca2b81567b9636d847582d"}}},
+    {"title": "REQ-4.4: Confirm deletion", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.4.spec.ts", "error_sha256": "f6ba47b29e1a6bf032f2d83b8860a8f3a65e88dff560370c1218612951ee2515"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.4.spec.ts", "error_sha256": "4bf6429bc1791199db35c76161d5e146408e76aa8c19f07024cb4ecd2f1181dd"}}},
+    {"title": "REQ-4.5: Cancel metadata changes", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.5.spec.ts", "error_sha256": "677ff7cb253b8b1a628a82af045106d4fd4eb1a0736a3d622cc05b7c99ec7768"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.5.spec.ts", "error_sha256": "42a4343fc48a85db222e8041db79068c5f8dd6acd53d003af8a9fe2b8046a27b"}}},
+    {"title": "REQ-4.5: Save metadata changes", "module": "REQ-4", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.5.spec.ts", "error_sha256": "a0d802594b3f76cff0d7b816fb0211a2cfe2e025c508fb9102e99ece739094d6"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-4.5.spec.ts", "error_sha256": "b9ea5461ee82ebd78f5f29e20a3517e3e765447d79b9e91d7dea8414156b004b"}}},
+    {"title": "REQ-5.1: Show a uniquely identified item", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2: Open from containing shelf", "module": "REQ-5", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-5.2.spec.ts", "error_sha256": "a24779e46e654abe4e0e980a28ba9358683f3b21e60c5be3d0486bfb3dbad0e8"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-5.2.spec.ts", "error_sha256": "dc3d45b0e74fd355a31507b803006e4f1dd4044e080a0b5895f5f388d850702f"}}},
+    {"title": "REQ-5.2: Open from global list", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.3: Cancel new book", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.3.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.3: Save a new book", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.3.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.4: Cancel metadata changes", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.4.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.4: Save metadata changes", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.4.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.5: Cancel deletion", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.5.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.5: Confirm deletion", "module": "REQ-5", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-5.5.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-5.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.6: Save a book with shelf association", "module": "REQ-5", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-5.6.spec.ts", "error_sha256": "d1479f794a30d5c8334f37265337e86a06a076eca1e2d405a048b4c1ee2dafce"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-5.6.spec.ts", "error_sha256": "4bfafecf8ea42a6461d870e4dfd20c485e34042262afc31b72577693f2a1ceeb"}}},
+    {"title": "REQ-6.1: Publish a page", "module": "REQ-6", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-6.1.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-6.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.1: Save an owned recent draft", "module": "REQ-6", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.1.spec.ts", "error_sha256": "f3efd55e3c6dbe5ff2aec9fea172905bea82457557743b111021994a1fcc0776"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.1.spec.ts", "error_sha256": "8ab3953a247755beb810f43f227383fe3e699854d8821ff89daabd900d776b2f"}}},
+    {"title": "REQ-6.2: Confirm draft deletion", "module": "REQ-6", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.2.spec.ts", "error_sha256": "d93c7c69df9d6fcd83667095075bc83ecff6726f897c6429aee359915f4991ed"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.2.spec.ts", "error_sha256": "ba95f737acd157715e056ae9be4d909b148957c7fd9dfebeae99c394580228f5"}}},
+    {"title": "REQ-6.3: Save and open a chapter", "module": "REQ-6", "stability": "variable", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-6.3.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-6.3.spec.ts", "error_sha256": "5670abb65f94bc5e0baeb7ab8f975f32dca1c87c7f1681457449fccd30c64aa3"}}},
+    {"title": "REQ-6.4: Read selected page", "module": "REQ-6", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.4: Reopen page editor", "module": "REQ-6", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-7.1: Record shelf visit", "module": "REQ-7", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-7.1.spec.ts", "error_sha256": "0603bb23e9a1b69f852b68602caa927b670e6ad9875facd2383bd1f8e3c29baa"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-7.1.spec.ts", "error_sha256": "cc035376321804052dbf8f5ead127f8b0fa96a7cce6a4e69d5d7cafc824b3f1a"}}},
+    {"title": "REQ-7.1: Reopen visited shelf", "module": "REQ-7", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-7.1.spec.ts", "error_sha256": "f1c43b6d592909c949932968cf763e29bf68b0132d45056c8b70c42ddcabd16f"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-7.1.spec.ts", "error_sha256": "78c94cf5748b4a916a3a10372d2bd542b0453cc45c52cb42e1c9571d99105c3f"}}},
+    {"title": "REQ-8.1: Favorite a book", "module": "REQ-8", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.1.spec.ts", "error_sha256": "b5ecbc935513e4217e36c82fbf127c7c6fb0e6d4a139ba7a224baf23004440f1"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.1.spec.ts", "error_sha256": "af0fa1b527f657c8f3227c0f675cb49e3cd3c63c5b6e57d14f46dbae8ab64593"}}},
+    {"title": "REQ-8.1: Persist removal of a favorite", "module": "REQ-8", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.1.spec.ts", "error_sha256": "6a8715879d21c4450c374d4613ea46e7b027ea3a49d62be30af0dec1165ad9d0"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.1.spec.ts", "error_sha256": "8204551933dcd5223ac7d89a3f0b6f8a6967dec1f8c6bab7e8e518141140d6f9"}}},
+    {"title": "REQ-8.2: Open favorited book", "module": "REQ-8", "stability": "always_nonpass", "observations": {"5c6af1f40b48": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.2.spec.ts", "error_sha256": "f08f86b32fb0a7b388a1a6cbf6342ba0d837e5eb980f412263f23946af74e763"}, "0b59a11182c8": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-8.2.spec.ts", "error_sha256": "661d8c0b84091fa94bb7b6d4e93524ba4e373c34c7e0225a2f4487de49e2ca54"}}},
+    {"title": "REQ-9.1: Open recently published page", "module": "REQ-9", "stability": "always_pass", "observations": {"5c6af1f40b48": {"status": "expected", "symptom": null, "file": "REQ-9.1.spec.ts", "error_sha256": null}, "0b59a11182c8": {"status": "expected", "symptom": null, "file": "REQ-9.1.spec.ts", "error_sha256": null}}}
+  ]
+}

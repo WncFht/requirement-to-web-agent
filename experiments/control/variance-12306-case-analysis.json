@@ -1,0 +1,326 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Observed failure symptoms and paired outcomes; no intervention performed",
+  "sample_reports": {
+    "606adf881171": "results/c78ab2a-variance-20261201/diagnostic-12306/606adf881171/report.json",
+    "cef978b76064": "results/c78ab2a-variance-20261201/diagnostic-12306/cef978b76064/report.json"
+  },
+  "cases_total": 142,
+  "modules": {
+    "REQ-1": {
+      "total": 1,
+      "passed": {
+        "606adf881171": 1,
+        "cef978b76064": 1
+      },
+      "stability": {
+        "always_pass": 1
+      }
+    },
+    "REQ-2": {
+      "total": 26,
+      "passed": {
+        "606adf881171": 24,
+        "cef978b76064": 26
+      },
+      "stability": {
+        "always_pass": 24,
+        "variable": 2
+      }
+    },
+    "REQ-3": {
+      "total": 23,
+      "passed": {
+        "606adf881171": 19,
+        "cef978b76064": 21
+      },
+      "stability": {
+        "always_pass": 18,
+        "variable": 4,
+        "always_nonpass": 1
+      }
+    },
+    "REQ-4": {
+      "total": 4,
+      "passed": {
+        "606adf881171": 0,
+        "cef978b76064": 4
+      },
+      "stability": {
+        "variable": 4
+      }
+    },
+    "REQ-5": {
+      "total": 32,
+      "passed": {
+        "606adf881171": 22,
+        "cef978b76064": 20
+      },
+      "stability": {
+        "always_pass": 20,
+        "variable": 2,
+        "always_nonpass": 10
+      }
+    },
+    "REQ-6": {
+      "total": 15,
+      "passed": {
+        "606adf881171": 15,
+        "cef978b76064": 8
+      },
+      "stability": {
+        "always_pass": 8,
+        "variable": 7
+      }
+    },
+    "REQ-7": {
+      "total": 11,
+      "passed": {
+        "606adf881171": 7,
+        "cef978b76064": 0
+      },
+      "stability": {
+        "always_nonpass": 4,
+        "variable": 7
+      }
+    },
+    "REQ-8": {
+      "total": 21,
+      "passed": {
+        "606adf881171": 11,
+        "cef978b76064": 3
+      },
+      "stability": {
+        "always_pass": 3,
+        "always_nonpass": 10,
+        "variable": 8
+      }
+    },
+    "REQ-9": {
+      "total": 9,
+      "passed": {
+        "606adf881171": 2,
+        "cef978b76064": 9
+      },
+      "stability": {
+        "variable": 7,
+        "always_pass": 2
+      }
+    }
+  },
+  "stability": {
+    "always_pass": 76,
+    "variable": 41,
+    "always_nonpass": 25
+  },
+  "failure_symptoms": {
+    "606adf881171": {
+      "other_wait": 25,
+      "heading_locator": 9,
+      "ambiguous_locator": 2,
+      "predicate_assertion": 1,
+      "other_failure": 4
+    },
+    "cef978b76064": {
+      "other_wait": 48,
+      "ambiguous_locator": 1,
+      "heading_locator": 1
+    }
+  },
+  "pairs": {
+    "606adf881171->cef978b76064": {
+      "gain": 16,
+      "both_pass": 76,
+      "loss": 25,
+      "both_nonpass": 25
+    }
+  },
+  "report_sha256": {
+    "606adf881171": "9b8206d9760e55204d154bd160fa98d459bd69f6ccb4a466beaf68760ec1bfd4",
+    "cef978b76064": "9b20d2fb0040b179cd320c9a240ce69ea6929697cbdc067937a3a95250c87ed8"
+  },
+  "formal_vs_diagnostic": {
+    "606adf881171": {
+      "formal": 103,
+      "diagnostic": 101
+    },
+    "cef978b76064": {
+      "formal": 92,
+      "diagnostic": 92
+    }
+  },
+  "first_failure_clusters": {
+    "606adf881171": {
+      "Locator:  getByText('Registration successful.', { exact: true })": 2,
+      "Locator: getByRole('heading', { name: 'Top destinations', exact: true })": 1,
+      "- waiting for getByRole('button', { name: 'Beijing (北京)', exact: true })": 1,
+      "- waiting for getByRole('button', { name: '2026-07-22', exact: true })": 1,
+      "Error: expect(received).toEqual(expected) // deep equality": 1,
+      "Error: Transfer plan needs one distinct first train identity": 4,
+      "Add_new_passengers_dialog": 21,
+      "Locator: getByRole('row').filter({ has: getByText('G1001', { exact: true }) })": 1,
+      "Locator: getByRole('columnheader', { name: 'All', exact: true })": 1,
+      "Locator: getByRole('dialog', { name: 'Login', exact: true }).getByRole('img', { name: 'Login', exact: true })": 1,
+      "Locator: getByRole('heading', { name: 'How to book tickets online?', exact: true })": 2,
+      "Locator: getByRole('tabpanel').getByRole('heading', { name: 'How to book tickets online?', exact: true })": 2,
+      "Locator: getByRole('tabpanel').getByRole('heading', { name: 'How to change or refund tickets?', exact: true })": 1,
+      "Locator: getByRole('tabpanel').getByRole('heading', { name: 'How to check train status?', exact: true })": 1,
+      "Locator: getByRole('tabpanel').getByRole('heading', { name: 'How to use 12306 mobile app?', exact: true })": 1
+    },
+    "cef978b76064": {
+      "Locator: getByText('Shanghai (上海) - Beijing (北京)', { exact: true })": 1,
+      "- waiting for getByRole('button', { name: '2026-07-22', exact: true })": 1,
+      "personal_center_My_Passengers_link": 38,
+      "Locator: getByRole('row').filter({ has: getByText('G1001', { exact: true }) })": 2,
+      "Locator: getByRole('region', { name: 'Essential information', exact: true })": 1,
+      "Locator: getByText('profile_user@example.com', { exact: true })": 3,
+      "- waiting for getByPlaceholder('new mobile number.', { exact: true })": 3,
+      "Locator: getByRole('dialog', { name: 'Login', exact: true }).getByRole('img', { name: 'Login', exact: true })": 1
+    }
+  },
+  "evidence_limit": "Diagnostic replay only. Counts matching formal results do not prove identical per-case official outcomes; differing counts forbid official per-case attribution. Full first errors remain in hashed local reports.",
+  "cases": [
+    {"title": "REQ-1.1: Browse public homepage", "module": "REQ-1", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.1: Open traveler registration", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.2: Create durable account", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject duplicate passport", "module": "REQ-2", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.1.3.spec.ts", "error_sha256": "4d75f476758faaf29935eedf94908f107394fb974c4524e4cea483dcf33342eb"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject duplicate username", "module": "REQ-2", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-2.1.3.spec.ts", "error_sha256": "396ce199c42abee7d2d3d08f939fb1185e4f4d0b747823a2c4a6ac997612480d"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject invalid email", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject missing confirmation password", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject missing fields", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Reject password mismatch", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.1.3: Require agreement acceptance", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.1: Open credential login", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Authenticate by username email and mobile", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Reject empty credentials", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Reject missing account", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Reject missing password", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Reject unknown account", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.2: Reject wrong password", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.2.3: Open registration from login", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.2.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.3: Clear persisted login", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Reject mismatched identity", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Reject missing identity", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Reject missing recovery ID", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Reject missing recovery email", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.4: Reject new password mismatch", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5.1: Open registration agreement pages", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.5.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5.2: Read Terms of Service", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.5.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.5.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-2.5.3: Read Privacy Policy", "module": "REQ-2", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-2.5.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-2.5.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.1: Open public station and date selectors", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.1.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.2: Choose Beijing from alphabetical selector", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.1.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.2: Choose Shanghai using pinyin and Chinese", "module": "REQ-3", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-3.1.2.spec.ts", "error_sha256": "cb7acaa04c66c4063f9dd2fa5c2a2cc79626681d85984e8e0ccac2d7cbdbd179"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.3: Reject date beyond sale window", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.3: Reject past date", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.1.3: Select departure date", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Reject empty From", "module": "REQ-3", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "ambiguous_locator", "file": "REQ-3.2.spec.ts", "error_sha256": "008c8848ced432fd8cb1228c089ae6ae81a325a7ad90b4e73215d68a61c5884a"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Reject empty To", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.2: Show matching trains and preserve criteria", "module": "REQ-3", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-3.2.spec.ts", "error_sha256": "d08527303bd47a35140992b972d21aefcebabb7669a806e81a50ce8de1c72566"}}},
+    {"title": "REQ-3.3.1: Show fare with bookable other class", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.3.2: Show no direct trains", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.4.1: Change date using date picker", "module": "REQ-3", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "ambiguous_locator", "file": "REQ-3.4.1.spec.ts", "error_sha256": "8be2c542f4e71e097185c8dc038d1d5b0909ce580546cf4e41454b64dda11fc5"}, "cef978b76064": {"status": "unexpected", "symptom": "ambiguous_locator", "file": "REQ-3.4.1.spec.ts", "error_sha256": "837f6564765ca2dc0ea23ec5247149cf6002638d84dc4462edf4bbd8d1117bfb"}}},
+    {"title": "REQ-3.4.2: Change date using Travel dates", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.4.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.4.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.5.1: Toggle Departure Time sorting", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.5.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.5.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.5.2: Toggle Travel time sorting", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.5.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.5.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.5.3: Toggle Arrival Time sorting", "module": "REQ-3", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "predicate_assertion", "file": "REQ-3.5.3.spec.ts", "error_sha256": "fe3d5638ac1c168d009839855724343a0ab47b0dd0946fb438700ea34139fb74"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.5.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.1: Filter Other train types", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.1: Restore all train types", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.1: Restrict train type", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.2: Filter departure station", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.3: Filter arrival station", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.6.4: Filter morning departures", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.6.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-3.7: Open Tickets quick entry", "module": "REQ-3", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-3.7.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-3.7.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.1: Show feasible plans and segment details", "module": "REQ-4", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_failure", "file": "REQ-4.1.spec.ts", "error_sha256": "53c9e7b248e42753e5a5c81ba68ebd81d162a4258a9b98d4e13295dab4309ffd"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-4.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.2.1: Toggle transfer Departure Time", "module": "REQ-4", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_failure", "file": "REQ-4.2.1.spec.ts", "error_sha256": "dc11f13767164c0dc2b82afb8638156f3ae724eb7b5ffe5f03641b73115a6136"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-4.2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.2.2: Toggle transfer Travel time", "module": "REQ-4", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_failure", "file": "REQ-4.2.2.spec.ts", "error_sha256": "ea6aa82ac7b852dcf5b9635e8466fa336b7239a74c12c17e67b721d1769844b0"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-4.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-4.2.3: Toggle transfer Arrival Time", "module": "REQ-4", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_failure", "file": "REQ-4.2.3.spec.ts", "error_sha256": "10232b94de632939946032a1f4c97cf0648793b0b009bb6565d13be8595bac38"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-4.2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1.1: Open authenticated personal center", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.1.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1.2: Enter authenticated personal center", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.1.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1.2: Intercept logged-out personal center", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.1.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.1.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.1.3: Book from personal notice", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.1: Open ticket-order categories", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.2: Search from empty Uncompleted orders", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.2: Show empty Uncompleted orders", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.3: Search from empty Upcoming trips", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.3: Show empty Upcoming trips", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.4: Search from empty History orders", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.2.4: Show empty History orders", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.2.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.2.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.3.1: Open unpaid-order view", "module": "REQ-5", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.1.spec.ts", "error_sha256": "85e26e7e464c8353f34ade7fb406a79f3f0eb06adfdeecac0c1bdfccab32678e"}}},
+    {"title": "REQ-5.3.2: Inspect unpaid order table", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.2.spec.ts", "error_sha256": "d9d169a5143e8a7696223eef671d5f8b05bbde6acb279cba23b0b989a56cea5f"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.2.spec.ts", "error_sha256": "59ab8a844e88e766d0d7a7f42c166f580416c5c8073c063e82f42caf68ce9d43"}}},
+    {"title": "REQ-5.3.3: Resume payment by order identity", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.3.spec.ts", "error_sha256": "cae397bd5e139416a89ce7775a3040b27f632f97e424adba1ed33a0785fe217d"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.3.3.spec.ts", "error_sha256": "69d853f63a5be6dfd998c191b6c6eef8791eb191381c01c26036f7163d0a7762"}}},
+    {"title": "REQ-5.4.1: Open upcoming-trip filters", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.1.spec.ts", "error_sha256": "7f2e426d88df917f4fca91bb2261469d7015f095476fc828b00fcade7570944b"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.1.spec.ts", "error_sha256": "3eb5adbe700268c287e2b7b7e720b2d9595f89f3cc8569d807e04c715ddbe1eb"}}},
+    {"title": "REQ-5.4.2: Inspect upcoming table", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.2.spec.ts", "error_sha256": "836ee07497e2db0ac65ded470c1478c1cb3e61ee8f651da5a08b85472eb2ff2a"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.2.spec.ts", "error_sha256": "04181cc28cc598b47900b274caceca017e19039394ac90236df6754585a359be"}}},
+    {"title": "REQ-5.4.3: Exclude nonmatching date range", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "ff7e63370d6635ac021cf2e7cb804490b8045b32a17e5ab0ac208780f80a31f4"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "581f0874aa66cdcc6b2836b3235a7f96fc2739ec600dfaebb0f0466cc9868a8e"}}},
+    {"title": "REQ-5.4.3: Exclude nonmatching keyword", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "c70c76ed354849c2c0487f11f51e403dcafacdfdfe70e63d019f2fda4e84b0f5"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "c9dbd34d64b693bbd7d4eea392dfafc7645f017976c320975a629855b5d00ab3"}}},
+    {"title": "REQ-5.4.3: Reject invalid upcoming keyword", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "a80721cf9f52cc36e18fe5dc9e7b4ec8986a35b802a0b6874509156ae76f0e58"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "bf3f1f8df9db198255867f4fd023cd60961c47f4aac59c8c04e18e0a4caa2328"}}},
+    {"title": "REQ-5.4.3: Search by departure range", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "60d131c23d5a1b45a2019937187ff83f6638af34bbf19abdbe6e9d9d3b2d8edf"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.4.3.spec.ts", "error_sha256": "9e325d3f467506a0c275844ca8e2963958123ebd578bdc593da97043c8649874"}}},
+    {"title": "REQ-5.5: Refund and inspect history", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.5.spec.ts", "error_sha256": "85740987517717d6e9073cdf56c63ef4fe019998a53424f7f2a299f58dd82c1f"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.5.spec.ts", "error_sha256": "65aec492c43923db7c75325e958ac979c284d7655a6c765cc5f09050062ba098"}}},
+    {"title": "REQ-5.6: Open Upcoming trips through Refund quick entry", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.6.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.6.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7.1: Open historical-order filters", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.7.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.7.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7.2: Inspect completed historical order", "module": "REQ-5", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.7.2.spec.ts", "error_sha256": "7daf01617a60f4a3779a94579d64906794ce5cc51c3a9fed2f34029017cadeb6"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.7.2.spec.ts", "error_sha256": "963a4f71091f6564a9dc8e04e1fdbb1b16a7bd724c0bfb0d67b3e096508ded70"}}},
+    {"title": "REQ-5.7.3: Exclude history nonmatching keyword", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7.3: Exclude history outside date range", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7.3: Reject invalid history keyword", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.7.3: Search history departure range", "module": "REQ-5", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.7.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-5.7.3.spec.ts", "error_sha256": "5e350c0dd68172ffc31efdc53471c301311db1b045bb46c112dcf2a848582518"}}},
+    {"title": "REQ-5.8.1: Quick entry to Order center", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.8.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.8.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.8.2: Quick entry to User information", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.8.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.8.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.8.3: Quick entry to Account security", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.8.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.8.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-5.8.4: Quick entry to My passengers", "module": "REQ-5", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-5.8.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-5.8.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.1: Inspect personal information", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.2: Reject invalid essential password", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.2.spec.ts", "error_sha256": "9ca7b00536fed12fb4239f5e5a51357f0fd89430fb7d6261114ecc05f3a895dc"}}},
+    {"title": "REQ-6.3.1: Save contact email", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.3.2: Save passenger type", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.3.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.4: Persist changed login password", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.4: Reject empty password change", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.4: Reject incorrect current password", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.4: Reject mismatched new passwords", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.5: Persist security email", "module": "REQ-6", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.5.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-6.5.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-6.5: Reject empty mailbox change", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.5.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.5.spec.ts", "error_sha256": "ed27df5cfaab9e0c39f19635dab9bc4fa3d291ceb374bda5ca054b489957dd2b"}}},
+    {"title": "REQ-6.5: Reject invalid mailbox email", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.5.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.5.spec.ts", "error_sha256": "a05dc1522d72ca4328ed7d784fdb66c598bfd5c0dc5049d83490468ca0f41c3a"}}},
+    {"title": "REQ-6.5: Reject wrong mailbox password", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.5.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.5.spec.ts", "error_sha256": "b34ecd210913c56cbfca600897c82c47c474bbe34dbe6a55d2347afe71bc17c4"}}},
+    {"title": "REQ-6.6: Reject empty mobile change", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.6.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.6.spec.ts", "error_sha256": "1fa0c7f5a99b5dc40247068faeb7b0eb6201926371ace28a2d4681e15467786f"}}},
+    {"title": "REQ-6.6: Reject invalid mobile", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.6.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.6.spec.ts", "error_sha256": "bd0aae62c0d585e90736c1dd499b8eeeaec4a06c6beeb8508d2d82d81cbce9dd"}}},
+    {"title": "REQ-6.6: Reject wrong mobile password", "module": "REQ-6", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-6.6.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-6.6.spec.ts", "error_sha256": "07abc5db0b78884d0247c84141095c15869c2691369ef38263ba168e61365abd"}}},
+    {"title": "REQ-7.1: Inspect passenger table and protected holder", "module": "REQ-7", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.1.spec.ts", "error_sha256": "3b069e5b2442d8ac1544b299d47cc67fdee2c8d409b4c33c951984f1b4435e46"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.1.spec.ts", "error_sha256": "ed521937a701df782ead00e0f495721e907758f41901acc147647dd89575d226"}}},
+    {"title": "REQ-7.2: Add passenger with durable identity", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.2.spec.ts", "error_sha256": "b4e9bb4db208d23c76335c94eb29bdfab94b43c580a592bded31cbe66a72fa02"}}},
+    {"title": "REQ-7.2: Reject duplicate passenger passport", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.2.spec.ts", "error_sha256": "6d6fba6cd264a7f3ea78b963cb31fed460497af73c2b2108b9e4e111740ad8c4"}}},
+    {"title": "REQ-7.2: Reject empty passenger form", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.2.spec.ts", "error_sha256": "a8ddad9c4ef29685c9e61ff3d0c8c6688d0d0ad76008bc289efd7b5388e50f2d"}}},
+    {"title": "REQ-7.2: Reject passenger invalid email", "module": "REQ-7", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.2.spec.ts", "error_sha256": "99bf971d2e78e6ab13af47c707962beb1ee8b73437ea294d3b5ed3b2187cc75b"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.2.spec.ts", "error_sha256": "db2065dcdd03d50bde23927c4f4d9ab07ade0609e3d249eacd062dcc729ef57f"}}},
+    {"title": "REQ-7.3.1: Confirm passenger deletion", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.3.1.spec.ts", "error_sha256": "65fc5f611c8acc99bc38ae7c49179ca60661c1872b88d1e0c3a7f73ed64c47c5"}}},
+    {"title": "REQ-7.3.2: Dismiss passenger deletion", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.3.2.spec.ts", "error_sha256": "114df94ed9e6cd1b8bb7658da1841793cb51e81ef8699b0ec4ea4859e97916fd"}}},
+    {"title": "REQ-7.4: Select all protects holder", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.4.spec.ts", "error_sha256": "3ea420bc9c52f75f2d6d9fc87879198473016009c9bc8c75ef7245551a007919"}}},
+    {"title": "REQ-7.5.1: Search passenger ID", "module": "REQ-7", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.1.spec.ts", "error_sha256": "11a4c45620599e779437499472b19709604620051c9201059dc892d75c64df73"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.1.spec.ts", "error_sha256": "1d4af303ed047c5cd0aac75d3e3d9a70a39c6ae03804d67d001f7d5771791108"}}},
+    {"title": "REQ-7.5.1: Search passenger name", "module": "REQ-7", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-7.5.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.1.spec.ts", "error_sha256": "90ff4968bfe95e391574a872b6bb673a58f8f771555a46057b27343327ca5044"}}},
+    {"title": "REQ-7.5.2: Clear passenger search", "module": "REQ-7", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.2.spec.ts", "error_sha256": "dcea341944acd0cc2cc7ee165af8f79979346c3c48d2f92ada8745ceff2e31e8"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-7.5.2.spec.ts", "error_sha256": "0a940c6420aecdc80eab1ca8f0657a05f44c27bcf351a4ac200fe715527880ce"}}},
+    {"title": "REQ-8.1.1: Open booking quick-login entry", "module": "REQ-8", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.1.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-8.1.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-8.1.2: Require quick login before booking", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-8.1.2.spec.ts", "error_sha256": "44f1236768394f5af3a24f74ae77d5277d8be02bb4037d8a519beee4e4e83eff"}, "cef978b76064": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-8.1.2.spec.ts", "error_sha256": "44f1236768394f5af3a24f74ae77d5277d8be02bb4037d8a519beee4e4e83eff"}}},
+    {"title": "REQ-8.1.3: Open recovery from quick login", "module": "REQ-8", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.1.3.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-8.1.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-8.1.4: Open registration from quick login", "module": "REQ-8", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.1.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-8.1.4.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-8.2.1: Open selected-journey booking form", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.1.spec.ts", "error_sha256": "14c3cef10aad9cd82f718b7408ed7cf9a5ff1183a94fda69239666033ca91112"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.1.spec.ts", "error_sha256": "0431f354de146b59e345fd19565587dc10f69eb3760629fed89a0fccc553f51f"}}},
+    {"title": "REQ-8.2.2: Inspect selected train and availability", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.2.spec.ts", "error_sha256": "5aed87d9216e399558bcbaa79ac239c5243959549a970354fbd704cfd3efccbd"}}},
+    {"title": "REQ-8.2.3.1: Select and configure booking passenger", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.3.1.spec.ts", "error_sha256": "eb4e6314e230a09053813b080a7d0333c93b841efa506533342c3f9d842fef87"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.3.1.spec.ts", "error_sha256": "b2a4281a2dbd1a986914bc42eef6eeba366d4b280afcc6bd3e8a0e2f4c5fcd73"}}},
+    {"title": "REQ-8.2.3.2: Remove selected booking passenger", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.3.2.spec.ts", "error_sha256": "082f6a1a39d2a8df6941a1316db481aa7da775f33590ee355fb7d02e320102e6"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.3.2.spec.ts", "error_sha256": "265a079ec738b902f0daaab6b340517e12c945369b958d07ec58c21acecdca10"}}},
+    {"title": "REQ-8.2.4: Read booking terms", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.4.spec.ts", "error_sha256": "d6dc170cd9659a78bd2ef7ecad2d5bfc07ba2a5f9a20d3f13d193550407d1592"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.2.4.spec.ts", "error_sha256": "56a755d212ab52d8bad75d550884e616d0286f44fe20e8f72a46cd4d24179809"}}},
+    {"title": "REQ-8.3.1: Open booking confirmation state", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.1.spec.ts", "error_sha256": "38644eeedd9d9784c783b6bfd4aa9fff76078e72716eb352a2aeba898171e7f0"}}},
+    {"title": "REQ-8.3.2: Open confirmation for available seat", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "971576e65e847a4e0a7a07ce9ab45e18f07b7fc050c92882f55d7e96b54d4d2f"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "00b6eb2252e0793c261b729156f6494f95b7b0c34d01e31a1f73e055490f07e1"}}},
+    {"title": "REQ-8.3.2: Reject no passenger", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "0609591d31993189fa7baa36684535d4ef71bc2f730eb8ea930ccdbb9b0990f6"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "8b509aea539eef0e7d1ac86cb155b84051f91181ae1e33df4412369af73e4c87"}}},
+    {"title": "REQ-8.3.2: Reject unavailable ticket class", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "2c3f544fc4ec59c5a47c9337584f9c9867d40ce3b19025c0cd05002481e7e89f"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.2.spec.ts", "error_sha256": "23a6d2e7f69c80a3168db48ff394ee98472ed244adfb7f9a5fe96de47cd6d645"}}},
+    {"title": "REQ-8.3.3.1: Confirm order and reach payment", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.3.3.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.3.1.spec.ts", "error_sha256": "d006c29c871c1fbebc0c1d44baa53b30a15eb37f8fad4a3c1893d6ee60589710"}}},
+    {"title": "REQ-8.3.3.2: Edit without submitting", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.3.3.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.3.3.2.spec.ts", "error_sha256": "1e70a379421ccfba0b68caa6cf602912ab0b45faef2ad4c9765b9fe15ee7f94b"}}},
+    {"title": "REQ-8.4: Show consistent payment and running countdown", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.4.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.4.spec.ts", "error_sha256": "9feb881621e116bedc8924b511946b556f1d3866712c2cc7902f62d062286b18"}}},
+    {"title": "REQ-8.5: Pay and persist upcoming state", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.5.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.5.spec.ts", "error_sha256": "dd9c3852d8c20a798c40a2cafe8e558a4c67f78ac541b637d4479208ae79cdb0"}}},
+    {"title": "REQ-8.6: Persist unpaid order category", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.6.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.6.spec.ts", "error_sha256": "7e302f7a3636cef3d5b3ee85246018f03a612f2d7184b5ca4bf9cd46e27341f9"}}},
+    {"title": "REQ-8.7: Cancel persist status and release seat", "module": "REQ-8", "stability": "variable", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-8.7.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.7.spec.ts", "error_sha256": "2b4882e9ba4e0b0b3da968aeca9645da9bcfbbb4da7ac089092ea7912346d644"}}},
+    {"title": "REQ-8.8.1: Confirm order-center cancellation", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.8.1.spec.ts", "error_sha256": "b2d4d64c078cedd44b71d14609d3ff98c584caae7bb9b4d7b71cdb260eb848d9"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.8.1.spec.ts", "error_sha256": "13806b4545502c78b3ce0b5da8a673972a1a665bceb2309cd2ec60f1e9881a43"}}},
+    {"title": "REQ-8.8.2: Dismiss order-center cancellation", "module": "REQ-8", "stability": "always_nonpass", "observations": {"606adf881171": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.8.2.spec.ts", "error_sha256": "193d25f86f280c1d373a26cf9958d0fc60b08e93526a4bc32e2fa6b1d87186f0"}, "cef978b76064": {"status": "unexpected", "symptom": "other_wait", "file": "REQ-8.8.2.spec.ts", "error_sha256": "da53cb8a8226c5ee90b9e051e194098f6831499052851bd43b4d6e7a7acff475"}}},
+    {"title": "REQ-9.1: Browse guide category content", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.1.spec.ts", "error_sha256": "0ad658698f962bb8437f7de8fc3aa6d6c6749fec066457ae8ca9fc9ad82fcb9d"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.2.1: Open travel-guide dropdown", "module": "REQ-9", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-9.2.1.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.2.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.2.2: Open all dropdown guide categories", "module": "REQ-9", "stability": "always_pass", "observations": {"606adf881171": {"status": "expected", "symptom": null, "file": "REQ-9.2.2.spec.ts", "error_sha256": null}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.2.2.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.2.3: Open dropdown question anchor", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.2.3.spec.ts", "error_sha256": "9a240a75ecb736418e4bad075fb2c25732974f638851b91e12e685393b662b09"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.2.3.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.3.1: Open quick question How to book tickets online?", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.3.1.spec.ts", "error_sha256": "ddcbedfeedb2970791d10a0a33b76ac8e078cd69de40ebd9a4f4d468670e7d19"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.3.1: Open quick question How to change or refund tickets?", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.3.1.spec.ts", "error_sha256": "1a9e55d489afbbe28e7b1530aa36d95b919fbd8e8a38216fd9d276928638bc8e"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.3.1: Open quick question How to check train status?", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.3.1.spec.ts", "error_sha256": "53d5f635aaaf972aa13101afed69f819ba43e319d14717de38cee95a11ba4858"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.3.1: Open quick question How to use 12306 mobile app?", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.3.1.spec.ts", "error_sha256": "6d4a92b0cd55b9559961fd6fa7aab231168097270ac7a20ad65daa6f1f73e8fe"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.3.1.spec.ts", "error_sha256": null}}},
+    {"title": "REQ-9.3.2: Open guide with Quick Guide More", "module": "REQ-9", "stability": "variable", "observations": {"606adf881171": {"status": "unexpected", "symptom": "heading_locator", "file": "REQ-9.3.2.spec.ts", "error_sha256": "d5cb130e61974438318d3b97d5e0e84db6c3040b7887d2bdaf4f6936c7f152bb"}, "cef978b76064": {"status": "expected", "symptom": null, "file": "REQ-9.3.2.spec.ts", "error_sha256": null}}}
+  ]
+}

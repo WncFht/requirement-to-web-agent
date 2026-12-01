@@ -1,0 +1,188 @@
+{
+  "scope": "Local fixed historical diagnostic replays; not official per-case results",
+  "causal_status": "Single-factor diagnostic intervention: one copied dist label; identical test pack, runtime configuration and disposable database policy. One replay per condition, no timing replication.",
+  "sample_reports": {
+    "cef978b76064": "results/c78ab2a-variance-20261201/diagnostic-12306/cef978b76064/report.json",
+    "cef978b76064-label-only": "results/c78ab2a-variance-20261201/diagnostic-12306/cef978b76064-label-only/report.json"
+  },
+  "cases_total": 142,
+  "modules": {
+    "REQ-1": {
+      "total": 1,
+      "passed": {
+        "cef978b76064": 1,
+        "cef978b76064-label-only": 1
+      },
+      "stability": {
+        "always_pass": 1
+      }
+    },
+    "REQ-2": {
+      "total": 26,
+      "passed": {
+        "cef978b76064": 26,
+        "cef978b76064-label-only": 26
+      },
+      "stability": {
+        "always_pass": 26
+      }
+    },
+    "REQ-3": {
+      "total": 23,
+      "passed": {
+        "cef978b76064": 21,
+        "cef978b76064-label-only": 21
+      },
+      "stability": {
+        "always_pass": 21,
+        "always_nonpass": 2
+      }
+    },
+    "REQ-4": {
+      "total": 4,
+      "passed": {
+        "cef978b76064": 4,
+        "cef978b76064-label-only": 4
+      },
+      "stability": {
+        "always_pass": 4
+      }
+    },
+    "REQ-5": {
+      "total": 32,
+      "passed": {
+        "cef978b76064": 20,
+        "cef978b76064-label-only": 20
+      },
+      "stability": {
+        "always_pass": 20,
+        "always_nonpass": 12
+      }
+    },
+    "REQ-6": {
+      "total": 15,
+      "passed": {
+        "cef978b76064": 8,
+        "cef978b76064-label-only": 8
+      },
+      "stability": {
+        "always_pass": 8,
+        "always_nonpass": 7
+      }
+    },
+    "REQ-7": {
+      "total": 11,
+      "passed": {
+        "cef978b76064": 0,
+        "cef978b76064-label-only": 10
+      },
+      "stability": {
+        "always_nonpass": 1,
+        "variable": 10
+      }
+    },
+    "REQ-8": {
+      "total": 21,
+      "passed": {
+        "cef978b76064": 3,
+        "cef978b76064-label-only": 3
+      },
+      "stability": {
+        "always_pass": 3,
+        "always_nonpass": 18
+      }
+    },
+    "REQ-9": {
+      "total": 9,
+      "passed": {
+        "cef978b76064": 9,
+        "cef978b76064-label-only": 9
+      },
+      "stability": {
+        "always_pass": 9
+      }
+    }
+  },
+  "stability": {
+    "always_pass": 92,
+    "always_nonpass": 40,
+    "variable": 10
+  },
+  "failure_symptoms": {
+    "cef978b76064": {
+      "other_wait": 48,
+      "ambiguous_locator": 1,
+      "heading_locator": 1
+    },
+    "cef978b76064-label-only": {
+      "other_wait": 11,
+      "ambiguous_locator": 1,
+      "heading_locator": 28
+    }
+  },
+  "pairs": {
+    "cef978b76064->cef978b76064-label-only": {
+      "both_pass": 92,
+      "both_nonpass": 40,
+      "gain": 10
+    }
+  },
+  "provenance": {
+    "scope": "Diagnostic copy only, not official score",
+    "base_run": "cef978b76064",
+    "change": "Exactly one My passengers -> My Passengers in copied dist/app.js; app/server/test logic unchanged",
+    "original_sha256": "c28f36afaf9ecf69f6eeac2cb95248888327172617d4f46d1b7db33f241e53f7",
+    "patched_sha256": "a678ad5c20aad297e3d04607b3bd85814b0c42bf87596a886df517744f5ea0e3"
+  },
+  "report_sha256": {
+    "cef978b76064": "9b20d2fb0040b179cd320c9a240ce69ea6929697cbdc067937a3a95250c87ed8",
+    "cef978b76064-label-only": "ad0babfe70c39c7f7d13a4b23561547fcf44b7e2905c35e58645e47dc657916e"
+  },
+  "shared_entry_blocked_cases": [
+    "REQ-5.3.1: Open unpaid-order view",
+    "REQ-5.3.2: Inspect unpaid order table",
+    "REQ-5.3.3: Resume payment by order identity",
+    "REQ-5.4.1: Open upcoming-trip filters",
+    "REQ-5.4.2: Inspect upcoming table",
+    "REQ-5.4.3: Search by departure range",
+    "REQ-5.4.3: Exclude nonmatching date range",
+    "REQ-5.4.3: Exclude nonmatching keyword",
+    "REQ-5.4.3: Reject invalid upcoming keyword",
+    "REQ-5.5: Refund and inspect history",
+    "REQ-7.1: Inspect passenger table and protected holder",
+    "REQ-7.2: Add passenger with durable identity",
+    "REQ-7.2: Reject empty passenger form",
+    "REQ-7.2: Reject duplicate passenger passport",
+    "REQ-7.2: Reject passenger invalid email",
+    "REQ-7.3.1: Confirm passenger deletion",
+    "REQ-7.3.2: Dismiss passenger deletion",
+    "REQ-7.4: Select all protects holder",
+    "REQ-7.5.1: Search passenger name",
+    "REQ-7.5.1: Search passenger ID",
+    "REQ-7.5.2: Clear passenger search",
+    "REQ-8.2.1: Open selected-journey booking form",
+    "REQ-8.2.2: Inspect selected train and availability",
+    "REQ-8.2.3.1: Select and configure booking passenger",
+    "REQ-8.2.3.2: Remove selected booking passenger",
+    "REQ-8.2.4: Read booking terms",
+    "REQ-8.3.1: Open booking confirmation state",
+    "REQ-8.3.2: Open confirmation for available seat",
+    "REQ-8.3.2: Reject no passenger",
+    "REQ-8.3.2: Reject unavailable ticket class",
+    "REQ-8.3.3.1: Confirm order and reach payment",
+    "REQ-8.3.3.2: Edit without submitting",
+    "REQ-8.4: Show consistent payment and running countdown",
+    "REQ-8.5: Pay and persist upcoming state",
+    "REQ-8.6: Persist unpaid order category",
+    "REQ-8.7: Cancel persist status and release seat",
+    "REQ-8.8.1: Confirm order-center cancellation",
+    "REQ-8.8.2: Dismiss order-center cancellation"
+  ],
+  "shared_entry_after": {
+    "Train Information heading": 27,
+    "other_failure": 1,
+    "passed": 10
+  },
+  "result": "92 -> 102, 10 gains, 0 losses; all 38 original entry failures advanced, 27 then blocked at next heading and 1 other failure. Diagnostic only, not paid score.",
+  "public_source": "requirements.yaml REQ-7.1 explicitly declares Information management -> My Passengers (role=link); top quick-entry My passengers is a distinct scope."
+}
