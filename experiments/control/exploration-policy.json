@@ -277,13 +277,25 @@
       "status": "started",
       "run_id": "54895b9c1cfe",
       "submission_id": "60f15e8dbf28"
+    },
+    {
+      "phase": "parallel-20-20261201",
+      "commit": "75b4d467085c42c0695c2ae1e2b33cc9f8a21308",
+      "branch": "experiment/parallel-04-review-output",
+      "source": "/Users/fanghaotian/Downloads/mini_swe_arcbench_experiments/parallel-04-review-output",
+      "source_sha256": "cc5e3a9b3a52631811371e7951bd4e57bd041686319761f43f9e6989f5e147fe",
+      "hypothesis": "New parallel authorization 4/20; refill analyzed 46d62f09bff5 slot while leaving 54895b9c1cfe untouched. Isolate reviewer-only reasoning_effort none on cfde7a0, keep main agent low, original2200 output cap, source packet, prompt, model,90sec timeout,single no-retry request,budgets/template unchanged. Persist complete review response before content validation for diagnostics only. Prior formal61/152,2137.87s,93 unique meter calls1.066477CNY; separate review request93 HTTP succeeded but all2200 tokens reasoning,length,content empty,no opinion delivered. Do not infer reviewer quality effects. Fixed historical replay61 includes80 separate-login/public combined-label conflict failures; no official selectors supplied. Three bounded completed-app public-packet diagnostic calls show low/8192 still empty8192reasoning; none/8192 produces1889text; none/original2200 produces1731text,zero reasoning,13.575s. Probe costs uniquely matched0.081607CNY separately from formal. Text findings contain speculation/truncated-source limitations, not proven bug discoveries. 78 full regressions and final6focused incl actual HTTP none and main config remaining low pass. Inspect actual delivered review, supported versus unsupported advice/adoption, implementation/test changes, no weakened source expectations, full trajectory, formal quality/time/unique cost including reviewer. At most two unanalysed runs; completion analysis before refill.",
+      "created_at": "2026-12-01T05:22:36.797535+00:00",
+      "status": "started",
+      "run_id": "3d762b23628a",
+      "submission_id": "8016d177bd8c"
     }
   ],
   "model": "deepseek-flash",
   "reasoning_effort": "low",
   "max_seconds": 3600,
   "max_steps": 250,
-  "status": "active",
+  "status": "waiting_for_run",
   "constraints": [
     "Separate branch/worktree and clean committed snapshot for each hypothesis",
     "No paid request retries; recover IDs and query only to resolve ambiguous writes",

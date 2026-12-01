@@ -11,12 +11,14 @@
 
 ## 新并行阶段当前运行
 
-2026-12-01 新授权已提交 2/20，同时占用两个槽位：
+2026-12-01 新授权已提交 4/20，其中两项已分析、两项占用槽位：
 
 | 序号 | 源提交与分支 | run / submission | 状态 |
 | --- | --- | --- | --- |
 | 1 | e0e367d / experiment/parallel-01-pass-source | 4440d5a0f00b / 16a362a944b2 | 已分析 62/152，1775.21s，实际 0.780042 CNY；未替换最佳 |
 | 2 | cfde7a0 / experiment/parallel-02-isolated-review | 46d62f09bff5 / 1315a0665d5d | 已分析 61/152，2137.87s，实际 1.066477 CNY；审查正文为空 |
+| 3 | 9c96c7e / experiment/parallel-03-unrun-frontier | 54895b9c1cfe / 60f15e8dbf28 | 等待完成，保留 started |
+| 4 | 75b4d46 / experiment/parallel-04-review-output | 3d762b23628a / 8016d177bd8c | 等待完成，审查请求单独 none |
 
 两项都基于 c78ab2a，均已注册同一个 local.arcbench.watch-service，启动时 PID 85583，无新增每 run Python 进程。A 全回归 75 项；B 全回归 76 项，后增真实本地 HTTP 测试后 focused 五项通过；控制与 hook 22 项通过。完成回调只分析对应归档，保留另一运行 started；详细计划 docs/analysis/2026-12-01-二十轮并行探索计划.md。不能重复上传这两个版本，也不能在两槽未释放时提交第三个。补槽前更新已完成条目的真实成绩、机制采用、耗时和费用，再提交新的独立干净版本。
 
@@ -100,3 +102,5 @@ MCP 本地包位于 /Users/fanghaotian/Downloads/arcbench-mcp，通过其 .venv/
 新阶段 3/20 已提交：experiment/parallel-03-unrun-frontier / 9c96c7e，run 54895b9c1cfe，submission 60f15e8dbf28；75 项回归通过，注册共享 local.arcbench.watch-service。当前两个 started 是 46d62f09bff5、54895b9c1cfe，新增授权共用 3/20。下次完成先分析对应 run，禁止重复上传及访问另一运行。额外待核查：三项原文反馈合计可能超过 observation_template 的 10000 字符，模型实际只见首尾各 5000；完整 message 保存在 .arc_adapter/unrun-frontier.json。先分析真实选样及 rendered 结果，不能把记录存在当全文送达；后续若复现实验应单独修复有界反馈/明确文件指引，不修改运行中快照。
 
 新阶段 2/20 已分析：cfde7a0 / 46d62f09bff5 正式61/152，实际93次唯一计量1.066477 CNY，22自测通过、130未执行。审查第93请求HTTP成功但2200输出token全部推理，length且空正文；机制未送回意见，不能判断审查质量。完整历史重放61，80登录入口契约冲突、6结果heading等待、5谓词失败。三次本地有界付费诊断证实8192/low仍空，none/8192及none/原2200可返回正文。下一版仅审查请求reasoning_effort none（主agent仍low，cap仍2200），加完整响应留档，78全回归和最终6focused通过。报告 docs/analysis/2026-12-01-并行02空审查根因与请求消融.md；未执行场景版54895b9c1cfe继续started，不额外查询。
+
+新阶段4/20已上传：75b4d46 / experiment/parallel-04-review-output，run3d762b23628a，submission8016d177bd8c。共享服务local.arcbench.watch-service PID85583仍运行，新增注册已确认；当前两项started为54895b9c1cfe和3d762b23628a。新增授权余16/20，历史+新合计16/32条。下一完成先分析对应归档，保留另一运行；第4项重点看审查是否有正文及模型实际reasoning_tokens=0、完整意见是否经observation_template送达、主agent是否复核和拒绝无原文依据的建议。不要重复上传或查询运行中的日志/轨迹。
